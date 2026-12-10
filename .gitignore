@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.~lock.*#
+debug_log.txt
+
+# Generated run outputs
+/final_trade.xlsx
+/TVI_Output/
+/debug_images/
