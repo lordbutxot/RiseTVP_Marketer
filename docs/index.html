@@ -13,7 +13,7 @@
     <div>
       <p class="eyebrow">Rise The Vieneo Province</p>
       <h1>Trade Planner</h1>
-      <p class="subtitle">Market and screenshot data, ship-aware trade planning, and route estimates.</p>
+      <p class="subtitle">Market intelligence, cargo trading, passenger transport, and route estimates.</p>
     </div>
     <div class="header-status">
       <div id="data-status" class="status" role="status">Loading published data…</div>
@@ -111,6 +111,65 @@
     <section class="panel">
       <div class="section-heading">
         <div>
+          <p class="eyebrow">Portal Ticketing demand</p>
+          <h2>Passenger transport analyzer</h2>
+        </div>
+        <p id="passenger-data-status" class="muted" role="status">Waiting for Ticketing data.</p>
+      </div>
+      <p class="help">Uses the public Portal non-stop fare and passenger-demand snapshot, plus the vehicle and performance settings above. Set an expected passenger limit based on your boarding group and reputation; actual boarded passengers may be lower. Enter known per-passenger fees, alliance tax, other route costs, and passenger payload mass. Blank costs or payload are unknown, not zero. Container rental is not included.</p>
+      <div class="form-grid route-grid">
+        <label for="passenger-origin">Origin
+          <select id="passenger-origin"></select>
+        </label>
+        <label for="passenger-destination">Destination
+          <select id="passenger-destination"></select>
+        </label>
+        <label for="passenger-limit">Expected passenger limit
+          <input id="passenger-limit" type="number" min="0" step="1" value="1">
+          <span class="help">Capped by published route demand</span>
+        </label>
+        <label for="passenger-load-mt">Passenger payload (MT)
+          <input id="passenger-load-mt" type="number" min="0" step="any" placeholder="Needed for payload fuel estimate">
+        </label>
+        <label for="passenger-fee">Known passenger fee (CR/person)
+          <input id="passenger-fee" type="number" min="0" step="any" placeholder="Enter 0 if none">
+        </label>
+        <label for="passenger-tax">Alliance tax (%)
+          <input id="passenger-tax" type="number" min="0" max="100" step="any" placeholder="Enter 0 if none">
+        </label>
+        <label for="passenger-other-cost">Other route costs (CR)
+          <input id="passenger-other-cost" type="number" min="0" step="any" placeholder="Optional; enter 0 if none">
+        </label>
+      </div>
+      <div id="passenger-route-result" class="result" aria-live="polite">
+        Passenger fare and demand data will appear when the snapshot loads.
+      </div>
+      <div class="section-heading passenger-ranking-heading">
+        <h3>Top 10 passenger routes</h3>
+        <p class="muted">Ranked by revenue after configured costs; unconfigured costs remain excluded and are flagged.</p>
+      </div>
+      <p id="passenger-ranking-note" class="muted warning" aria-live="polite" hidden></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Origin</th><th>Destination</th><th>Demand</th>
+              <th>Passengers</th><th>Trip time</th><th>Fare / passenger</th><th>Gross revenue</th>
+              <th>Fees + tax</th><th>Other costs</th><th>Vehicle rental</th><th>Fuel</th>
+              <th>Revenue after known costs</th>
+            </tr>
+          </thead>
+          <tbody id="passenger-deals">
+            <tr><td colspan="13" class="empty">Waiting for Ticketing data.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="help">Ticketing fares are non-stop rates from the <a href="https://portal.risetvp.com/" target="_blank" rel="noopener noreferrer">Player Portal</a>. Public demand and the entered passenger limit are estimates; the game may alter actual boarding by reputation, group size, fees, or alliance rules.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
           <p class="eyebrow">Ranked by profit after known costs</p>
           <h2>Top 10 deals</h2>
         </div>
@@ -163,6 +222,7 @@
       <p id="city-details-status" class="muted"></p>
       <p id="city-market-balance" class="help"></p>
       <p id="city-snapshot-totals" class="help"></p>
+      <p class="help">Price comparisons use the current mean of live markets with a known, unlocked price for that commodity and direction. Historical charts use published live-market observations only; screenshot OCR is not used as a dated observation.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -170,19 +230,35 @@
               <th>Source</th><th>Commodity</th><th>Stock (MT)</th><th>Reserve (MT)</th>
               <th>City sells (CR/MT)</th><th>City buys (CR/MT)</th>
               <th>Maximum (MT)</th><th>Available to buy (MT)</th>
-              <th>City buy capacity (MT)</th><th>Price status</th>
+              <th>City buy capacity (MT)</th><th>Sell vs live mean</th>
+              <th>Buy vs live mean</th><th>Price status</th>
             </tr>
           </thead>
           <tbody id="city-market-data">
-            <tr><td colspan="10" class="empty">Select a city to view its market and screenshot data.</td></tr>
+            <tr><td colspan="12" class="empty">Select a city to view its market and screenshot data.</td></tr>
           </tbody>
         </table>
       </div>
+      <div class="history-controls">
+        <label for="city-history-commodity">Commodity
+          <select id="city-history-commodity"></select>
+        </label>
+        <label for="city-history-metric">Trend
+          <select id="city-history-metric">
+            <option value="stock_mt">Stock (MT)</option>
+            <option value="sellable_mt">Available to sell (MT)</option>
+            <option value="sell_price">City sells (CR/MT)</option>
+            <option value="buy_price">City buys (CR/MT)</option>
+          </select>
+        </label>
+      </div>
+      <p id="city-history-status" class="muted" role="status">Select a city to view its history.</p>
+      <div id="city-history-chart" class="history-chart" aria-live="polite"></div>
     </section>
   </main>
 
   <footer>
-    <p>Data is a published snapshot from the scheduled collector, including settlement credits when the Portal market endpoint exposes them. This static page does not contact game APIs directly.</p>
+    <p>Data is published by the scheduled collector, including market history and public Ticketing demand when available. This static page does not contact game APIs directly.</p>
   </footer>
 </body>
 </html>

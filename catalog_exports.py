@@ -1,9 +1,12 @@
 import csv
+import hashlib
 import json
 import math
 import os
+import re
 import tempfile
-from datetime import datetime, timezone
+import unicodedata
+from datetime import datetime, timedelta, timezone
 
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -648,6 +651,124 @@ def _as_number(value):
     return int(number) if number.is_integer() else number
 
 
+def _market_history_key(city_name):
+    normalized = unicodedata.normalize("NFKD", str(city_name))
+    slug = normalized.encode("ascii", "ignore").decode("ascii").casefold()
+    slug = re.sub(r"[^a-z0-9]+", "-", slug).strip("-") or "market"
+    digest = hashlib.sha256(str(city_name).casefold().encode("utf-8")).hexdigest()[:8]
+    return f"{slug}-{digest}"
+
+
+def _retained_market_observations(observations, path, cutoff):
+    retained = []
+    for observation in observations:
+        if not isinstance(observation, dict):
+            raise ValueError(f"Invalid observation in market history file: {path}")
+        timestamp = observation.get("fetched_at")
+        try:
+            observed_at = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        except (AttributeError, TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid timestamp in market history file: {path}") from exc
+        if observed_at.tzinfo is None:
+            observed_at = observed_at.replace(tzinfo=timezone.utc)
+        if observed_at >= cutoff:
+            retained.append((observed_at, observation))
+    retained.sort(key=lambda item: item[0])
+    return [observation for _, observation in retained[-744:]]
+
+
+def _append_market_history(history_directory, markets, fetched_at):
+    history_directory = _absolute_path(history_directory)
+    os.makedirs(history_directory, exist_ok=True)
+    current_time = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
+    if current_time.tzinfo is None:
+        current_time = current_time.replace(tzinfo=timezone.utc)
+    cutoff = current_time - timedelta(days=30)
+    observation_count = 0
+    active_history_keys = {
+        _market_history_key(market["city_name"]) for market in markets
+    }
+
+    for filename in os.listdir(history_directory):
+        if not filename.endswith(".json") or filename[:-5] in active_history_keys:
+            continue
+        path = os.path.join(history_directory, filename)
+        with open(path, encoding="utf-8") as handle:
+            history = json.load(handle)
+        if (
+            not isinstance(history, dict)
+            or not isinstance(history.get("city_name"), str)
+            or not isinstance(history.get("observations"), list)
+        ):
+            raise ValueError(f"Invalid market history file: {path}")
+        observations = _retained_market_observations(
+            history["observations"],
+            path,
+            cutoff,
+        )
+        if observations != history["observations"]:
+            _write_json(path, {"city_name": history["city_name"], "observations": observations})
+        observation_count += len(observations)
+
+    for market in markets:
+        city_name = market["city_name"]
+        history_key = _market_history_key(city_name)
+        market["history_key"] = history_key
+        path = os.path.join(history_directory, f"{history_key}.json")
+        history = {"city_name": city_name, "observations": []}
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                history = json.load(handle)
+            if (
+                not isinstance(history, dict)
+                or history.get("city_name") != city_name
+                or not isinstance(history.get("observations"), list)
+            ):
+                raise ValueError(f"Invalid market history file: {path}")
+
+        observations = _retained_market_observations(
+            history["observations"],
+            path,
+            cutoff,
+        )
+
+        if not any(item.get("fetched_at") == fetched_at for item in observations):
+            commodities = {}
+            for item in market.get("commodities", []):
+                values = {}
+                for field, key in (
+                    ("quantity_mt", "stock_mt"),
+                    ("reserve_mt", "reserve_mt"),
+                    ("sell_price", "sell_price"),
+                    ("buy_price", "buy_price"),
+                ):
+                    value = _as_number(item.get(field))
+                    if value is not None and (
+                        not isinstance(value, (int, float)) or not math.isfinite(value)
+                    ):
+                        raise ValueError(
+                            f"Invalid {field} for {city_name}/{item.get('commodity')}."
+                        )
+                    values[key] = value
+                commodities[item["commodity"]] = values
+            observations.append(
+                {
+                    "fetched_at": fetched_at,
+                    "source": market.get("source", ""),
+                    "commodities": commodities,
+                }
+            )
+
+        observations = _retained_market_observations(observations, path, cutoff)
+        _write_json(
+            path,
+            {"city_name": city_name, "observations": observations},
+        )
+        observation_count += len(observations)
+
+    return observation_count
+
+
 def _prefer_direct_deois(markets):
     unique = {}
     for market in markets:
@@ -673,6 +794,7 @@ def export_public_catalog(
     pages_data_path="docs/data/market-data.json",
     image_snapshots=(),
     flight_schedules=None,
+    pages_history_dir=None,
 ):
     fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     catalog_directory = _absolute_path(catalog_dir)
@@ -746,6 +868,17 @@ def export_public_catalog(
 
     live_markets = _prefer_direct_deois(_group_markets(market_rows, "live"))
     stale_markets = _group_markets(market_rows, "stale")
+    for market in live_markets + stale_markets:
+        market["history_key"] = _market_history_key(market["city_name"])
+    history_directory = pages_history_dir or os.path.join(
+        os.path.dirname(_absolute_path(pages_data_path)),
+        "market-history",
+    )
+    history_observation_count = _append_market_history(
+        history_directory,
+        live_markets,
+        fetched_at,
+    )
     snapshot = {
         "generated_at": fetched_at,
         "settlements": [
@@ -771,6 +904,8 @@ def export_public_catalog(
         "market_index": market_index_rows,
         "deois_contracts": deois_contract_rows,
         "portal_contracts": portal_contract_rows,
+        "passenger_demand": sources.get("passenger_demand"),
+        "passenger_demand_error": sources.get("passenger_demand_error", ""),
         "ship_performance": ship_performance_rows,
         "image_snapshots": _ocr_snapshot_payload(image_snapshots, fetched_at),
         "flight_schedules": flight_schedules or {},
@@ -781,6 +916,8 @@ def export_public_catalog(
         "catalog_dir": catalog_directory,
         "market_catalog": market_path,
         "pages_snapshot": snapshot_path,
+        "pages_history_dir": _absolute_path(history_directory),
+        "history_observation_count": history_observation_count,
         "settlement_count": len(settlement_rows),
         "map_feature_count": len(map_feature_rows),
         "image_snapshot_city_count": len(image_snapshots),

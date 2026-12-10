@@ -1,4 +1,5 @@
 import json
+import math
 import re
 import time
 import warnings
@@ -20,6 +21,10 @@ PORTAL_MAP_URL = (
 PORTAL_MARKET_URL = "https://api.risetvp.com/Get/PlotDataInternal"
 PORTAL_CONTRACTS_URL = (
     "https://api.risetvp.com/ContractOfferings/Available"
+    "?token=00000000-0000-0000-0000-000000000000"
+)
+PORTAL_PASSENGER_DEMAND_URL = (
+    "https://api.risetvp.com/Command/GetTicketing"
     "?token=00000000-0000-0000-0000-000000000000"
 )
 
@@ -414,6 +419,70 @@ def fetch_portal_markets(boundaries=None):
     return markets
 
 
+def parse_portal_passenger_demand(payload):
+    if not isinstance(payload, dict):
+        raise ValueError("Portal Ticketing response must be an object.")
+
+    destinations = payload.get("destinations")
+    destination_codes = payload.get("destinationCodes")
+    passengers = payload.get("passengers")
+    rate_table = payload.get("rateTable")
+    size = len(destinations) if isinstance(destinations, list) else 0
+    if not size or not isinstance(destination_codes, list) or len(destination_codes) != size:
+        raise ValueError("Portal Ticketing response has invalid destinations.")
+    if not isinstance(passengers, list) or len(passengers) != size:
+        raise ValueError("Portal Ticketing response has invalid passenger counts.")
+    if not isinstance(rate_table, list) or len(rate_table) != size:
+        raise ValueError("Portal Ticketing response has invalid fare rows.")
+
+    normalized_destinations = []
+    normalized_codes = []
+    normalized_passengers = []
+    normalized_rates = []
+    for index, name in enumerate(destinations):
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(f"Portal Ticketing destination {index} is invalid.")
+        codes = destination_codes[index]
+        passenger_row = passengers[index]
+        rate_row = rate_table[index]
+        if not isinstance(codes, list) or not isinstance(passenger_row, list) or not isinstance(rate_row, list):
+            raise ValueError(f"Portal Ticketing row {index} is invalid.")
+        if len(passenger_row) != size or len(rate_row) != size:
+            raise ValueError(f"Portal Ticketing row {index} has an invalid width.")
+
+        normalized_destinations.append(name.strip().strip("[]").strip())
+        normalized_codes.append([str(code).strip() for code in codes if str(code).strip()])
+        normalized_passengers.append(
+            [_ticketing_number(value, "passenger count") for value in passenger_row]
+        )
+        normalized_rates.append(
+            [_ticketing_number(value, "fare") for value in rate_row]
+        )
+
+    return {
+        "destinations": normalized_destinations,
+        "destination_codes": normalized_codes,
+        "passengers": normalized_passengers,
+        "rate_table": normalized_rates,
+    }
+
+
+def _ticketing_number(value, field):
+    if value in (None, ""):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Portal Ticketing {field} is not numeric.") from exc
+    if not math.isfinite(number) or number < 0:
+        raise ValueError(f"Portal Ticketing {field} must be finite and non-negative.")
+    return int(number) if number.is_integer() else number
+
+
+def fetch_portal_passenger_demand():
+    return parse_portal_passenger_demand(_request_json(PORTAL_PASSENGER_DEMAND_URL))
+
+
 def fetch_public_sources():
     deois_html = _request_text(DEOIS_URL)
     market_html = _request_text(MARKET_URL)
@@ -421,6 +490,17 @@ def fetch_public_sources():
     portal_markets, unavailable_portal_markets = _fetch_portal_market_data(
         portal_boundaries
     )
+    passenger_demand_error = ""
+    try:
+        passenger_demand = fetch_portal_passenger_demand()
+    except (URLError, TimeoutError, ValueError) as exc:
+        passenger_demand = None
+        passenger_demand_error = f"{type(exc).__name__}: {exc}"
+        warnings.warn(
+            f"Portal Ticketing data is unavailable: {passenger_demand_error}",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     return {
         "deois_commodities": parse_deois_html(deois_html),
         "deois_contracts": parse_deois_contracts(deois_html),
@@ -430,4 +510,6 @@ def fetch_public_sources():
         "portal_markets": portal_markets,
         "unavailable_portal_markets": unavailable_portal_markets,
         "portal_contracts": parse_portal_contracts(_request_json(PORTAL_CONTRACTS_URL)),
+        "passenger_demand": passenger_demand,
+        "passenger_demand_error": passenger_demand_error,
     }

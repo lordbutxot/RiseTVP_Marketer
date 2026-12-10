@@ -53,6 +53,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/*.csv data/*.geojson docs/data/market-data.json
+          if compgen -G "docs/data/market-history/*.json" > /dev/null; then
+            git add docs/data/market-history/*.json
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "Refresh published RTVP market data"
             git push origin "$GITHUB_REF_NAME"
@@ -89,8 +92,16 @@ jobs:
           live = len(snapshot.get("markets", []))
           stale = len(snapshot.get("stale_markets", []))
           unavailable = sum(row.get("status") == "unavailable" for row in settlements)
+          ticketing = snapshot.get("passenger_demand") or {}
+          destinations = ticketing.get("destinations", [])
+          route_count = sum(
+              1 for row in ticketing.get("rate_table", [])
+              for fare in row if fare is not None
+          )
           print(f"- Published snapshot timestamp: {snapshot.get('generated_at', 'unknown')}")
           print(f"- Markets: {live} live, {stale} stale; {unavailable} settlements unavailable")
+          print(f"- Passenger Ticketing: {len(destinations)} locations, {route_count} fares; "
+                f"{'available' if ticketing else snapshot.get('passenger_demand_error', 'unavailable')}")
           PY
             fi
           } >> "$GITHUB_STEP_SUMMARY"

@@ -183,6 +183,22 @@ optional user-entered fuel price are all known; rankings otherwise show profit
 after known costs and mark fuel cost unknown. No live API access or credentials
 are required by the website.
 
+The Passenger transport analyzer uses the Portal's public Ticketing snapshot
+for non-stop fares and available passenger demand. The entered expected
+passenger limit is capped by that published demand; the game may board fewer
+passengers based on reputation and group-size rules. Passenger payload mass,
+vehicle rental, fuel, per-passenger fees, alliance tax, and other route costs
+are included only when known. Blank cost inputs remain unpriced and are called
+out beside the ranking. Passenger forecasts use the same selected vehicle and
+route-time settings as the cargo planner; container rentals are not charged.
+
+Clicking a city also shows sell/buy prices relative to the current mean of live
+markets with a known, unlocked price. Its history chart tracks stock,
+sellable stock, and buy/sell prices from live collector snapshots. Histories
+are retained for 30 days (up to 744 observations per city); screenshot OCR is
+not treated as dated history. New deployments begin accumulating this history
+from their first successful refresh.
+
 The desktop refresh creates `data/ship_performance.csv` with each ship's cargo
 configuration, source-backed wiki stats, and performance/rental fields. The
 W-6's published 539 m/s cruise speed at 15 km is converted to 32.34 km/min;
@@ -260,6 +276,7 @@ Automated runs also create `TVI_Output/The_Vieneo_Index.pdf`.
 | `portal_map_features.geojson` | Full map feature geometries, including large polygons |
 | `portal_settlements.csv` | Settlement boundaries, geometry, and market availability |
 | `market_index.csv` | Local and offworld province-wide index indicators |
+| `docs/data/market-history/` | Per-city live stock and price history for the web planner |
 | `deois_contracts.csv` | Public Deois contract listings |
 | `portal_contracts.csv` | Public Portal contract offerings |
 | `ship_performance.csv` | Ship cargo configuration, editable speed/fuel settings, and wiki stats/source links |

@@ -185,6 +185,70 @@ class PublicSourceParserTests(unittest.TestCase):
 
         self.assertIsNone(markets[0]["credit_balance"])
 
+    def test_ticketing_parser_normalizes_fares_and_passenger_demand(self):
+        parsed = online_sources.parse_portal_passenger_demand({
+            "destinations": ["[Alphaville]", "[Deois]"],
+            "destinationCodes": [["VALP", "VAPE"], ["VDEO"]],
+            "passengers": [[None, 12], [8, None]],
+            "rateTable": [[None, 95], [104, None]],
+        })
+
+        self.assertEqual(parsed, {
+            "destinations": ["Alphaville", "Deois"],
+            "destination_codes": [["VALP", "VAPE"], ["VDEO"]],
+            "passengers": [[None, 12], [8, None]],
+            "rate_table": [[None, 95], [104, None]],
+        })
+
+    def test_ticketing_parser_rejects_mismatched_matrices(self):
+        with self.assertRaisesRegex(ValueError, "invalid fare rows"):
+            online_sources.parse_portal_passenger_demand({
+                "destinations": ["Alphaville", "Deois"],
+                "destinationCodes": [[], []],
+                "passengers": [[None, 12], [8, None]],
+                "rateTable": [[None, 95]],
+            })
+
+    def test_ticketing_fetch_uses_anonymous_public_endpoint(self):
+        payload = {
+            "destinations": ["[Alphaville]"],
+            "destinationCodes": [["VALP"]],
+            "passengers": [[None]],
+            "rateTable": [[None]],
+        }
+        with patch("online_sources._request_json", return_value=payload) as request:
+            result = online_sources.fetch_portal_passenger_demand()
+
+        request.assert_called_once_with(online_sources.PORTAL_PASSENGER_DEMAND_URL)
+        self.assertEqual(result["destinations"], ["Alphaville"])
+
+    def test_ticketing_failure_is_reported_without_breaking_market_refresh(self):
+        with patch("online_sources._request_text", return_value=""), patch(
+            "online_sources.parse_deois_html",
+            return_value=[],
+        ), patch(
+            "online_sources.parse_deois_contracts",
+            return_value=[],
+        ), patch(
+            "online_sources.parse_market_html",
+            return_value=[],
+        ), patch(
+            "online_sources.fetch_portal_map",
+            return_value=([], []),
+        ), patch(
+            "online_sources._fetch_portal_market_data",
+            return_value=([], []),
+        ), patch(
+            "online_sources.fetch_portal_passenger_demand",
+            side_effect=URLError("Ticketing unavailable"),
+        ), patch("online_sources._request_json", return_value=[]):
+            with self.assertWarnsRegex(RuntimeWarning, "Ticketing data is unavailable"):
+                sources = online_sources.fetch_public_sources()
+
+        self.assertIsNone(sources["passenger_demand"])
+        self.assertIn("Ticketing unavailable", sources["passenger_demand_error"])
+        self.assertEqual(sources["portal_contracts"], [])
+
     def test_portal_skips_unreadable_settlement_with_warning(self):
         geojson = {
             "type": "FeatureCollection",

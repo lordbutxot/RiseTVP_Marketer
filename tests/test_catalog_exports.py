@@ -162,6 +162,12 @@ class PublicCatalogExportTests(unittest.TestCase):
             }],
             {1: "Test City"},
         )
+        sources["passenger_demand"] = {
+            "destinations": ["Test City", "Other City"],
+            "destination_codes": [[], []],
+            "passengers": [[None, 4], [3, None]],
+            "rate_table": [[None, 100], [90, None]],
+        }
         with tempfile.TemporaryDirectory() as temporary_directory:
             snapshot_path = os.path.join(temporary_directory, "market-data.json")
             catalog_exports.export_public_catalog(
@@ -222,6 +228,66 @@ class PublicCatalogExportTests(unittest.TestCase):
         self.assertEqual(snapshot["settlement_centers"]["Test City"]["longitude"], 1)
         self.assertEqual(snapshot["settlement_centers"]["Test City"]["latitude"], 0.5)
         self.assertEqual(snapshot["flight_schedules"]["Test City"]["Other City"], 15)
+        self.assertEqual(snapshot["passenger_demand"], sources["passenger_demand"])
+        self.assertTrue(test_city["history_key"])
+
+    def test_market_history_appends_and_expires_old_observations(self):
+        market = {
+            "city_name": "Test City",
+            "source": "Portal",
+            "commodities": [{
+                "commodity": "Foodstuffs",
+                "quantity_mt": 100,
+                "reserve_mt": 10,
+                "sell_price": 20,
+                "buy_price": 15,
+            }],
+        }
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            history_key = catalog_exports._market_history_key("Test City")
+            history_path = os.path.join(temporary_directory, f"{history_key}.json")
+            offline_path = os.path.join(temporary_directory, "offline-city.json")
+            with open(history_path, "w", encoding="utf-8") as handle:
+                json.dump({
+                    "city_name": "Test City",
+                    "observations": [{
+                        "fetched_at": "2026-01-01T00:00:00+00:00",
+                        "source": "Portal",
+                        "commodities": {},
+                    }],
+                }, handle)
+            with open(offline_path, "w", encoding="utf-8") as handle:
+                json.dump({
+                    "city_name": "Offline City",
+                    "observations": [{
+                        "fetched_at": "2026-01-01T00:00:00+00:00",
+                        "source": "Portal",
+                        "commodities": {},
+                    }],
+                }, handle)
+
+            catalog_exports._append_market_history(
+                temporary_directory,
+                [market],
+                "2026-12-10T10:00:00+00:00",
+            )
+            market["commodities"][0]["quantity_mt"] = 95
+            catalog_exports._append_market_history(
+                temporary_directory,
+                [market],
+                "2026-12-10T11:00:00+00:00",
+            )
+            with open(history_path, encoding="utf-8") as handle:
+                history = json.load(handle)
+            with open(offline_path, encoding="utf-8") as handle:
+                offline_history = json.load(handle)
+
+        self.assertEqual(len(history["observations"]), 2)
+        self.assertEqual(
+            history["observations"][1]["commodities"]["Foodstuffs"]["stock_mt"],
+            95,
+        )
+        self.assertEqual(offline_history["observations"], [])
 
     def test_unavailable_markets_preserve_last_good_csv_rows(self):
         ship_models = {

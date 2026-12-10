@@ -36,6 +36,7 @@ let plannerSettings = {
   fuelPricePerUnit: null,
 };
 let selectedCity = "";
+const marketHistoryCache = new Map();
 
 const byId = (id) => document.getElementById(id);
 const numeric = (value) => {
@@ -129,6 +130,54 @@ function setOptions(select, values, placeholder) {
   }
 }
 
+function passengerLocationLabel(index) {
+  const demand = snapshot?.passenger_demand;
+  const name = demand?.destinations?.[index] || "";
+  const codes = demand?.destination_codes?.[index] || [];
+  return codes.length ? `${name} (${codes.join(", ")})` : name;
+}
+
+function loadPassengerSelectors() {
+  const demand = snapshot?.passenger_demand;
+  const originSelect = byId("passenger-origin");
+  const destinationSelect = byId("passenger-destination");
+  originSelect.replaceChildren();
+  destinationSelect.replaceChildren();
+
+  if (!demand?.destinations?.length) {
+    setOptions(originSelect, [], "Ticketing data unavailable");
+    setOptions(destinationSelect, [], "Ticketing data unavailable");
+    byId("passenger-data-status").textContent =
+      snapshot?.passenger_demand_error ||
+      "No public Ticketing demand was included in this snapshot.";
+    return;
+  }
+
+  demand.destinations.forEach((name, index) => {
+    for (const select of [originSelect, destinationSelect]) {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = passengerLocationLabel(index) || name;
+      select.append(option);
+    }
+  });
+  originSelect.value = "0";
+  const destinationIndex = demand.destinations.findIndex((_, index) =>
+    index !== 0 &&
+    numeric(demand.rate_table?.[0]?.[index]) !== null &&
+    numeric(demand.rate_table[0][index]) > 0 &&
+    numeric(demand.passengers?.[0]?.[index]) > 0,
+  );
+  destinationSelect.value = String(destinationIndex > 0 ? destinationIndex : 1);
+  const fareCount = (demand.rate_table || []).reduce(
+    (count, row) => count + row.filter((fare) => numeric(fare) !== null).length,
+    0,
+  );
+  byId("passenger-data-status").textContent =
+    `${demand.destinations.length} Ticketing locations · ${fareCount} fare entries · ` +
+    `snapshot ${snapshot.generated_at || "time unknown"}`;
+}
+
 function getSettlements() {
   const settlements = snapshot?.settlements || [];
   if (settlements.length) return settlements;
@@ -170,6 +219,7 @@ function loadSelectors() {
   updateRentalControls();
   byId("market-count").textContent =
     `${(snapshot?.markets || []).length} live markets · ${locations.length} city boundaries`;
+  loadPassengerSelectors();
 }
 
 function updateCargoCapacity() {
@@ -668,6 +718,336 @@ function renderTopDeals() {
   }
 }
 
+function readPassengerInputs() {
+  const definitions = [
+    ["limit", "passenger-limit", null],
+    ["payloadMt", "passenger-load-mt", null],
+    ["feePerPassenger", "passenger-fee", null],
+    ["taxPercent", "passenger-tax", 100],
+    ["otherCost", "passenger-other-cost", null],
+  ];
+  const values = {};
+  for (const [key, id, maximum] of definitions) {
+    const raw = byId(id).value.trim();
+    if (!raw) {
+      values[key] = null;
+      continue;
+    }
+    const value = numeric(raw);
+    if (value === null || value < 0 || (maximum !== null && value > maximum)) {
+      return { error: `Enter a valid non-negative value for ${byId(id).labels[0].textContent.trim()}.` };
+    }
+    values[key] = value;
+  }
+  if (values.limit === null) {
+    return { error: "Enter an expected passenger limit; use 0 to model no passengers." };
+  }
+  values.limit = Math.floor(values.limit);
+  return { values };
+}
+
+function getPassengerRouteData(originIndex, destinationIndex, passengerLimit) {
+  const demand = snapshot?.passenger_demand;
+  if (
+    !demand ||
+    originIndex === destinationIndex ||
+    !Number.isInteger(originIndex) ||
+    !Number.isInteger(destinationIndex)
+  ) {
+    return null;
+  }
+  const fare = numeric(demand.rate_table?.[originIndex]?.[destinationIndex]);
+  const availablePassengers = numeric(
+    demand.passengers?.[originIndex]?.[destinationIndex],
+  );
+  if (fare === null || fare <= 0 || availablePassengers === null) return null;
+  const passengers = Math.min(
+    Math.floor(availablePassengers),
+    Math.max(0, passengerLimit),
+  );
+  return {
+    originIndex,
+    destinationIndex,
+    origin: demand.destinations[originIndex],
+    destination: demand.destinations[destinationIndex],
+    farePerPassenger: fare,
+    demand: Math.floor(availablePassengers),
+    passengers,
+    grossRevenue: fare * passengers,
+  };
+}
+
+function getPassengerRentalCost(tripTime, ship) {
+  if (!byId("ship-rented").checked) return 0;
+  if (tripTime === null) return null;
+  const dailyRate = numeric(ship?.rental_cost_per_day);
+  return dailyRate === null
+    ? null
+    : dailyRate * (tripTime / GAME_DAY_MINUTES);
+}
+
+function getPassengerFuelEstimate(tripTime, ship, payloadMt) {
+  const emptyBurn = numeric(ship?.fuel_burn_empty_per_min);
+  const payloadBurn = numeric(ship?.fuel_burn_per_mt_per_min);
+  if (
+    tripTime === null ||
+    tripTime < 0 ||
+    emptyBurn === null ||
+    payloadBurn === null ||
+    (payloadBurn > 0 && payloadMt === null)
+  ) {
+    return { units: null, cost: null };
+  }
+  const units = tripTime * (emptyBurn + payloadBurn * (payloadMt ?? 0));
+  const fuelPrice = numeric(byId("fuel-price").value);
+  return {
+    units,
+    cost: fuelPrice === null || fuelPrice < 0 ? null : units * fuelPrice,
+  };
+}
+
+function getPassengerEconomics(route, estimate, ship, inputs) {
+  const rentalCost = getPassengerRentalCost(estimate.tripTime, ship);
+  const fuel = getPassengerFuelEstimate(
+    estimate.tripTime,
+    ship,
+    inputs.payloadMt,
+  );
+  const feeCost =
+    inputs.feePerPassenger === null
+      ? null
+      : inputs.feePerPassenger * route.passengers;
+  const taxCost =
+    inputs.taxPercent === null
+      ? null
+      : route.grossRevenue * (inputs.taxPercent / 100);
+  const otherCost = inputs.otherCost;
+  const profitAfterKnownCosts =
+    route.grossRevenue -
+    (feeCost ?? 0) -
+    (taxCost ?? 0) -
+    (otherCost ?? 0) -
+    (rentalCost ?? 0) -
+    (fuel.cost ?? 0);
+  return {
+    rentalCost,
+    fuel,
+    feeCost,
+    taxCost,
+    feesAndTax:
+      feeCost === null || taxCost === null ? null : feeCost + taxCost,
+    otherCost,
+    profitAfterKnownCosts,
+  };
+}
+
+function getPassengerEstimate(route, allowManualInput = false) {
+  const originName = route.origin;
+  const destinationName = route.destination;
+  const matchesMainRoute =
+    sameCityName(originName, byId("origin").value) &&
+    sameCityName(destinationName, byId("destination").value);
+  return getRouteEstimate(
+    originName,
+    destinationName,
+    currentShip(),
+    allowManualInput && matchesMainRoute,
+  );
+}
+
+function renderPassengerRoute() {
+  const result = byId("passenger-route-result");
+  result.replaceChildren();
+  if (!snapshot?.passenger_demand) {
+    result.textContent =
+      snapshot?.passenger_demand_error ||
+      "Passenger fares are not available in the published snapshot.";
+    return;
+  }
+  const { values, error } = readPassengerInputs();
+  if (error) {
+    result.textContent = error;
+    return;
+  }
+  const route = getPassengerRouteData(
+    Number(byId("passenger-origin").value),
+    Number(byId("passenger-destination").value),
+    values.limit,
+  );
+  if (!route) {
+    result.textContent =
+      "No published fare and passenger demand are available for this non-stop route.";
+    return;
+  }
+  const estimate = getPassengerEstimate(route, true);
+  const economics = getPassengerEconomics(route, estimate, currentShip(), values);
+  addMetric(result, "Passenger demand", `${fmt(route.demand)} available`);
+  addMetric(result, "Expected passengers", fmt(route.passengers));
+  addMetric(result, "Fare / passenger", `${fmt(route.farePerPassenger)} CR`);
+  addMetric(result, "Gross revenue", `${fmt(route.grossRevenue)} CR`);
+  addMetric(
+    result,
+    "Passenger fees + alliance tax",
+    economics.feesAndTax === null
+      ? "Incomplete; enter both values"
+      : `${fmt(economics.feesAndTax, 2)} CR`,
+  );
+  addMetric(
+    result,
+    "Other route costs",
+    economics.otherCost === null
+      ? "Unknown"
+      : `${fmt(economics.otherCost, 2)} CR`,
+  );
+  addMetric(
+    result,
+    "Vehicle rental",
+    economics.rentalCost === null
+      ? "Enter rental rate and route time"
+      : `${fmt(economics.rentalCost, 2)} CR`,
+  );
+  addMetric(
+    result,
+    "Fuel",
+    economics.fuel.cost === null
+      ? "Unknown or unpriced"
+      : `${fmt(economics.fuel.cost, 2)} CR`,
+  );
+  addMetric(
+    result,
+    "Revenue after known costs",
+    economics.rentalCost === null
+      ? "Unknown; required rental cost is unavailable"
+      : `${fmt(economics.profitAfterKnownCosts, 2)} CR`,
+  );
+  if (estimate.tripTime !== null) {
+    addMetric(
+      result,
+      "Estimated flight time",
+      `${fmt(estimate.tripTime, 1)} min (${estimate.source})`,
+    );
+  } else {
+    addMetric(result, "Estimated flight time", "Unavailable for this route");
+  }
+  if (economics.fuel.units === null) {
+    addMetric(result, "Fuel estimate", "Needs verified burn rates and payload mass");
+  } else {
+    addMetric(result, "Fuel estimate", `${fmt(economics.fuel.units, 2)} units`);
+  }
+}
+
+function renderPassengerDeals() {
+  const body = byId("passenger-deals");
+  body.replaceChildren();
+  const note = byId("passenger-ranking-note");
+  note.textContent = "";
+  note.hidden = true;
+  if (!snapshot?.passenger_demand) {
+    appendEmptyRow(
+      body,
+      13,
+      snapshot?.passenger_demand_error || "Portal Ticketing data is unavailable.",
+    );
+    return;
+  }
+  const { values, error } = readPassengerInputs();
+  if (error) {
+    appendEmptyRow(body, 13, error);
+    return;
+  }
+
+  const candidates = [];
+  let rentalCostUnknown = false;
+  let unpricedFuelCount = 0;
+  const demand = snapshot.passenger_demand;
+  for (let originIndex = 0; originIndex < demand.destinations.length; originIndex += 1) {
+    for (
+      let destinationIndex = 0;
+      destinationIndex < demand.destinations.length;
+      destinationIndex += 1
+    ) {
+      const route = getPassengerRouteData(
+        originIndex,
+        destinationIndex,
+        values.limit,
+      );
+      if (!route || route.passengers <= 0) continue;
+      const estimate = getPassengerEstimate(route);
+      const economics = getPassengerEconomics(route, estimate, currentShip(), values);
+      if (economics.rentalCost === null) {
+        rentalCostUnknown = true;
+        continue;
+      }
+      if (economics.fuel.cost === null) unpricedFuelCount += 1;
+      if (economics.profitAfterKnownCosts > 0) {
+        candidates.push({
+          ...route,
+          ...economics,
+          tripTime: estimate.tripTime,
+        });
+      }
+    }
+  }
+  const warnings = [];
+  if (values.feePerPassenger === null) {
+    warnings.push("Passenger fees are unknown and are not deducted.");
+  }
+  if (values.taxPercent === null) {
+    warnings.push("Alliance tax is unknown and is not deducted.");
+  }
+  if (values.otherCost === null) {
+    warnings.push("Other route costs are unknown and are not deducted.");
+  }
+  if (rentalCostUnknown) {
+    warnings.push("Routes requiring an unknown vehicle rental cost are omitted.");
+  }
+  if (unpricedFuelCount) {
+    warnings.push(`Fuel is unavailable or unpriced for ${unpricedFuelCount} routes.`);
+  }
+  if (values.payloadMt === null) {
+    warnings.push("Passenger payload mass is unset; fuel cost may omit payload burn.");
+  }
+  if (warnings.length) {
+    note.textContent = warnings.join(" ");
+    note.hidden = false;
+  }
+
+  candidates.sort((first, second) =>
+    second.profitAfterKnownCosts - first.profitAfterKnownCosts,
+  );
+  if (!candidates.length) {
+    appendEmptyRow(body, 13, "No positive passenger routes remain after configured costs.");
+    return;
+  }
+  for (const [index, route] of candidates.slice(0, 10).entries()) {
+    const values = [
+      String(index + 1),
+      passengerLocationLabel(route.originIndex),
+      passengerLocationLabel(route.destinationIndex),
+      fmt(route.demand),
+      fmt(route.passengers),
+      route.tripTime === null ? "Unknown" : `${fmt(route.tripTime, 1)} min`,
+      `${fmt(route.farePerPassenger)} CR`,
+      `${fmt(route.grossRevenue)} CR`,
+      route.feesAndTax === null
+        ? "Incomplete"
+        : `${fmt(route.feesAndTax, 2)} CR`,
+      route.otherCost === null ? "Unknown" : `${fmt(route.otherCost, 2)} CR`,
+      route.rentalCost === null ? "Unknown" : `${fmt(route.rentalCost, 2)} CR`,
+      route.fuel.cost === null ? "Unknown" : `${fmt(route.fuel.cost, 2)} CR`,
+      `${fmt(route.profitAfterKnownCosts, 2)} CR`,
+    ];
+    const row = document.createElement("tr");
+    values.forEach((value, cellIndex) => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      if (cellIndex === 12) cell.className = "positive";
+      row.append(cell);
+    });
+    body.append(row);
+  }
+}
+
 function renderRoute() {
   const result = byId("route-result");
   result.replaceChildren();
@@ -842,12 +1222,39 @@ function formatCityValue(value, suffix = "") {
   return number === null ? "—" : `${fmt(number)}${suffix}`;
 }
 
+function getLivePriceAverage(commodity, field) {
+  const prices = [];
+  for (const market of snapshot?.markets || []) {
+    const item = getCommodity(market, commodity);
+    const price = numeric(item?.[field]);
+    if (price === null || price <= 0) continue;
+    const imageItem = findImageCommodity(market.city_name, commodity);
+    const locked =
+      field === "sell_price"
+        ? item?.sell_locked === true || imageItem?.sell_locked === true
+        : item?.buy_locked === true || imageItem?.buy_locked === true;
+    if (!locked) prices.push(price);
+  }
+  return prices.length
+    ? prices.reduce((total, price) => total + price, 0) / prices.length
+    : null;
+}
+
+function formatPriceVsAverage(price, average, isLive) {
+  const value = numeric(price);
+  if (!isLive) return "Not averaged";
+  if (value === null || average === null) return "—";
+  const difference = ((value - average) / average) * 100;
+  return `${difference >= 0 ? "+" : ""}${fmt(difference, 1)}% (${fmt(average)} mean)`;
+}
+
 function renderCitySourceRows(sourceLabel, marketRows, snapshotRows) {
   const values = new Map();
   for (const market of marketRows) {
     for (const item of market.commodities || []) values.set(item.commodity, item);
   }
   for (const item of snapshotRows || []) values.set(item.commodity, item);
+  const isLive = sourceLabel.startsWith("Live ");
   for (const [commodity, item] of values) {
     const row = document.createElement("tr");
     const sellPrice = numeric(item.sell_price);
@@ -871,6 +1278,16 @@ function renderCitySourceRows(sourceLabel, marketRows, snapshotRows) {
       formatCityValue(maximum, " MT"),
       formatCityValue(available, " MT"),
       formatCityValue(cityBuyCapacity, " MT"),
+      formatPriceVsAverage(
+        sellPrice,
+        getLivePriceAverage(commodity, "sell_price"),
+        isLive && !item.sell_locked,
+      ),
+      formatPriceVsAverage(
+        buyPrice,
+        getLivePriceAverage(commodity, "buy_price"),
+        isLive && !item.buy_locked,
+      ),
       `${sellState}; ${buyState}`,
     ];
     for (const value of cells) {
@@ -880,6 +1297,192 @@ function renderCitySourceRows(sourceLabel, marketRows, snapshotRows) {
     }
     byId("city-market-data").append(row);
   }
+}
+
+function getHistoryMarket(cityName) {
+  return [...(snapshot?.markets || []), ...(snapshot?.stale_markets || [])].find(
+    (market) => sameCityName(market.city_name, cityName),
+  );
+}
+
+function clearCityHistory(message) {
+  byId("city-history-status").textContent = message;
+  byId("city-history-chart").replaceChildren();
+  byId("city-history-commodity").replaceChildren();
+}
+
+function loadCityHistoryCommodities(history) {
+  const select = byId("city-history-commodity");
+  const previous = select.value;
+  const commodities = [
+    ...new Set(
+      (history.observations || []).flatMap((observation) =>
+        Object.keys(observation.commodities || {}),
+      ),
+    ),
+  ].sort((first, second) => first.localeCompare(second));
+  select.replaceChildren();
+  for (const commodity of commodities) {
+    const option = document.createElement("option");
+    option.value = commodity;
+    option.textContent = commodity;
+    select.append(option);
+  }
+  if (commodities.includes(previous)) select.value = previous;
+  else if (commodities.length) select.value = commodities[0];
+}
+
+function renderCityHistory() {
+  const historyMarket = getHistoryMarket(selectedCity);
+  const history = historyMarket?.history_key
+    ? marketHistoryCache.get(historyMarket.history_key)
+    : null;
+  const chart = byId("city-history-chart");
+  chart.replaceChildren();
+  if (!history) return;
+
+  const commodity = byId("city-history-commodity").value;
+  const metric = byId("city-history-metric").value;
+  const metricLabels = {
+    stock_mt: "Stock (MT)",
+    sellable_mt: "Available to sell (MT)",
+    sell_price: "City sells (CR/MT)",
+    buy_price: "City buys (CR/MT)",
+  };
+  const observations = (history.observations || [])
+    .map((observation) => {
+      const item = observation.commodities?.[commodity];
+      if (!item) return null;
+      const value =
+        metric === "sellable_mt"
+          ? numeric(item.stock_mt) === null || numeric(item.reserve_mt) === null
+            ? null
+            : Math.max(0, item.stock_mt - item.reserve_mt)
+          : numeric(item[metric]);
+      return value === null
+        ? null
+        : { timestamp: observation.fetched_at, value };
+    })
+    .filter(Boolean);
+  if (!observations.length) {
+    byId("city-history-status").textContent =
+      `No ${metricLabels[metric].toLowerCase()} observations for ${commodity}.`;
+    return;
+  }
+
+  const width = 640;
+  const height = 190;
+  const padding = { top: 16, right: 18, bottom: 30, left: 18 };
+  const values = observations.map((point) => point.value);
+  const minimum = Math.min(...values);
+  const maximum = Math.max(...values);
+  const plotWidth = width - padding.left - padding.right;
+  const plotHeight = height - padding.top - padding.bottom;
+  const points = observations.map((point, index) => {
+    const x =
+      padding.left +
+      (observations.length === 1 ? plotWidth / 2 : (index / (observations.length - 1)) * plotWidth);
+    const y =
+      padding.top +
+      plotHeight -
+      (maximum === minimum ? plotHeight / 2 : ((point.value - minimum) / (maximum - minimum)) * plotHeight);
+    return { ...point, x, y };
+  });
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.setAttribute("role", "img");
+  const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+  title.textContent = `${selectedCity} ${commodity} ${metricLabels[metric]} history`;
+  svg.append(title);
+  const axis = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  axis.setAttribute("class", "chart-axis");
+  axis.setAttribute("x1", String(padding.left));
+  axis.setAttribute("x2", String(width - padding.right));
+  axis.setAttribute("y1", String(height - padding.bottom));
+  axis.setAttribute("y2", String(height - padding.bottom));
+  svg.append(axis);
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+  line.setAttribute("class", "chart-line");
+  line.setAttribute("points", points.map((point) => `${point.x},${point.y}`).join(" "));
+  svg.append(line);
+  const latest = points[points.length - 1];
+  const marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  marker.setAttribute("class", "chart-point");
+  marker.setAttribute("cx", String(latest.x));
+  marker.setAttribute("cy", String(latest.y));
+  marker.setAttribute("r", "5");
+  svg.append(marker);
+  for (const [point, anchor] of [
+    [points[0], "start"],
+    [latest, "end"],
+  ]) {
+    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    label.setAttribute("class", "chart-label");
+    label.setAttribute("text-anchor", anchor);
+    label.setAttribute(
+      "x",
+      String(anchor === "start" ? padding.left : width - padding.right),
+    );
+    label.setAttribute("y", String(height - 7));
+    label.textContent = new Date(point.timestamp).toLocaleString();
+    svg.append(label);
+  }
+  chart.append(svg);
+
+  const first = points[0];
+  const change = latest.value - first.value;
+  const percentChange =
+    first.value === 0 ? null : (change / Math.abs(first.value)) * 100;
+  const changeText =
+    percentChange === null
+      ? `${fmt(change, 2)} from first observation`
+      : `${change >= 0 ? "+" : ""}${fmt(change, 2)} (${percentChange >= 0 ? "+" : ""}${fmt(percentChange, 1)}%)`;
+  byId("city-history-status").textContent =
+    `${points.length} live observations · ${metricLabels[metric]}: ${fmt(latest.value, 2)} latest · ` +
+    `${changeText} since ${new Date(first.timestamp).toLocaleString()}.`;
+}
+
+async function loadCityHistory(cityName) {
+  const historyMarket = getHistoryMarket(cityName);
+  if (!historyMarket?.history_key) {
+    clearCityHistory("No live-market history is available for this city yet.");
+    return;
+  }
+  const historyKey = historyMarket.history_key;
+  if (!marketHistoryCache.has(historyKey)) {
+    byId("city-history-status").textContent = "Loading published market history…";
+    try {
+      const response = await fetch(
+        `./data/market-history/${encodeURIComponent(historyKey)}.json`,
+        { cache: "no-store" },
+      );
+      if (response.status === 404) {
+        if (selectedCity === cityName) {
+          clearCityHistory("No history file yet; observations begin with the next published refresh.");
+        }
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(`History request failed (${response.status}).`);
+      }
+      const history = await response.json();
+      if (
+        !sameCityName(history.city_name, cityName) ||
+        !Array.isArray(history.observations)
+      ) {
+        throw new Error("Published history has an invalid city or observation list.");
+      }
+      marketHistoryCache.set(historyKey, history);
+    } catch (error) {
+      if (selectedCity === cityName) {
+        clearCityHistory(`Could not load market history: ${error.message}`);
+      }
+      return;
+    }
+  }
+  if (selectedCity !== cityName) return;
+  loadCityHistoryCommodities(marketHistoryCache.get(historyKey));
+  renderCityHistory();
 }
 
 function showCityDetails(cityName) {
@@ -910,7 +1513,7 @@ function showCityDetails(cityName) {
     renderCitySourceRows("Screenshot OCR", [], imageSnapshot.commodities || []);
   }
   if (!liveMarkets.length && !staleMarkets.length && !imageSnapshot) {
-    appendEmptyRow(body, 10, "No live market, stale market, or screenshot OCR data is available for this city.");
+    appendEmptyRow(body, 12, "No live market, stale market, or screenshot OCR data is available for this city.");
   }
 
   const dataStatus = liveMarkets.length
@@ -947,6 +1550,8 @@ function showCityDetails(cityName) {
     : imageSnapshot
       ? "Screenshot footer totals were not recognized."
       : "";
+  clearCityHistory("Loading published market history…");
+  void loadCityHistory(cityName);
   panel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -954,6 +1559,8 @@ function render() {
   if (!snapshot) return;
   renderTopDeals();
   renderRoute();
+  renderPassengerRoute();
+  renderPassengerDeals();
   renderSettlements();
 }
 
@@ -1031,6 +1638,24 @@ byId("containers-rented").addEventListener("change", () => {
   "trip-time",
   "route-distance",
 ].forEach((id) => byId(id).addEventListener("input", render));
+[
+  "passenger-origin",
+  "passenger-destination",
+  "passenger-limit",
+  "passenger-load-mt",
+  "passenger-fee",
+  "passenger-tax",
+  "passenger-other-cost",
+].forEach((id) =>
+  byId(id).addEventListener(
+    id === "passenger-origin" || id === "passenger-destination"
+      ? "change"
+      : "input",
+    render,
+  ),
+);
+byId("city-history-commodity").addEventListener("change", renderCityHistory);
+byId("city-history-metric").addEventListener("change", renderCityHistory);
 ["cruise-speed", "fuel-empty", "fuel-per-mt", "fuel-price", "ship-rent-rate", "container-rent-rate"].forEach((id) =>
   byId(id).addEventListener("input", render),
 );
