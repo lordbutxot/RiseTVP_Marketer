@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-10T19:18:12+00:00",
+  "generated_at": "2026-12-10T19:30:52+00:00",
   "settlements": [
     {
       "territory_id": "29",
       "settlement": "Deois",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "153236400",
       "last_error": "Portal denied market data (HTTP 403) for Deois.",
@@ -16,7 +16,7 @@
       "territory_id": "1",
       "settlement": "Alphaville",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "2617729",
       "last_error": "Portal denied market data (HTTP 403) for Alphaville.",
@@ -27,7 +27,7 @@
       "territory_id": "8",
       "settlement": "Kansas",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "2056068",
       "last_error": "Portal denied market data (HTTP 403) for Kansas.",
@@ -38,7 +38,7 @@
       "territory_id": "13",
       "settlement": "Arcridge",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "6576787",
       "last_error": "Portal denied market data (HTTP 403) for Arcridge.",
@@ -49,7 +49,7 @@
       "territory_id": "63",
       "settlement": "Deadwood",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "1353180",
       "last_error": "Portal denied market data (HTTP 403) for Deadwood.",
@@ -60,7 +60,7 @@
       "territory_id": "35",
       "settlement": "Epsilon Ridge",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Epsilon Ridge.",
@@ -71,7 +71,7 @@
       "territory_id": "4",
       "settlement": "Ederar Outpost",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "9009",
       "last_error": "Portal denied market data (HTTP 403) for Ederar Outpost.",
@@ -82,7 +82,7 @@
       "territory_id": "75",
       "settlement": "Outer D",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "10685670",
       "last_error": "Portal denied market data (HTTP 403) for Outer D.",
@@ -93,7 +93,7 @@
       "territory_id": "15",
       "settlement": "Bethleham",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "2032289",
       "last_error": "Portal denied market data (HTTP 403) for Bethleham.",
@@ -104,7 +104,7 @@
       "territory_id": "46",
       "settlement": "3M Comstock",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "669494",
       "last_error": "Portal denied market data (HTTP 403) for 3M Comstock.",
@@ -115,7 +115,7 @@
       "territory_id": "67",
       "settlement": "Freedom",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "1434767",
       "last_error": "Portal denied market data (HTTP 403) for Freedom.",
@@ -126,7 +126,7 @@
       "territory_id": "11",
       "settlement": "Vega Point",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "85689",
       "last_error": "Portal denied market data (HTTP 403) for Vega Point.",
@@ -137,7 +137,7 @@
       "territory_id": "41",
       "settlement": "Lancaster",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "80644",
       "last_error": "Portal denied market data (HTTP 403) for Lancaster.",
@@ -148,7 +148,7 @@
       "territory_id": "25",
       "settlement": "Trinity",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "1109249",
       "last_error": "Portal denied market data (HTTP 403) for Trinity.",
@@ -159,7 +159,7 @@
       "territory_id": "48",
       "settlement": "Sharney",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "529684",
       "last_error": "Portal denied market data (HTTP 403) for Sharney.",
@@ -170,7 +170,7 @@
       "territory_id": "71",
       "settlement": "Gettysburg",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "5400554",
       "last_error": "Portal denied market data (HTTP 403) for Gettysburg.",
@@ -181,7 +181,7 @@
       "territory_id": "57",
       "settlement": "Solaris",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "250000",
       "last_error": "Portal denied market data (HTTP 403) for Solaris.",
@@ -192,7 +192,7 @@
       "territory_id": "6",
       "settlement": "Sharney ORE",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "15418",
       "last_error": "Portal denied market data (HTTP 403) for Sharney ORE.",
@@ -203,7 +203,7 @@
       "territory_id": "56",
       "settlement": "Erie",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "151463",
       "last_error": "Portal denied market data (HTTP 403) for Erie.",
@@ -214,7 +214,7 @@
       "territory_id": "69",
       "settlement": "Terrazul",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "1361480",
       "last_error": "Portal denied market data (HTTP 403) for Terrazul.",
@@ -225,7 +225,7 @@
       "territory_id": "26",
       "settlement": "Pimlico",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "36441",
       "last_error": "Portal denied market data (HTTP 403) for Pimlico.",
@@ -236,7 +236,7 @@
       "territory_id": "9",
       "settlement": "Praxis Outpost",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "647",
       "last_error": "Portal denied market data (HTTP 403) for Praxis Outpost.",
@@ -247,7 +247,7 @@
       "territory_id": "21",
       "settlement": "Papanui",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Papanui.",
@@ -258,7 +258,7 @@
       "territory_id": "53",
       "settlement": "Soviet Union",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "7249",
       "last_error": "Portal denied market data (HTTP 403) for Soviet Union.",
@@ -269,7 +269,7 @@
       "territory_id": "7",
       "settlement": "SharneyDubs AGRI",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "18432",
       "last_error": "Portal denied market data (HTTP 403) for SharneyDubs AGRI.",
@@ -280,7 +280,7 @@
       "territory_id": "3",
       "settlement": "Redhaven",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Redhaven.",
@@ -291,7 +291,7 @@
       "territory_id": "10",
       "settlement": "Sandpoint Station",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "14",
       "last_error": "Portal denied market data (HTTP 403) for Sandpoint Station.",
@@ -302,7 +302,7 @@
       "territory_id": "12",
       "settlement": "Port Rim",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Port Rim.",
@@ -313,7 +313,7 @@
       "territory_id": "22",
       "settlement": "Cedar Junction",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "0",
       "last_error": "Portal denied market data (HTTP 403) for Cedar Junction.",
@@ -324,7 +324,7 @@
       "territory_id": "23",
       "settlement": "New Dallas",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for New Dallas.",
@@ -335,7 +335,7 @@
       "territory_id": "24",
       "settlement": "TTG Ion Legacy",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "250000",
       "last_error": "Portal denied market data (HTTP 403) for TTG Ion Legacy.",
@@ -346,7 +346,7 @@
       "territory_id": "17",
       "settlement": "Elderwood",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Elderwood.",
@@ -357,7 +357,7 @@
       "territory_id": "19",
       "settlement": "Novo Terra",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Novo Terra.",
@@ -368,7 +368,7 @@
       "territory_id": "20",
       "settlement": "Stratford",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "0",
       "last_error": "Portal denied market data (HTTP 403) for Stratford.",
@@ -379,7 +379,7 @@
       "territory_id": "14",
       "settlement": "Cape Wyndmid",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "77696",
       "last_error": "Portal denied market data (HTTP 403) for Cape Wyndmid.",
@@ -390,7 +390,7 @@
       "territory_id": "49",
       "settlement": "O-4 Crash Site",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for O-4 Crash Site.",
@@ -401,7 +401,7 @@
       "territory_id": "51",
       "settlement": "SHARNEYDUBS OUTLET STORE",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "2385446",
       "last_error": "Portal denied market data (HTTP 403) for SHARNEYDUBS OUTLET STORE.",
@@ -412,7 +412,7 @@
       "territory_id": "43",
       "settlement": "Mina",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "0",
       "last_error": "Portal denied market data (HTTP 403) for Mina.",
@@ -423,7 +423,7 @@
       "territory_id": "44",
       "settlement": "New Thun",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for New Thun.",
@@ -434,7 +434,7 @@
       "territory_id": "45",
       "settlement": "Jelsos",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "275860",
       "last_error": "Portal denied market data (HTTP 403) for Jelsos.",
@@ -445,7 +445,7 @@
       "territory_id": "54",
       "settlement": "Orion's Crest",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "0",
       "last_error": "Portal denied market data (HTTP 403) for Orion's Crest.",
@@ -456,7 +456,7 @@
       "territory_id": "59",
       "settlement": "Neu Leuna",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Neu Leuna.",
@@ -467,7 +467,7 @@
       "territory_id": "60",
       "settlement": "Chojeir Military Base",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "0",
       "last_error": "Portal denied market data (HTTP 403) for Chojeir Military Base.",
@@ -478,7 +478,7 @@
       "territory_id": "61",
       "settlement": "Christmas Town",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "295158",
       "last_error": "Portal denied market data (HTTP 403) for Christmas Town.",
@@ -489,7 +489,7 @@
       "territory_id": "62",
       "settlement": "Ichtinium",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Ichtinium.",
@@ -500,7 +500,7 @@
       "territory_id": "70",
       "settlement": "Middle Island",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Middle Island.",
@@ -511,7 +511,7 @@
       "territory_id": "68",
       "settlement": "Clarkson's Field",
       "status": "unavailable",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "",
       "credit_balance": "",
       "last_error": "Portal denied market data (HTTP 403) for Clarkson's Field.",
@@ -522,7 +522,7 @@
       "territory_id": "76",
       "settlement": "TTG Null",
       "status": "stale",
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "last_success_at": "2026-12-10T11:00:58+00:00",
       "credit_balance": "2000000",
       "last_error": "Portal denied market data (HTTP 403) for TTG Null.",
@@ -4249,7 +4249,7 @@
   ],
   "market_index": [
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Local",
       "commodity": "Rare/Precious",
       "value_cr_per_mt": 5717,
@@ -4259,7 +4259,7 @@
       "unrealized_cr": -210571
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Local",
       "commodity": "Foodstuffs",
       "value_cr_per_mt": 796,
@@ -4269,7 +4269,7 @@
       "unrealized_cr": -6462
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Local",
       "commodity": "Natural Materials",
       "value_cr_per_mt": 20,
@@ -4279,7 +4279,7 @@
       "unrealized_cr": 26
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Local",
       "commodity": "Fuel Ore",
       "value_cr_per_mt": 49,
@@ -4289,7 +4289,7 @@
       "unrealized_cr": 510
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Local",
       "commodity": "Consumer Goods",
       "value_cr_per_mt": 7562,
@@ -4299,7 +4299,7 @@
       "unrealized_cr": -7941190
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Local",
       "commodity": "Fabricated Material",
       "value_cr_per_mt": 182,
@@ -4309,7 +4309,7 @@
       "unrealized_cr": 4706
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Local",
       "commodity": "Refined Fuel",
       "value_cr_per_mt": 223,
@@ -4319,7 +4319,7 @@
       "unrealized_cr": -132055
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Offworld",
       "commodity": "Rare/Precious",
       "value_cr_per_mt": 8532,
@@ -4329,7 +4329,7 @@
       "unrealized_cr": -4654
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Offworld",
       "commodity": "Foodstuffs",
       "value_cr_per_mt": 1050,
@@ -4339,7 +4339,7 @@
       "unrealized_cr": 3619
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Offworld",
       "commodity": "Natural Materials",
       "value_cr_per_mt": 28,
@@ -4349,7 +4349,7 @@
       "unrealized_cr": 100
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Offworld",
       "commodity": "Fuel Ore",
       "value_cr_per_mt": 75,
@@ -4359,7 +4359,7 @@
       "unrealized_cr": null
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Offworld",
       "commodity": "Consumer Goods",
       "value_cr_per_mt": 14334,
@@ -4369,7 +4369,7 @@
       "unrealized_cr": null
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Offworld",
       "commodity": "Fabricated Material",
       "value_cr_per_mt": 237,
@@ -4379,7 +4379,7 @@
       "unrealized_cr": 3015
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "scope": "Offworld",
       "commodity": "Refined Fuel",
       "value_cr_per_mt": 335,
@@ -4391,7 +4391,7 @@
   ],
   "deois_contracts": [
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deois Farm 01",
       "apn": "35603139",
       "distance_km": 7,
@@ -4401,7 +4401,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deois Farm 01",
       "apn": "35603139",
       "distance_km": 7,
@@ -4411,7 +4411,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #02",
       "apn": "35603138",
       "distance_km": 7.3,
@@ -4421,7 +4421,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #02",
       "apn": "35603138",
       "distance_km": 7.3,
@@ -4431,7 +4431,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deois Farm 04",
       "apn": "35603140",
       "distance_km": 7.5,
@@ -4441,7 +4441,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deois Farm 04",
       "apn": "35603140",
       "distance_km": 7.5,
@@ -4451,7 +4451,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deios Farm 02",
       "apn": "35603137",
       "distance_km": 8.5,
@@ -4461,7 +4461,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deios Farm 02",
       "apn": "35603137",
       "distance_km": 8.5,
@@ -4471,7 +4471,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Townhall 3",
       "apn": "35603141",
       "distance_km": 8.8,
@@ -4481,7 +4481,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Townhall 3",
       "apn": "35603141",
       "distance_km": 8.8,
@@ -4491,7 +4491,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deois Farm 06",
       "apn": "35613139",
       "distance_km": 9.3,
@@ -4501,7 +4501,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deois Farm 06",
       "apn": "35613139",
       "distance_km": 9.3,
@@ -4511,7 +4511,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deios Farm 03",
       "apn": "35613138",
       "distance_km": 9.6,
@@ -4521,7 +4521,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deios Farm 03",
       "apn": "35613138",
       "distance_km": 9.6,
@@ -4531,7 +4531,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deois Farm 05",
       "apn": "35613140",
       "distance_km": 9.7,
@@ -4541,7 +4541,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deois Farm 05",
       "apn": "35613140",
       "distance_km": 9.7,
@@ -4551,7 +4551,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #04",
       "apn": "35613137",
       "distance_km": 10.5,
@@ -4561,7 +4561,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #04",
       "apn": "35613137",
       "distance_km": 10.5,
@@ -4571,7 +4571,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deois Farm 07",
       "apn": "35613141",
       "distance_km": 10.8,
@@ -4581,7 +4581,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deois Farm 07",
       "apn": "35613141",
       "distance_km": 10.8,
@@ -4591,7 +4591,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #01",
       "apn": "35623139",
       "distance_km": 11.6,
@@ -4601,7 +4601,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #01",
       "apn": "35623139",
       "distance_km": 11.6,
@@ -4611,7 +4611,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Rana's house on lake Deois",
       "apn": "35623138",
       "distance_km": 11.8,
@@ -4621,7 +4621,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Rana's house on lake Deois",
       "apn": "35623138",
       "distance_km": 11.8,
@@ -4631,7 +4631,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #05",
       "apn": "35613136",
       "distance_km": 11.9,
@@ -4641,7 +4641,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #05",
       "apn": "35613136",
       "distance_km": 11.9,
@@ -4651,7 +4651,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #03",
       "apn": "35623140",
       "distance_km": 12,
@@ -4661,7 +4661,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #03",
       "apn": "35623140",
       "distance_km": 12,
@@ -4671,7 +4671,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #07",
       "apn": "35623137",
       "distance_km": 12.6,
@@ -4681,7 +4681,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #07",
       "apn": "35623137",
       "distance_km": 12.6,
@@ -4691,7 +4691,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Skippy's Pad",
       "apn": "35623141",
       "distance_km": 12.9,
@@ -4701,7 +4701,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Skippy's Pad",
       "apn": "35623141",
       "distance_km": 12.9,
@@ -4711,7 +4711,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #06",
       "apn": "35623136",
       "distance_km": 13.7,
@@ -4721,7 +4721,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #06",
       "apn": "35623136",
       "distance_km": 13.7,
@@ -4731,7 +4731,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #09",
       "apn": "35633139",
       "distance_km": 14,
@@ -4741,7 +4741,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #09",
       "apn": "35633139",
       "distance_km": 14,
@@ -4751,7 +4751,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #08",
       "apn": "35633138",
       "distance_km": 14.1,
@@ -4761,7 +4761,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #08",
       "apn": "35633138",
       "distance_km": 14.1,
@@ -4771,7 +4771,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #10",
       "apn": "35633140",
       "distance_km": 14.3,
@@ -4781,7 +4781,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #10",
       "apn": "35633140",
       "distance_km": 14.3,
@@ -4791,7 +4791,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #03",
       "apn": "35543144",
       "distance_km": 14.3,
@@ -4801,7 +4801,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #03",
       "apn": "35543144",
       "distance_km": 14.3,
@@ -4811,7 +4811,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #12",
       "apn": "35633141",
       "distance_km": 15.1,
@@ -4821,7 +4821,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #12",
       "apn": "35633141",
       "distance_km": 15.1,
@@ -4831,7 +4831,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D TownHall",
       "apn": "35533144",
       "distance_km": 15.5,
@@ -4841,7 +4841,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "TownHall",
       "apn": "35533144",
       "distance_km": 15.5,
@@ -4851,7 +4851,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine #11",
       "apn": "35643140",
       "distance_km": 16.6,
@@ -4861,7 +4861,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine #11",
       "apn": "35643140",
       "distance_km": 16.6,
@@ -4871,7 +4871,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Townhall 2",
       "apn": "35543145",
       "distance_km": 16.6,
@@ -4881,7 +4881,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Townhall 2",
       "apn": "35543145",
       "distance_km": 16.6,
@@ -4891,7 +4891,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #01",
       "apn": "35523144",
       "distance_km": 16.9,
@@ -4901,7 +4901,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #01",
       "apn": "35523144",
       "distance_km": 16.9,
@@ -4911,7 +4911,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #05",
       "apn": "35533145",
       "distance_km": 17.6,
@@ -4921,7 +4921,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #05",
       "apn": "35533145",
       "distance_km": 17.6,
@@ -4931,7 +4931,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #02",
       "apn": "35513144",
       "distance_km": 18.5,
@@ -4941,7 +4941,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #02",
       "apn": "35513144",
       "distance_km": 18.5,
@@ -4951,7 +4951,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #04",
       "apn": "35523145",
       "distance_km": 18.9,
@@ -4961,7 +4961,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #04",
       "apn": "35523145",
       "distance_km": 18.9,
@@ -4971,7 +4971,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #10",
       "apn": "35513145",
       "distance_km": 20.3,
@@ -4981,7 +4981,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #10",
       "apn": "35513145",
       "distance_km": 20.3,
@@ -4991,7 +4991,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #09",
       "apn": "35503145",
       "distance_km": 21.9,
@@ -5001,7 +5001,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #09",
       "apn": "35503145",
       "distance_km": 21.9,
@@ -5011,7 +5011,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #07",
       "apn": "35493145",
       "distance_km": 23.6,
@@ -5021,7 +5021,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #07",
       "apn": "35493145",
       "distance_km": 23.6,
@@ -5031,7 +5031,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #08",
       "apn": "35483145",
       "distance_km": 25.4,
@@ -5041,7 +5041,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #08",
       "apn": "35483145",
       "distance_km": 25.4,
@@ -5051,7 +5051,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Parks Bi-State",
       "apn": "35473145",
       "distance_km": 27.3,
@@ -5061,7 +5061,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Parks Bi-State",
       "apn": "35473145",
       "distance_km": 27.3,
@@ -5071,7 +5071,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Lounge",
       "apn": "35463145",
       "distance_km": 29.2,
@@ -5081,7 +5081,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Lounge",
       "apn": "35463145",
       "distance_km": 29.2,
@@ -5091,7 +5091,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 01 OD",
       "apn": "35513129",
       "distance_km": 29.5,
@@ -5101,7 +5101,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 01 OD",
       "apn": "35513129",
       "distance_km": 29.5,
@@ -5111,7 +5111,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 20 OD",
       "apn": "35473132",
       "distance_km": 29.7,
@@ -5121,7 +5121,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 20 OD",
       "apn": "35473132",
       "distance_km": 29.7,
@@ -5131,7 +5131,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 02 OD",
       "apn": "35503129",
       "distance_km": 30.8,
@@ -5141,7 +5141,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 02 OD",
       "apn": "35503129",
       "distance_km": 30.8,
@@ -5151,7 +5151,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #12",
       "apn": "35453145",
       "distance_km": 31.2,
@@ -5161,7 +5161,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #12",
       "apn": "35453145",
       "distance_km": 31.2,
@@ -5171,7 +5171,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 11 OD",
       "apn": "35473131",
       "distance_km": 31.4,
@@ -5181,7 +5181,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 11 OD",
       "apn": "35473131",
       "distance_km": 31.4,
@@ -5191,7 +5191,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 19 OD",
       "apn": "35463132",
       "distance_km": 31.6,
@@ -5201,7 +5201,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 19 OD",
       "apn": "35463132",
       "distance_km": 31.6,
@@ -5211,7 +5211,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 03 OD",
       "apn": "35493129",
       "distance_km": 32.1,
@@ -5221,7 +5221,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 03 OD",
       "apn": "35493129",
       "distance_km": 32.1,
@@ -5231,7 +5231,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 12 OD",
       "apn": "35463131",
       "distance_km": 33.2,
@@ -5241,7 +5241,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 12 OD",
       "apn": "35463131",
       "distance_km": 33.2,
@@ -5251,7 +5251,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 06 OD",
       "apn": "35473130",
       "distance_km": 33.2,
@@ -5261,7 +5261,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 06 OD",
       "apn": "35473130",
       "distance_km": 33.2,
@@ -5271,7 +5271,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine West #11",
       "apn": "35443145",
       "distance_km": 33.2,
@@ -5281,7 +5281,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine West #11",
       "apn": "35443145",
       "distance_km": 33.2,
@@ -5291,7 +5291,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine South 01",
       "apn": "35563152",
       "distance_km": 33.3,
@@ -5301,7 +5301,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine South 01",
       "apn": "35563152",
       "distance_km": 33.3,
@@ -5311,7 +5311,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 18 OD",
       "apn": "35453132",
       "distance_km": 33.5,
@@ -5321,7 +5321,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 18 OD",
       "apn": "35453132",
       "distance_km": 33.5,
@@ -5331,7 +5331,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 04 OD",
       "apn": "35483129",
       "distance_km": 33.5,
@@ -5341,7 +5341,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 04 OD",
       "apn": "35483129",
       "distance_km": 33.5,
@@ -5351,7 +5351,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 13 OD",
       "apn": "35453131",
       "distance_km": 35,
@@ -5361,7 +5361,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 13 OD",
       "apn": "35453131",
       "distance_km": 35,
@@ -5371,7 +5371,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 05 OD",
       "apn": "35473129",
       "distance_km": 35.1,
@@ -5381,7 +5381,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 05 OD",
       "apn": "35473129",
       "distance_km": 35.1,
@@ -5391,7 +5391,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Townhall 4",
       "apn": "35433145",
       "distance_km": 35.3,
@@ -5401,7 +5401,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Townhall 4",
       "apn": "35433145",
       "distance_km": 35.3,
@@ -5411,7 +5411,7 @@
       "atm": "✓"
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 17 OD",
       "apn": "35443132",
       "distance_km": 35.5,
@@ -5421,7 +5421,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 17 OD",
       "apn": "35443132",
       "distance_km": 35.5,
@@ -5431,7 +5431,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine South 02",
       "apn": "35563153",
       "distance_km": 35.8,
@@ -5441,7 +5441,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine South 02",
       "apn": "35563153",
       "distance_km": 35.8,
@@ -5451,7 +5451,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 15 OD",
       "apn": "35453130",
       "distance_km": 36.6,
@@ -5461,7 +5461,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 15 OD",
       "apn": "35453130",
       "distance_km": 36.6,
@@ -5471,7 +5471,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 07 OD",
       "apn": "35463129",
       "distance_km": 36.7,
@@ -5481,7 +5481,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 07 OD",
       "apn": "35463129",
       "distance_km": 36.7,
@@ -5491,7 +5491,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 14 OD",
       "apn": "35443131",
       "distance_km": 36.9,
@@ -5501,7 +5501,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 14 OD",
       "apn": "35443131",
       "distance_km": 36.9,
@@ -5511,7 +5511,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Townhall 5",
       "apn": "35423145",
       "distance_km": 37.4,
@@ -5521,7 +5521,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Townhall 5",
       "apn": "35423145",
       "distance_km": 37.4,
@@ -5531,7 +5531,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 08 OD",
       "apn": "35453129",
       "distance_km": 38.4,
@@ -5541,7 +5541,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 08 OD",
       "apn": "35453129",
       "distance_km": 38.4,
@@ -5551,7 +5551,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D City Mine South 03",
       "apn": "35563154",
       "distance_km": 38.4,
@@ -5561,7 +5561,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "City Mine South 03",
       "apn": "35563154",
       "distance_km": 38.4,
@@ -5571,7 +5571,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 16 OD",
       "apn": "35443130",
       "distance_km": 38.5,
@@ -5581,7 +5581,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 16 OD",
       "apn": "35443130",
       "distance_km": 38.5,
@@ -5591,7 +5591,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 09 OD",
       "apn": "35443129",
       "distance_km": 40.1,
@@ -5601,7 +5601,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 09 OD",
       "apn": "35443129",
       "distance_km": 40.1,
@@ -5611,7 +5611,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deois South Farm 01",
       "apn": "35563155",
       "distance_km": 40.9,
@@ -5621,7 +5621,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deois South Farm 01",
       "apn": "35563155",
       "distance_km": 40.9,
@@ -5631,7 +5631,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Refinery 10 OD",
       "apn": "35433129",
       "distance_km": 41.9,
@@ -5641,7 +5641,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Refinery 10 OD",
       "apn": "35433129",
       "distance_km": 41.9,
@@ -5651,7 +5651,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deois South Farm 02",
       "apn": "35563156",
       "distance_km": 43.5,
@@ -5661,7 +5661,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deois South Farm 02",
       "apn": "35563156",
       "distance_km": 43.5,
@@ -5671,7 +5671,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Outer D Deois South Farm 03",
       "apn": "35563157",
       "distance_km": 46,
@@ -5681,7 +5681,7 @@
       "atm": ""
     },
     {
-      "fetched_at": "2026-12-10T19:18:12+00:00",
+      "fetched_at": "2026-12-10T19:30:52+00:00",
       "name": "Deois South Farm 03",
       "apn": "35563157",
       "distance_km": 46,
@@ -6769,7 +6769,7 @@
     {
       "city_name": "Alphaville",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -6866,7 +6866,7 @@
     {
       "city_name": "Bethleham",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -6963,7 +6963,7 @@
     {
       "city_name": "CapeW",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7060,7 +7060,7 @@
     {
       "city_name": "Comstock",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7152,7 +7152,7 @@
     {
       "city_name": "Deadwood",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7249,7 +7249,7 @@
     {
       "city_name": "Deois",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7346,7 +7346,7 @@
     {
       "city_name": "Ederar",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7438,7 +7438,7 @@
     {
       "city_name": "Erie",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7535,7 +7535,7 @@
     {
       "city_name": "Freedom",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7632,7 +7632,7 @@
     {
       "city_name": "Gettysburg",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7729,7 +7729,7 @@
     {
       "city_name": "Jelsos",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7826,7 +7826,7 @@
     {
       "city_name": "Kansas",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -7923,7 +7923,7 @@
     {
       "city_name": "Lancaster",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -8020,7 +8020,7 @@
     {
       "city_name": "Outer D",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -8117,7 +8117,7 @@
     {
       "city_name": "Papanui",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -8214,7 +8214,7 @@
     {
       "city_name": "Pimlico",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -8311,7 +8311,7 @@
     {
       "city_name": "Sharney",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -8408,7 +8408,7 @@
     {
       "city_name": "Solaris",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -8500,7 +8500,7 @@
     {
       "city_name": "SovietUnion",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -8597,7 +8597,7 @@
     {
       "city_name": "Terrazul",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -8687,9 +8687,9 @@
       "totals": null
     },
     {
-      "city_name": "Vegapoint",
+      "city_name": "Vega Point",
       "source": "Screenshot OCR",
-      "processed_at": "2026-12-10T19:18:12+00:00",
+      "processed_at": "2026-12-10T19:30:52+00:00",
       "commodities": [
         {
           "commodity": "Rare/Precious",
