@@ -229,6 +229,9 @@ class PublicCatalogExportTests(unittest.TestCase):
         self.assertEqual(snapshot["settlement_centers"]["Test City"]["latitude"], 0.5)
         self.assertEqual(snapshot["flight_schedules"]["Test City"]["Other City"], 15)
         self.assertEqual(snapshot["passenger_demand"], sources["passenger_demand"])
+        self.assertEqual(
+            snapshot["passenger_demand_fetched_at"], snapshot["generated_at"]
+        )
         self.assertTrue(test_city["history_key"])
 
     def test_market_history_appends_and_expires_old_observations(self):
@@ -456,6 +459,61 @@ class PublicCatalogExportTests(unittest.TestCase):
 
         self.assertEqual(rows[0]["rental_cost_per_day"], "125.5")
         self.assertEqual(rows[0]["container_rental_cost_per_day"], "8")
+
+    def test_ship_performance_preserves_passenger_capacity_and_zero_values(self):
+        ship_models = {
+            "Test Ship": {
+                "cargo_base": 1,
+                "max_containers": 2,
+                "container_mt": 5,
+                "passenger_capacity": 6,
+                "max_passenger_containers": 3,
+                "passenger_container_capacity": 4,
+            }
+        }
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            performance_path = os.path.join(
+                temporary_directory, "ship_performance.csv"
+            )
+            with open(performance_path, "w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(
+                    handle, fieldnames=catalog_exports.SHIP_PERFORMANCE_FIELDS
+                )
+                writer.writeheader()
+                writer.writerow({
+                    "ship": "Test Ship",
+                    "base_cargo_mt": 1,
+                    "max_containers": 2,
+                    "container_mt": 5,
+                    "passenger_capacity": "0",
+                    "max_passenger_containers": "0",
+                    "passenger_container_capacity": "0",
+                })
+
+            rows = catalog_exports._ship_performance_rows(performance_path, ship_models)
+
+        self.assertEqual(rows[0]["passenger_capacity"], "0")
+        self.assertEqual(rows[0]["max_passenger_containers"], "0")
+        self.assertEqual(rows[0]["passenger_container_capacity"], "0")
+
+    def test_ship_performance_uses_configured_passenger_capacity(self):
+        ship_models = {
+            "W-6 Manx": {
+                "cargo_base": 7,
+                "max_containers": 3,
+                "container_mt": 17,
+                "passenger_capacity": 6,
+            }
+        }
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            rows = catalog_exports._ship_performance_rows(
+                os.path.join(temporary_directory, "ship_performance.csv"),
+                ship_models,
+            )
+
+        self.assertEqual(rows[0]["passenger_capacity"], 6)
+        self.assertEqual(rows[0]["max_passenger_containers"], "")
 
 
 if __name__ == "__main__":

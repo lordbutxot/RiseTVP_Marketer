@@ -13,7 +13,7 @@
     <div>
       <p class="eyebrow">Rise The Vieneo Province</p>
       <h1>Trade Planner</h1>
-      <p class="subtitle">Market intelligence, cargo trading, passenger transport, and route estimates.</p>
+      <p class="subtitle">Market intelligence, cargo trading, resource routes, passenger transport, and route estimates.</p>
     </div>
     <div class="header-status">
       <div id="data-status" class="status" role="status">Loading published data…</div>
@@ -22,22 +22,16 @@
   </header>
 
   <main>
-    <section class="panel planner">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Route calculator</p>
-          <h2>Plan a trip</h2>
-        </div>
-        <span id="market-count" class="badge">No markets loaded</span>
-      </div>
-
-      <div class="form-grid route-grid">
-        <label for="origin">Origin
-          <select id="origin"></select>
-        </label>
-        <label for="destination">Destination
-          <select id="destination"></select>
-        </label>
+    <details id="fleet-config-panel" class="panel collapsible-panel" data-panel="fleet-config" open>
+      <summary class="section-heading panel-summary">
+        <span class="panel-heading-copy">
+          <span class="eyebrow">Shared vehicle configuration</span>
+          <span class="panel-heading-title" role="heading" aria-level="2">Fleet &amp; cargo setup</span>
+        </span>
+        <span id="fleet-config-summary" class="badge">Choose ship</span>
+      </summary>
+      <p class="help">Choose the ship and container allocation once for the trade and passenger tools. Cargo and passenger containers share the ship's total container limit. Unchecked rental options mean owned.</p>
+      <div class="form-grid fleet-grid">
         <div class="route-field">
           <label for="ship">Ship</label>
           <div class="input-option-row">
@@ -48,7 +42,7 @@
           </div>
         </div>
         <div class="route-field">
-          <label for="containers">Containers</label>
+          <label for="containers">Cargo containers</label>
           <div class="input-option-row">
             <input id="containers" type="number" min="0" step="1" value="0">
             <label class="inline-option" for="containers-rented">
@@ -56,6 +50,36 @@
             </label>
           </div>
         </div>
+        <div class="route-field">
+          <label for="passenger-containers">Passenger containers</label>
+          <div class="input-option-row">
+            <input id="passenger-containers" type="number" min="0" step="1" value="0">
+            <label class="inline-option" for="passenger-containers-rented">
+              <input id="passenger-containers-rented" type="checkbox"> Rented
+            </label>
+          </div>
+          <span id="passenger-capacity-summary" class="help">Configure a ship to see passenger capacity.</span>
+        </div>
+      </div>
+      <p id="container-allocation-summary" class="help" aria-live="polite">Shared container slots: configure a ship to see the limit.</p>
+    </details>
+
+    <details id="route-planner-panel" class="panel planner collapsible-panel" data-panel="route-planner" open>
+      <summary class="section-heading panel-summary">
+        <span class="panel-heading-copy">
+          <span class="eyebrow">Route calculator</span>
+          <span class="panel-heading-title" role="heading" aria-level="2">Plan a trip</span>
+        </span>
+        <span id="market-count" class="badge">No markets loaded</span>
+      </summary>
+
+      <div class="form-grid route-grid">
+        <label for="origin">Origin
+          <select id="origin"></select>
+        </label>
+        <label for="destination">Destination
+          <select id="destination"></select>
+        </label>
         <label for="cargo-load">Cargo to load (MT)
           <input id="cargo-load" type="number" min="0" step="1">
           <span id="cargo-capacity" class="help">Capacity: — MT</span>
@@ -71,11 +95,11 @@
           <input id="route-distance" type="number" min="0" step="0.01" placeholder="Uses boundary centers">
         </label>
       </div>
-      <p class="help">Cargo capacity follows the selected ship and container count. Boundary-center distance uses Vieneo's 2,939.6 km mean radius. Deals use the origin city's sell price (what you pay) and destination city's buy price (what you receive); profit per MT is destination buy price minus origin sell price. Quantities respect stock, destination demand, cargo capacity, positive investment limits, and captured buyer credits. When credits are unknown, no cash cap can be applied and the deal is flagged. Profit rankings subtract fuel and rental costs only when the required rates and trip estimates are known; remaining costs are clearly marked unknown. Live Portal balances take precedence over screenshot OCR balances; screenshot balances and lock flags may be stale because capture times are unavailable. Screenshot red/locked prices are excluded from deal calculations. Some settlements may be private or have no readable public market data; they remain selectable, and missing market data is not necessarily a refresh failure. Times use a documented schedule, manual override, or verified ship speed.</p>
+      <p class="help">Cargo capacity follows the shared ship and container configuration. Leave Destination set to “Any destination” to list profitable cargo trades from the selected origin to all destinations. Boundary-center distance uses Vieneo's 2,939.6 km mean radius. Deals use the origin city's sell price (what you pay) and destination city's buy price (what you receive); profit per MT is destination buy price minus origin sell price. Quantities respect stock, destination demand, cargo capacity, positive investment limits, and captured buyer credits. When credits are unknown, no cash cap can be applied and the deal is flagged. Profit rankings subtract fuel and rental costs only when the required rates and trip estimates are known; remaining costs are clearly marked unknown. Live Portal balances take precedence over screenshot OCR balances; screenshot balances and lock flags may be stale because capture times are unavailable. Screenshot red/locked prices are excluded from deal calculations. Some settlements may be private or have no readable public market data; they remain selectable, and missing market data is not necessarily a refresh failure. Times use a documented schedule, manual override, or verified ship speed.</p>
 
       <details class="settings">
         <summary>Ship performance and rental rates</summary>
-        <p class="help">Blank values are intentionally not estimated. Fuel price is an optional user-entered rate applied to all routes; fuel cost is included when both the price and verified burn rates are available. Saved settings stay in this browser. Rental rates are CR per 14-hour in-game day and are prorated by route time.</p>
+        <p class="help">Blank values are intentionally not estimated. Configure verified passenger capacity, passenger-container slots and seats here; unverified values are not guessed. Fuel price is an optional user-entered rate applied to all routes. Saved settings stay in this browser. Rental rates are CR per 14-hour in-game day and are prorated by route time.</p>
         <p id="ship-source" class="help" aria-live="polite"></p>
         <div class="form-grid settings-grid">
           <label>Cruise speed (km/min)
@@ -90,11 +114,23 @@
           <label>Fuel price (CR/unit)
             <input id="fuel-price" type="number" min="0" step="any" placeholder="Optional">
           </label>
+          <label>Ship passenger capacity
+            <input id="passenger-capacity" type="number" min="0" step="1" placeholder="Unknown">
+          </label>
+          <label>Passenger-container slots
+            <input id="passenger-container-slots" type="number" min="0" step="1" placeholder="Unknown">
+          </label>
+          <label>Passengers per container
+            <input id="passenger-container-capacity" type="number" min="0" step="1" placeholder="Unknown">
+          </label>
           <label id="ship-rental-rate-field" hidden>Ship rental (CR / 14-hour day)
             <input id="ship-rent-rate" type="number" min="0" step="any">
           </label>
           <label id="container-rental-rate-field" hidden>Container rental (CR / container / 14-hour day)
             <input id="container-rent-rate" type="number" min="0" step="any">
+          </label>
+          <label id="passenger-container-rental-rate-field" hidden>Passenger-container rental (CR / container / 14-hour day)
+            <input id="passenger-container-rent-rate" type="number" min="0" step="any">
           </label>
         </div>
         <div class="button-row">
@@ -106,17 +142,17 @@
       <div id="route-result" class="result" aria-live="polite">
         Select a route to see current market information.
       </div>
-    </section>
+    </details>
 
-    <section class="panel">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Portal Ticketing demand</p>
-          <h2>Passenger transport analyzer</h2>
-        </div>
-        <p id="passenger-data-status" class="muted" role="status">Waiting for Ticketing data.</p>
-      </div>
-      <p class="help">Uses the public Portal non-stop fare and passenger-demand snapshot, plus the vehicle and performance settings above. Set an expected passenger limit based on your boarding group and reputation; actual boarded passengers may be lower. Enter known per-passenger fees, alliance tax, other route costs, and passenger payload mass. Blank costs or payload are unknown, not zero. Container rental is not included.</p>
+    <details id="passenger-panel" class="panel collapsible-panel" data-panel="passenger" open>
+      <summary class="section-heading panel-summary">
+        <span class="panel-heading-copy">
+          <span class="eyebrow">Portal Ticketing demand</span>
+          <span class="panel-heading-title" role="heading" aria-level="2">Passenger transport analyzer</span>
+        </span>
+        <span id="passenger-data-status" class="muted" role="status">Waiting for Ticketing data.</span>
+      </summary>
+      <p class="help">Uses Portal non-stop fares and demand, capped by the ship and passenger-container configuration in Fleet &amp; cargo setup. Set an optional boarding/group limit for reputation or other game rules. The analyzer uses only configured container slots and seats; rental is charged only when marked rented and a rate is known. Enter known fees, taxes, other costs, and total passenger-plus-container payload mass. Blank costs or payload are unknown, not zero.</p>
       <div class="form-grid route-grid">
         <label for="passenger-origin">Origin
           <select id="passenger-origin"></select>
@@ -124,11 +160,11 @@
         <label for="passenger-destination">Destination
           <select id="passenger-destination"></select>
         </label>
-        <label for="passenger-limit">Expected passenger limit
-          <input id="passenger-limit" type="number" min="0" step="1" value="1">
-          <span class="help">Capped by published route demand</span>
+        <label for="passenger-limit">Boarding/group limit (optional)
+          <input id="passenger-limit" type="number" min="0" step="1" placeholder="No extra limit">
+          <span class="help">Further caps ship capacity and published demand</span>
         </label>
-        <label for="passenger-load-mt">Passenger payload (MT)
+        <label for="passenger-load-mt">Passenger + container payload (MT)
           <input id="passenger-load-mt" type="number" min="0" step="any" placeholder="Needed for payload fuel estimate">
         </label>
         <label for="passenger-fee">Known passenger fee (CR/person)
@@ -145,8 +181,8 @@
         Passenger fare and demand data will appear when the snapshot loads.
       </div>
       <div class="section-heading passenger-ranking-heading">
-        <h3>Top 10 passenger routes</h3>
-        <p class="muted">Ranked by revenue after configured costs; unconfigured costs remain excluded and are flagged.</p>
+        <h3 id="passenger-ranking-title">Top 10 passenger routes</h3>
+        <p id="passenger-ranking-description" class="muted">Ranked by revenue after configured costs; unconfigured costs remain excluded and are flagged.</p>
       </div>
       <p id="passenger-ranking-note" class="muted warning" aria-live="polite" hidden></p>
       <div class="table-wrap">
@@ -155,7 +191,7 @@
             <tr>
               <th>#</th><th>Origin</th><th>Destination</th><th>Demand</th>
               <th>Passengers</th><th>Trip time</th><th>Fare / passenger</th><th>Gross revenue</th>
-              <th>Fees + tax</th><th>Other costs</th><th>Vehicle rental</th><th>Fuel</th>
+              <th>Fees + tax</th><th>Other costs</th><th>Rental costs</th><th>Fuel</th>
               <th>Revenue after known costs</th>
             </tr>
           </thead>
@@ -165,16 +201,16 @@
         </table>
       </div>
       <p class="help">Ticketing fares are non-stop rates from the <a href="https://portal.risetvp.com/" target="_blank" rel="noopener noreferrer">Player Portal</a>. Public demand and the entered passenger limit are estimates; the game may alter actual boarding by reputation, group size, fees, or alliance rules.</p>
-    </section>
+    </details>
 
-    <section class="panel">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Ranked by profit after known costs</p>
-          <h2>Top 10 deals</h2>
-        </div>
-        <p class="muted">Uses the selected ship, cargo load, investment, and configured rental and fuel costs.</p>
-      </div>
+    <details id="top-deals-panel" class="panel collapsible-panel" data-panel="top-deals" open>
+      <summary class="section-heading panel-summary">
+        <span class="panel-heading-copy">
+          <span class="eyebrow">Ranked by profit after known costs</span>
+          <span class="panel-heading-title" role="heading" aria-level="2">Top 10 deals</span>
+        </span>
+      </summary>
+      <p class="muted">Uses the selected ship, cargo load, investment, and configured rental and fuel costs.</p>
       <p id="deal-ranking-note" class="muted warning" aria-live="polite" hidden></p>
       <div class="table-wrap">
         <table>
@@ -191,16 +227,59 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </details>
 
-    <section class="panel">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">City catalog</p>
-          <h2>City / settlement boundaries</h2>
-        </div>
-        <p class="muted">Only city and settlement boundaries are shown. Locations without public market data remain selectable for manual route-time and fuel planning.</p>
+    <details id="resource-routes-panel" class="panel collapsible-panel" data-panel="resource-routes" open>
+      <summary class="section-heading panel-summary">
+        <span class="panel-heading-copy">
+          <span class="eyebrow">Explore a commodity</span>
+          <span class="panel-heading-title" role="heading" aria-level="2">Resource route explorer</span>
+        </span>
+        <span id="resource-count" class="badge">Waiting for market data</span>
+      </summary>
+      <p class="help">Choose a resource to see profitable origin-to-destination trades. Routes use the current ship, cargo capacity, investment limit, buyer credits, and configured rental and fuel costs.</p>
+      <div class="resource-explorer-layout">
+        <section class="resource-browser" aria-labelledby="resource-list-heading">
+          <h3 id="resource-list-heading">Resources</h3>
+          <div id="resource-list" class="resource-list" role="group" aria-label="Available resources"></div>
+        </section>
+        <section class="resource-results" aria-labelledby="resource-route-title">
+          <div class="section-heading resource-results-heading">
+            <h3 id="resource-route-title" aria-live="polite">Choose a resource</h3>
+            <p id="resource-route-count" class="muted"></p>
+          </div>
+          <p id="resource-route-note" class="muted warning" aria-live="polite" hidden></p>
+          <div id="resource-routes-scroll-top" class="table-scroll-top" aria-hidden="true" hidden>
+            <div></div>
+          </div>
+          <div id="resource-routes-table-wrap" class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Origin</th><th>Origin sell price</th>
+                  <th>Destination</th><th>Destination buy price</th><th>Qty (MT)</th>
+                  <th>Buyer credits</th><th>Investment</th><th>Profit / MT</th>
+                  <th>Gross profit</th><th>Trip time</th><th>Rental cost</th>
+                  <th>Fuel cost</th><th>Profit after known costs</th>
+                </tr>
+              </thead>
+              <tbody id="resource-routes">
+                <tr><td colspan="14" class="empty">Choose a resource to explore its profitable routes.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
+    </details>
+
+    <details id="settlements-panel" class="panel collapsible-panel" data-panel="settlements" open>
+      <summary class="section-heading panel-summary">
+        <span class="panel-heading-copy">
+          <span class="eyebrow">City catalog</span>
+          <span class="panel-heading-title" role="heading" aria-level="2">City / settlement boundaries</span>
+        </span>
+      </summary>
+      <p class="muted">Only city and settlement boundaries are shown. Locations without public market data are grouped below and remain selectable for manual route-time and fuel planning.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>City / settlement</th><th>Territory ID</th><th>Market status</th><th>Available credits</th><th>Last successful refresh</th></tr></thead>
@@ -209,7 +288,19 @@
           </tbody>
         </table>
       </div>
-    </section>
+      <details id="unavailable-settlements-panel" class="city-market-foldout" hidden>
+        <summary id="unavailable-settlements-summary">Markets without public data</summary>
+        <p class="muted">These locations have no public market data in the current snapshot. They remain available in route selectors.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>City / settlement</th><th>Territory ID</th><th>Market status</th><th>Available credits</th><th>Last successful refresh</th></tr></thead>
+            <tbody id="unavailable-settlements">
+              <tr><td colspan="5" class="empty">Waiting for city data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </details>
 
     <section id="city-details" class="panel" hidden aria-live="polite">
       <div class="section-heading">
@@ -222,7 +313,7 @@
       <p id="city-details-status" class="muted"></p>
       <p id="city-market-balance" class="help"></p>
       <p id="city-snapshot-totals" class="help"></p>
-      <p class="help">Price comparisons use the current mean of live markets with a known, unlocked price for that commodity and direction. Historical charts use published live-market observations only; screenshot OCR is not used as a dated observation.</p>
+      <p class="help">Price comparisons use the current mean of live markets with a known, unlocked price for that commodity and direction. Commodity choices include this city's captured market data; trend charts use published live-market observations only and begin as scheduled refreshes accumulate. Screenshot OCR is not used as a dated observation.</p>
       <div class="table-wrap">
         <table>
           <thead>

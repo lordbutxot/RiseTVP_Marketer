@@ -2,6 +2,7 @@
 
 const SETTINGS_KEY = "rtvp-ship-performance-v1";
 const PLANNER_SETTINGS_KEY = "rtvp-planner-settings-v1";
+const PANEL_STATE_KEY = "rtvp-panel-state-v1";
 const GAME_DAY_MINUTES = 14 * 60;
 const VIENEO_RADIUS_KM = 2939.6;
 const KM_PER_ANGULAR_DEGREE = (Math.PI * VIENEO_RADIUS_KM) / 180;
@@ -10,6 +11,10 @@ const PERFORMANCE_COLUMNS = [
   "base_cargo_mt",
   "max_containers",
   "container_mt",
+  "passenger_capacity",
+  "max_passenger_containers",
+  "passenger_container_capacity",
+  "passenger_container_rental_cost_per_day",
   "cruise_speed_km_per_min",
   "fuel_burn_empty_per_min",
   "fuel_burn_per_mt_per_min",
@@ -33,9 +38,11 @@ let settingsWarning = "";
 let plannerSettings = {
   shipRented: false,
   containersRented: false,
+  passengerContainersRented: false,
   fuelPricePerUnit: null,
 };
 let selectedCity = "";
+let selectedTradeCommodity = "";
 const marketHistoryCache = new Map();
 
 const byId = (id) => document.getElementById(id);
@@ -51,6 +58,41 @@ function setStatus(message, state) {
   const element = byId("data-status");
   element.textContent = message;
   element.dataset.state = state || "";
+}
+
+function readPanelStates() {
+  let states = {};
+  try {
+    const stored = localStorage.getItem(PANEL_STATE_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new TypeError("Saved panel state must be an object.");
+      }
+      states = parsed;
+    }
+  } catch {
+    settingsWarning =
+      settingsWarning || "Panel preferences could not be loaded; default panels are shown.";
+  }
+
+  for (const panel of document.querySelectorAll(".collapsible-panel[data-panel]")) {
+    const savedState = states[panel.dataset.panel];
+    if (typeof savedState === "boolean") panel.open = savedState;
+    panel.addEventListener("toggle", savePanelStates);
+  }
+}
+
+function savePanelStates() {
+  const states = {};
+  for (const panel of document.querySelectorAll(".collapsible-panel[data-panel]")) {
+    states[panel.dataset.panel] = panel.open;
+  }
+  try {
+    localStorage.setItem(PANEL_STATE_KEY, JSON.stringify(states));
+  } catch {
+    setStatus("Panel preferences could not be saved in this browser.", "error");
+  }
 }
 
 function readOverrides() {
@@ -74,6 +116,7 @@ function readPlannerSettings() {
           shipRented: parsed.shipRented === true || parsed.shipOwnership === "rented",
           containersRented:
             parsed.containersRented === true || parsed.containerOwnership === "rented",
+          passengerContainersRented: parsed.passengerContainersRented === true,
           fuelPricePerUnit:
             numeric(parsed.fuelPricePerUnit) !== null &&
             numeric(parsed.fuelPricePerUnit) >= 0
@@ -95,6 +138,8 @@ function savePlannerSettings() {
   }
   plannerSettings.shipRented = byId("ship-rented").checked;
   plannerSettings.containersRented = byId("containers-rented").checked;
+  plannerSettings.passengerContainersRented =
+    byId("passenger-containers-rented").checked;
   plannerSettings.fuelPricePerUnit = fuelPrice === "" ? null : Number(fuelPrice);
   try {
     localStorage.setItem(PLANNER_SETTINGS_KEY, JSON.stringify(plannerSettings));
@@ -153,6 +198,10 @@ function loadPassengerSelectors() {
     return;
   }
 
+  const anyDestinationOption = document.createElement("option");
+  anyDestinationOption.value = "";
+  anyDestinationOption.textContent = "Any destination";
+  destinationSelect.append(anyDestinationOption);
   demand.destinations.forEach((name, index) => {
     for (const select of [originSelect, destinationSelect]) {
       const option = document.createElement("option");
@@ -175,7 +224,7 @@ function loadPassengerSelectors() {
   );
   byId("passenger-data-status").textContent =
     `${demand.destinations.length} Ticketing locations · ${fareCount} fare entries · ` +
-    `snapshot ${snapshot.generated_at || "time unknown"}`;
+    `Ticketing data ${snapshot.passenger_demand_fetched_at || snapshot.generated_at || "time unknown"}`;
 }
 
 function getSettlements() {
@@ -198,12 +247,12 @@ function loadSelectors() {
     .sort((a, b) => a.localeCompare(b));
   const locations = [...new Set(settlements)];
   setOptions(byId("origin"), locations, "Choose origin");
-  setOptions(byId("destination"), locations, "Choose destination");
+  setOptions(byId("destination"), locations, "Any destination");
   setOptions(byId("ship"), currentShips().map((item) => item.ship), "Choose ship");
 
   if (locations.length) {
     byId("origin").value = locations[0];
-    byId("destination").value = locations[Math.min(1, locations.length - 1)];
+    byId("destination").value = locations[1] || "";
   }
   if (currentShips().length) {
     byId("ship").value = currentShips()[0].ship;
@@ -215,26 +264,73 @@ function loadSelectors() {
   }
   byId("ship-rented").checked = plannerSettings.shipRented;
   byId("containers-rented").checked = plannerSettings.containersRented;
+  byId("passenger-containers-rented").checked =
+    plannerSettings.passengerContainersRented;
   byId("fuel-price").value = plannerSettings.fuelPricePerUnit ?? "";
   updateRentalControls();
+  updateFleetConfigSummary();
   byId("market-count").textContent =
     `${(snapshot?.markets || []).length} live markets · ${locations.length} city boundaries`;
   loadPassengerSelectors();
 }
 
-function updateCargoCapacity() {
+function getContainerLimit(ship = currentShip()) {
+  const limit = numeric(ship?.max_containers);
+  return limit === null ? null : Math.max(0, Math.floor(limit));
+}
+
+function updateContainerAllocation(priority) {
+  const ship = currentShip();
+  const totalSlots = getContainerLimit(ship);
+  const cargoInput = byId("containers");
+  const passengerInput = byId("passenger-containers");
+  const cargoRequested = Math.max(0, Math.floor(numeric(cargoInput.value) ?? 0));
+  const passengerRequested = Math.max(
+    0,
+    Math.floor(numeric(passengerInput.value) ?? 0),
+  );
+  const configuredPassengerLimit = numeric(ship?.max_passenger_containers);
+
+  if (totalSlots === null) {
+    cargoInput.removeAttribute("max");
+    passengerInput.removeAttribute("max");
+    return { cargo: cargoRequested, passenger: passengerRequested, total: null };
+  }
+
+  const passengerLimit =
+    configuredPassengerLimit === null
+      ? totalSlots
+      : Math.min(totalSlots, Math.max(0, Math.floor(configuredPassengerLimit)));
+  let cargo;
+  let passenger;
+  if (priority === "passenger") {
+    passenger = Math.min(passengerRequested, passengerLimit);
+    cargo = Math.min(cargoRequested, Math.max(0, totalSlots - passenger));
+  } else {
+    cargo = Math.min(cargoRequested, totalSlots);
+    passenger = Math.min(
+      passengerRequested,
+      passengerLimit,
+      Math.max(0, totalSlots - cargo),
+    );
+  }
+
+  cargoInput.max = String(Math.max(0, totalSlots - passenger));
+  passengerInput.max = String(
+    Math.min(passengerLimit, Math.max(0, totalSlots - cargo)),
+  );
+  cargoInput.value = String(cargo);
+  passengerInput.value = String(passenger);
+  return { cargo, passenger, total: totalSlots };
+}
+
+function updateCargoCapacity(priority = "cargo") {
   const ship = currentShip();
   if (!ship) return;
-  const maxContainers = Number(ship.max_containers) || 0;
-  const containers = Math.max(
-    0,
-    Math.min(maxContainers, numeric(byId("containers").value) ?? maxContainers),
-  );
-  byId("containers").max = String(maxContainers);
-  byId("containers").value = String(containers);
+  const allocation = updateContainerAllocation(priority);
   const capacity =
     (Number(ship.base_cargo_mt) || 0) +
-    containers * (Number(ship.container_mt) || 0);
+    allocation.cargo * (Number(ship.container_mt) || 0);
   byId("cargo-load").max = String(capacity);
   const currentLoad = numeric(byId("cargo-load").value);
   byId("cargo-load").value = String(
@@ -255,13 +351,28 @@ function loadPerformanceFields() {
   byId("fuel-per-mt").value = ship.fuel_burn_per_mt_per_min ?? "";
   byId("ship-rent-rate").value = ship.rental_cost_per_day ?? "";
   byId("container-rent-rate").value = ship.container_rental_cost_per_day ?? "";
+  byId("passenger-capacity").value = ship.passenger_capacity ?? "";
+  byId("passenger-container-slots").value =
+    ship.max_passenger_containers ?? "";
+  byId("passenger-container-capacity").value =
+    ship.passenger_container_capacity ?? "";
+  byId("passenger-container-rent-rate").value =
+    ship.passenger_container_rental_cost_per_day ?? "";
   const source = byId("ship-source");
   source.replaceChildren();
   const isSet = (value) => value !== "" && value !== null && value !== undefined;
+  const isW6PassengerAlternative =
+    ship.ship === "W-6 Manx" && numeric(ship.passenger_capacity) === 6;
   const stats = [
     isSet(ship.wiki_cargo_bays) ? `${ship.wiki_cargo_bays} cargo bays` : "",
     isSet(ship.wiki_avionics_bays) ? `${ship.wiki_avionics_bays} avionics bays` : "",
     ship.wiki_internal_stowage ? `${ship.wiki_internal_stowage} internal stowage` : "",
+    numeric(ship.passenger_capacity) !== null && !isW6PassengerAlternative
+      ? `${fmt(numeric(ship.passenger_capacity))} built-in passenger seats`
+      : "",
+    isW6PassengerAlternative
+      ? "Bay 0: 7 MT stowage or 6 passengers"
+      : "",
     ship.wiki_maximum_speed ? `Maximum: ${ship.wiki_maximum_speed}` : "",
     ship.wiki_cruising_speed ? `Cruise: ${ship.wiki_cruising_speed}` : "",
   ].filter(Boolean);
@@ -274,6 +385,7 @@ function loadPerformanceFields() {
     link.textContent = "Vehicle source";
     source.append(link);
   }
+  updatePassengerContainerControls();
   updateRentalControls();
 }
 
@@ -281,6 +393,53 @@ function updateRentalControls() {
   byId("ship-rental-rate-field").hidden = !byId("ship-rented").checked;
   byId("container-rental-rate-field").hidden =
     !byId("containers-rented").checked;
+  byId("passenger-container-rental-rate-field").hidden =
+    !byId("passenger-containers-rented").checked;
+}
+
+function updateFleetConfigSummary() {
+  const ship = currentShip();
+  const containerCount = Math.max(
+    0,
+    Math.floor(numeric(byId("containers").value) ?? 0),
+  );
+  const passengerContainerCount = Math.max(
+    0,
+    Math.floor(numeric(byId("passenger-containers").value) ?? 0),
+  );
+  const totalSlots = getContainerLimit(ship);
+  const usedSlots = containerCount + passengerContainerCount;
+  byId("fleet-config-summary").textContent =
+    totalSlots === null
+      ? `${ship?.ship || "No ship selected"} · Container limit unknown`
+      : `${ship?.ship || "No ship selected"} · ${fmt(usedSlots)}/${fmt(totalSlots)} container slots`;
+  byId("container-allocation-summary").textContent =
+    totalSlots === null
+      ? `Shared container slots: ${fmt(containerCount)} cargo + ${fmt(passengerContainerCount)} passenger; total limit unknown.`
+      : `Shared container slots: ${fmt(usedSlots)}/${fmt(totalSlots)} ` +
+        `(${fmt(containerCount)} cargo + ${fmt(passengerContainerCount)} passenger).`;
+}
+
+function updatePassengerContainerControls(priority = "passenger") {
+  const ship = currentShip();
+  const allocation = updateContainerAllocation(priority);
+  const baseCapacity = numeric(ship?.passenger_capacity);
+  const perContainerCapacity = numeric(ship?.passenger_container_capacity);
+  const count = allocation.passenger;
+  const summary = byId("passenger-capacity-summary");
+  if (baseCapacity === null) {
+    summary.textContent = "Set verified passenger capacity in ship settings.";
+  } else if (count > 0 && perContainerCapacity === null) {
+    summary.textContent =
+      `Built-in capacity: ${fmt(baseCapacity)}; set passenger seats per container.`;
+  } else if (count > 0 && allocation.total === null) {
+    summary.textContent =
+      `Built-in capacity: ${fmt(baseCapacity)}; set a total container limit before using containers.`;
+  } else {
+    const additionalCapacity = count * (perContainerCapacity ?? 0);
+    summary.textContent =
+      `Configured capacity: ${fmt(baseCapacity + additionalCapacity)} passengers`;
+  }
 }
 
 function savePerformanceFields() {
@@ -292,9 +451,24 @@ function savePerformanceFields() {
     fuel_burn_per_mt_per_min: byId("fuel-per-mt").value.trim(),
     rental_cost_per_day: byId("ship-rent-rate").value.trim(),
     container_rental_cost_per_day: byId("container-rent-rate").value.trim(),
+    passenger_capacity: byId("passenger-capacity").value.trim(),
+    max_passenger_containers: byId("passenger-container-slots").value.trim(),
+    passenger_container_capacity: byId("passenger-container-capacity").value.trim(),
+    passenger_container_rental_cost_per_day:
+      byId("passenger-container-rent-rate").value.trim(),
   };
+  const integerFields = new Set([
+    "passenger_capacity",
+    "max_passenger_containers",
+    "passenger_container_capacity",
+  ]);
   for (const [field, value] of Object.entries(fields)) {
-    if (value !== "" && (numeric(value) === null || numeric(value) < 0)) {
+    if (
+      value !== "" &&
+      (numeric(value) === null ||
+        numeric(value) < 0 ||
+        (integerFields.has(field) && !Number.isInteger(numeric(value))))
+    ) {
       setStatus(`Enter a non-negative number for ${field.replaceAll("_", " ")}.`, "error");
       return;
     }
@@ -314,12 +488,17 @@ function savePerformanceFields() {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(performanceOverrides));
     plannerSettings.shipRented = byId("ship-rented").checked;
     plannerSettings.containersRented = byId("containers-rented").checked;
+    plannerSettings.passengerContainersRented =
+      byId("passenger-containers-rented").checked;
     plannerSettings.fuelPricePerUnit = fuelPrice === "" ? null : Number(fuelPrice);
     localStorage.setItem(PLANNER_SETTINGS_KEY, JSON.stringify(plannerSettings));
     setStatus(`Saved browser settings for ${ship.ship}.`, "ready");
   } catch (error) {
     setStatus("Could not save settings in this browser; download the CSV instead.", "error");
   }
+  updateCargoCapacity("passenger");
+  updatePassengerContainerControls("passenger");
+  updateFleetConfigSummary();
   render();
 }
 
@@ -514,11 +693,17 @@ function getFuelEstimate(tripTime, ship, cargoMt) {
 
 function getCapacity(ship) {
   if (!ship) return 0;
+  const totalSlots = getContainerLimit(ship) ?? 0;
+  const passengerContainers = Math.max(
+    0,
+    Math.floor(numeric(byId("passenger-containers").value) ?? 0),
+  );
+  const maxCargoContainers = Math.max(0, totalSlots - passengerContainers);
   const containers = Math.max(
     0,
     Math.min(
-      Number(ship.max_containers) || 0,
-      numeric(byId("containers").value) ?? (Number(ship.max_containers) || 0),
+      maxCargoContainers,
+      numeric(byId("containers").value) ?? maxCargoContainers,
     ),
   );
   return (
@@ -609,11 +794,7 @@ function getTrade(source, destination, shipCapacity, investmentAmount) {
   return deals.sort((a, b) => b.tripProfit - a.tripProfit);
 }
 
-function renderTopDeals() {
-  const body = byId("top-deals");
-  body.replaceChildren();
-  byId("deal-ranking-note").textContent = "";
-  byId("deal-ranking-note").hidden = true;
+function getRankedTradeDeals() {
   const capacity = getConfiguredCargo();
   const ship = currentShip();
   const investmentAmount = getInvestmentLimit();
@@ -676,6 +857,27 @@ function renderTopDeals() {
       `${screenshotCreditCount} candidates use screenshot credit caps with unknown capture times.`,
     );
   }
+  return {
+    deals,
+    profitableCandidates,
+    costUncomputable,
+    unpricedFuelCount,
+    rankingNotes,
+  };
+}
+
+function renderTopDeals(ranking) {
+  const body = byId("top-deals");
+  body.replaceChildren();
+  byId("deal-ranking-note").textContent = "";
+  byId("deal-ranking-note").hidden = true;
+  const {
+    deals,
+    profitableCandidates,
+    costUncomputable,
+    unpricedFuelCount,
+    rankingNotes,
+  } = ranking;
   if (rankingNotes.length) {
     byId("deal-ranking-note").textContent = rankingNotes.join(" ");
     byId("deal-ranking-note").hidden = false;
@@ -718,6 +920,145 @@ function renderTopDeals() {
   }
 }
 
+function renderResourceRoutes(ranking) {
+  const resourceList = byId("resource-list");
+  const resources = [
+    ...new Set(
+      (snapshot?.markets || [])
+        .flatMap((market) => (market.commodities || []).map((item) => item.commodity))
+        .filter((commodity) => typeof commodity === "string" && commodity.trim()),
+    ),
+  ].sort((first, second) => first.localeCompare(second));
+  if (!resources.includes(selectedTradeCommodity)) selectedTradeCommodity = "";
+
+  const routeCounts = new Map();
+  for (const deal of ranking.deals) {
+    routeCounts.set(deal.commodity, (routeCounts.get(deal.commodity) || 0) + 1);
+  }
+  resourceList.replaceChildren();
+  for (const commodity of resources) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "resource-option";
+    button.dataset.commodity = commodity;
+    button.setAttribute("aria-pressed", String(commodity === selectedTradeCommodity));
+    const name = document.createElement("span");
+    name.textContent = commodity;
+    const count = document.createElement("span");
+    count.className = "resource-route-count";
+    const routeCount = routeCounts.get(commodity) || 0;
+    count.textContent = `${routeCount} ${routeCount === 1 ? "route" : "routes"}`;
+    button.append(name, count);
+    button.addEventListener("click", () => {
+      selectedTradeCommodity = commodity;
+      render();
+      const selectedButton = [...byId("resource-list").querySelectorAll("button")].find(
+        (item) => item.dataset.commodity === commodity,
+      );
+      selectedButton?.focus();
+    });
+    resourceList.append(button);
+  }
+  byId("resource-count").textContent =
+    `${resources.length} ${resources.length === 1 ? "resource" : "resources"}`;
+  if (!resources.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No market resources are available in the published snapshot.";
+    resourceList.append(empty);
+  }
+
+  const body = byId("resource-routes");
+  body.replaceChildren();
+  const title = byId("resource-route-title");
+  const note = byId("resource-route-note");
+  note.textContent = ranking.rankingNotes.join(" ");
+  note.hidden = ranking.rankingNotes.length === 0;
+  if (!selectedTradeCommodity) {
+    title.textContent = "Choose a resource";
+    byId("resource-route-count").textContent = "";
+    appendEmptyRow(body, 14, "Choose a resource to explore its profitable routes.");
+  } else {
+    title.textContent = selectedTradeCommodity;
+    const deals = ranking.deals.filter(
+      (deal) => deal.commodity === selectedTradeCommodity,
+    );
+    byId("resource-route-count").textContent =
+      `${deals.length} profitable ${deals.length === 1 ? "route" : "routes"}`;
+    if (!deals.length) {
+      appendEmptyRow(
+        body,
+        14,
+        "No profitable routes for this resource with the current ship, cargo, investment, and known-cost settings.",
+      );
+    } else {
+      for (const [index, deal] of deals.entries()) {
+        const row = document.createElement("tr");
+        [
+          String(index + 1),
+          deal.source,
+          `${fmt(deal.sourceSellPrice)} CR`,
+          deal.destination,
+          `${fmt(deal.destinationBuyPrice)} CR`,
+          fmt(deal.quantity),
+          deal.buyerCreditBalance === null
+            ? "Unknown"
+            : `${fmt(deal.buyerCreditBalance)} CR (${deal.buyerCreditSource})`,
+          `${fmt(deal.investment)} CR`,
+          `${fmt(deal.profitPerMt)} CR`,
+          `${fmt(deal.tripProfit)} CR`,
+          deal.tripTime === null ? "Unknown" : `${fmt(deal.tripTime, 1)} min`,
+          `${fmt(deal.rentalCost, 2)} CR`,
+          deal.fuelCost === null ? "Unknown" : `${fmt(deal.fuelCost, 2)} CR`,
+          `${fmt(deal.profitAfterKnownCosts, 2)} CR`,
+        ].forEach((value, cellIndex) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          if (cellIndex === 8 || cellIndex === 13) cell.className = "positive";
+          row.append(cell);
+        });
+        body.append(row);
+      }
+    }
+  }
+  updateResourceScrollbars();
+}
+
+function updateResourceScrollbars() {
+  requestAnimationFrame(() => {
+    const top = byId("resource-routes-scroll-top");
+    const bottom = byId("resource-routes-table-wrap");
+    const table = bottom.querySelector("table");
+    const spacer = top.firstElementChild;
+    if (!table || !spacer) {
+      top.hidden = true;
+      return;
+    }
+
+    const tableWidth = table.scrollWidth;
+    spacer.style.width = `${tableWidth}px`;
+    top.hidden = tableWidth <= bottom.clientWidth;
+    if (!top.hidden) top.scrollLeft = bottom.scrollLeft;
+  });
+}
+
+function initializeResourceScrollbars() {
+  const top = byId("resource-routes-scroll-top");
+  const bottom = byId("resource-routes-table-wrap");
+  top.addEventListener("scroll", () => {
+    if (bottom.scrollLeft !== top.scrollLeft) bottom.scrollLeft = top.scrollLeft;
+  });
+  bottom.addEventListener("scroll", () => {
+    if (top.scrollLeft !== bottom.scrollLeft) top.scrollLeft = bottom.scrollLeft;
+  });
+  byId("resource-routes-panel").addEventListener(
+    "toggle",
+    updateResourceScrollbars,
+  );
+  window.addEventListener("resize", updateResourceScrollbars);
+  updateResourceScrollbars();
+}
+
 function readPassengerInputs() {
   const definitions = [
     ["limit", "passenger-limit", null],
@@ -739,14 +1080,68 @@ function readPassengerInputs() {
     }
     values[key] = value;
   }
-  if (values.limit === null) {
-    return { error: "Enter an expected passenger limit; use 0 to model no passengers." };
+  if (values.limit !== null && !Number.isInteger(values.limit)) {
+    return { error: "The boarding/group limit must be a whole number." };
   }
-  values.limit = Math.floor(values.limit);
+  const rawContainerCount = byId("passenger-containers").value.trim();
+  const passengerContainers = rawContainerCount === ""
+    ? 0
+    : numeric(rawContainerCount);
+  if (
+    passengerContainers === null ||
+    !Number.isInteger(passengerContainers) ||
+    passengerContainers < 0
+  ) {
+    return { error: "Passenger-container count must be a non-negative whole number." };
+  }
+
+  const ship = currentShip();
+  const shipCapacity = numeric(ship?.passenger_capacity);
+  if (shipCapacity === null || !Number.isInteger(shipCapacity) || shipCapacity < 0) {
+    return {
+      error: "Set a verified whole-number passenger capacity for the selected ship in ship settings.",
+    };
+  }
+  const totalContainerLimit = getContainerLimit(ship);
+  const cargoContainers = Math.max(
+    0,
+    Math.floor(numeric(byId("containers").value) ?? 0),
+  );
+  const configuredPassengerLimit = numeric(ship?.max_passenger_containers);
+  if (
+    (totalContainerLimit === null &&
+      passengerContainers + cargoContainers > 0) ||
+    (totalContainerLimit !== null &&
+      passengerContainers + cargoContainers > totalContainerLimit) ||
+    (configuredPassengerLimit !== null &&
+      passengerContainers > configuredPassengerLimit)
+  ) {
+    return {
+      error: "Cargo and passenger containers must fit within the selected ship's shared container limit.",
+    };
+  }
+  if (passengerContainers > 0) {
+    const containerCapacity = numeric(ship?.passenger_container_capacity);
+    if (
+      containerCapacity === null ||
+      !Number.isInteger(containerCapacity) ||
+      containerCapacity < 0
+    ) {
+      return {
+        error: "Set a verified whole-number passenger capacity per container in ship settings.",
+      };
+    }
+  }
+  values.passengerContainers = passengerContainers;
+  values.passengerCapacity =
+    shipCapacity +
+    passengerContainers * (numeric(ship?.passenger_container_capacity) ?? 0);
+  values.passengerContainersRented =
+    byId("passenger-containers-rented").checked;
   return { values };
 }
 
-function getPassengerRouteData(originIndex, destinationIndex, passengerLimit) {
+function getPassengerRouteData(originIndex, destinationIndex, inputs) {
   const demand = snapshot?.passenger_demand;
   if (
     !demand ||
@@ -761,9 +1156,11 @@ function getPassengerRouteData(originIndex, destinationIndex, passengerLimit) {
     demand.passengers?.[originIndex]?.[destinationIndex],
   );
   if (fare === null || fare <= 0 || availablePassengers === null) return null;
+  const demandCount = Math.floor(availablePassengers);
   const passengers = Math.min(
-    Math.floor(availablePassengers),
-    Math.max(0, passengerLimit),
+    demandCount,
+    inputs.passengerCapacity,
+    inputs.limit ?? Number.POSITIVE_INFINITY,
   );
   return {
     originIndex,
@@ -771,19 +1168,42 @@ function getPassengerRouteData(originIndex, destinationIndex, passengerLimit) {
     origin: demand.destinations[originIndex],
     destination: demand.destinations[destinationIndex],
     farePerPassenger: fare,
-    demand: Math.floor(availablePassengers),
+    demand: demandCount,
+    capacity: inputs.passengerCapacity,
     passengers,
     grossRevenue: fare * passengers,
   };
 }
 
-function getPassengerRentalCost(tripTime, ship) {
-  if (!byId("ship-rented").checked) return 0;
-  if (tripTime === null) return null;
-  const dailyRate = numeric(ship?.rental_cost_per_day);
-  return dailyRate === null
-    ? null
-    : dailyRate * (tripTime / GAME_DAY_MINUTES);
+function getPassengerRentalCosts(tripTime, ship, inputs) {
+  let shipCost = 0;
+  if (byId("ship-rented").checked) {
+    const dailyRate = numeric(ship?.rental_cost_per_day);
+    if (tripTime === null || dailyRate === null) {
+      shipCost = null;
+    } else {
+      shipCost = dailyRate * (tripTime / GAME_DAY_MINUTES);
+    }
+  }
+
+  let passengerContainerCost = 0;
+  if (inputs.passengerContainersRented && inputs.passengerContainers > 0) {
+    const dailyRate = numeric(ship?.passenger_container_rental_cost_per_day);
+    if (tripTime === null || dailyRate === null) {
+      passengerContainerCost = null;
+    } else {
+      passengerContainerCost =
+        dailyRate * inputs.passengerContainers * (tripTime / GAME_DAY_MINUTES);
+    }
+  }
+  return {
+    shipCost,
+    passengerContainerCost,
+    total:
+      shipCost === null || passengerContainerCost === null
+        ? null
+        : shipCost + passengerContainerCost,
+  };
 }
 
 function getPassengerFuelEstimate(tripTime, ship, payloadMt) {
@@ -807,7 +1227,7 @@ function getPassengerFuelEstimate(tripTime, ship, payloadMt) {
 }
 
 function getPassengerEconomics(route, estimate, ship, inputs) {
-  const rentalCost = getPassengerRentalCost(estimate.tripTime, ship);
+  const rentals = getPassengerRentalCosts(estimate.tripTime, ship, inputs);
   const fuel = getPassengerFuelEstimate(
     estimate.tripTime,
     ship,
@@ -827,10 +1247,12 @@ function getPassengerEconomics(route, estimate, ship, inputs) {
     (feeCost ?? 0) -
     (taxCost ?? 0) -
     (otherCost ?? 0) -
-    (rentalCost ?? 0) -
+    (rentals.total ?? 0) -
     (fuel.cost ?? 0);
   return {
-    rentalCost,
+    rentalCost: rentals.total,
+    shipRentalCost: rentals.shipCost,
+    passengerContainerRentalCost: rentals.passengerContainerCost,
     fuel,
     feeCost,
     taxCost,
@@ -869,11 +1291,47 @@ function renderPassengerRoute() {
     result.textContent = error;
     return;
   }
-  const route = getPassengerRouteData(
-    Number(byId("passenger-origin").value),
-    Number(byId("passenger-destination").value),
-    values.limit,
-  );
+  const originIndex = Number(byId("passenger-origin").value);
+  const destinationValue = byId("passenger-destination").value;
+  if (destinationValue === "") {
+    const routes = [];
+    for (
+      let destinationIndex = 0;
+      destinationIndex < snapshot.passenger_demand.destinations.length;
+      destinationIndex += 1
+    ) {
+      const route = getPassengerRouteData(originIndex, destinationIndex, values);
+      if (!route || route.passengers <= 0) continue;
+      const estimate = getPassengerEstimate(route);
+      const economics = getPassengerEconomics(route, estimate, currentShip(), values);
+      routes.push({ route, economics });
+    }
+    if (!routes.length) {
+      result.textContent =
+        "No published fare and passenger demand are available from this origin with the current passenger capacity.";
+      return;
+    }
+    routes.sort(
+      (first, second) =>
+        second.economics.profitAfterKnownCosts -
+        first.economics.profitAfterKnownCosts,
+    );
+    const best = routes[0];
+    addMetric(result, "Origin", passengerLocationLabel(originIndex));
+    addMetric(result, "Destinations with demand", fmt(routes.length));
+    addMetric(
+      result,
+      "Best destination",
+      passengerLocationLabel(best.route.destinationIndex),
+    );
+    addMetric(
+      result,
+      "Best revenue after known costs",
+      `${fmt(best.economics.profitAfterKnownCosts, 2)} CR`,
+    );
+    return;
+  }
+  const route = getPassengerRouteData(originIndex, Number(destinationValue), values);
   if (!route) {
     result.textContent =
       "No published fare and passenger demand are available for this non-stop route.";
@@ -882,6 +1340,7 @@ function renderPassengerRoute() {
   const estimate = getPassengerEstimate(route, true);
   const economics = getPassengerEconomics(route, estimate, currentShip(), values);
   addMetric(result, "Passenger demand", `${fmt(route.demand)} available`);
+  addMetric(result, "Configured capacity", `${fmt(route.capacity)} passengers`);
   addMetric(result, "Expected passengers", fmt(route.passengers));
   addMetric(result, "Fare / passenger", `${fmt(route.farePerPassenger)} CR`);
   addMetric(result, "Gross revenue", `${fmt(route.grossRevenue)} CR`);
@@ -901,9 +1360,23 @@ function renderPassengerRoute() {
   );
   addMetric(
     result,
-    "Vehicle rental",
-    economics.rentalCost === null
+    "Ship rental",
+    economics.shipRentalCost === null
       ? "Enter rental rate and route time"
+      : `${fmt(economics.shipRentalCost, 2)} CR`,
+  );
+  addMetric(
+    result,
+    "Passenger-container rental",
+    economics.passengerContainerRentalCost === null
+      ? "Enter rental rate and route time"
+      : `${fmt(economics.passengerContainerRentalCost, 2)} CR`,
+  );
+  addMetric(
+    result,
+    "Total rental costs",
+    economics.rentalCost === null
+      ? "Unknown; required rental rate or route time is unavailable"
       : `${fmt(economics.rentalCost, 2)} CR`,
   );
   addMetric(
@@ -917,7 +1390,7 @@ function renderPassengerRoute() {
     result,
     "Revenue after known costs",
     economics.rentalCost === null
-      ? "Unknown; required rental cost is unavailable"
+      ? "Unknown; required rental costs are unavailable"
       : `${fmt(economics.profitAfterKnownCosts, 2)} CR`,
   );
   if (estimate.tripTime !== null) {
@@ -942,6 +1415,16 @@ function renderPassengerDeals() {
   const note = byId("passenger-ranking-note");
   note.textContent = "";
   note.hidden = true;
+  const anyDestination =
+    Boolean(snapshot?.passenger_demand?.destinations?.length) &&
+    byId("passenger-destination").value === "";
+  const selectedOrigin = Number(byId("passenger-origin").value);
+  byId("passenger-ranking-title").textContent = anyDestination
+    ? `Profitable routes from ${passengerLocationLabel(selectedOrigin)}`
+    : "Top 10 passenger routes";
+  byId("passenger-ranking-description").textContent = anyDestination
+    ? "All profitable routes from the selected origin, ranked by revenue after configured costs."
+    : "Ranked by revenue after configured costs; unconfigured costs remain excluded and are flagged.";
   if (!snapshot?.passenger_demand) {
     appendEmptyRow(
       body,
@@ -966,10 +1449,11 @@ function renderPassengerDeals() {
       destinationIndex < demand.destinations.length;
       destinationIndex += 1
     ) {
+      if (anyDestination && originIndex !== selectedOrigin) continue;
       const route = getPassengerRouteData(
         originIndex,
         destinationIndex,
-        values.limit,
+        values,
       );
       if (!route || route.passengers <= 0) continue;
       const estimate = getPassengerEstimate(route);
@@ -999,7 +1483,9 @@ function renderPassengerDeals() {
     warnings.push("Other route costs are unknown and are not deducted.");
   }
   if (rentalCostUnknown) {
-    warnings.push("Routes requiring an unknown vehicle rental cost are omitted.");
+    warnings.push(
+      "Routes requiring an unknown ship or passenger-container rental cost are omitted.",
+    );
   }
   if (unpricedFuelCount) {
     warnings.push(`Fuel is unavailable or unpriced for ${unpricedFuelCount} routes.`);
@@ -1016,10 +1502,17 @@ function renderPassengerDeals() {
     second.profitAfterKnownCosts - first.profitAfterKnownCosts,
   );
   if (!candidates.length) {
-    appendEmptyRow(body, 13, "No positive passenger routes remain after configured costs.");
+    appendEmptyRow(
+      body,
+      13,
+      anyDestination
+        ? "No positive passenger routes from this origin remain after configured costs."
+        : "No positive passenger routes remain after configured costs.",
+    );
     return;
   }
-  for (const [index, route] of candidates.slice(0, 10).entries()) {
+  const visibleCandidates = anyDestination ? candidates : candidates.slice(0, 10);
+  for (const [index, route] of visibleCandidates.entries()) {
     const values = [
       String(index + 1),
       passengerLocationLabel(route.originIndex),
@@ -1048,11 +1541,91 @@ function renderPassengerDeals() {
   }
 }
 
-function renderRoute() {
+function renderOriginTradeRoutes(result, originName, ranking) {
+  const deals = ranking.deals.filter((deal) =>
+    sameCityName(deal.source, originName),
+  );
+  const heading = document.createElement("div");
+  heading.className = "section-heading route-opportunity-heading";
+  const title = document.createElement("h3");
+  title.textContent = `Profitable cargo trades from ${originName}`;
+  const count = document.createElement("p");
+  count.className = "muted";
+  count.textContent = `${deals.length} profitable ${deals.length === 1 ? "route" : "routes"}`;
+  heading.append(title, count);
+  result.append(heading);
+
+  const note = document.createElement("p");
+  note.className = "help";
+  note.textContent =
+    "Sorted by profit after known costs. Unknown fuel costs are not deducted; routes requiring unconfigured rental estimates may be omitted.";
+  result.append(note);
+
+  const tableWrap = document.createElement("div");
+  tableWrap.className = "table-wrap";
+  const table = document.createElement("table");
+  table.innerHTML =
+    "<thead><tr><th>#</th><th>Destination</th><th>Commodity</th>" +
+    "<th>Origin sell price</th><th>Destination buy price</th><th>Qty (MT)</th>" +
+    "<th>Buyer credits</th><th>Investment</th><th>Profit / MT</th>" +
+    "<th>Gross profit</th><th>Trip time</th><th>Rental cost</th>" +
+    "<th>Fuel cost</th><th>Profit after known costs</th></tr></thead>";
+  const body = document.createElement("tbody");
+  if (!deals.length) {
+    appendEmptyRow(
+      body,
+      14,
+      `No profitable cargo trades from ${originName} are available with the current configuration.`,
+    );
+  } else {
+    for (const [index, deal] of deals.entries()) {
+      const row = document.createElement("tr");
+      [
+        String(index + 1),
+        deal.destination,
+        deal.commodity,
+        `${fmt(deal.sourceSellPrice)} CR`,
+        `${fmt(deal.destinationBuyPrice)} CR`,
+        fmt(deal.quantity),
+        deal.buyerCreditBalance === null
+          ? "Unknown"
+          : `${fmt(deal.buyerCreditBalance)} CR (${deal.buyerCreditSource})`,
+        `${fmt(deal.investment)} CR`,
+        `${fmt(deal.profitPerMt)} CR`,
+        `${fmt(deal.tripProfit)} CR`,
+        deal.tripTime === null ? "Unknown" : `${fmt(deal.tripTime, 1)} min`,
+        `${fmt(deal.rentalCost, 2)} CR`,
+        deal.fuelCost === null ? "Unknown" : `${fmt(deal.fuelCost, 2)} CR`,
+        `${fmt(deal.profitAfterKnownCosts, 2)} CR`,
+      ].forEach((value, cellIndex) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        if (cellIndex === 8 || cellIndex === 13) cell.className = "positive";
+        row.append(cell);
+      });
+      body.append(row);
+    }
+  }
+  table.append(body);
+  tableWrap.append(table);
+  result.append(tableWrap);
+}
+
+function renderRoute(tradeRanking) {
   const result = byId("route-result");
   result.replaceChildren();
+  result.classList.remove("route-opportunity-result");
   const originName = byId("origin").value;
   const destinationName = byId("destination").value;
+  if (!originName) {
+    result.textContent = "Choose an origin to see route and trade information.";
+    return;
+  }
+  if (!destinationName) {
+    result.classList.add("route-opportunity-result");
+    renderOriginTradeRoutes(result, originName, tradeRanking);
+    return;
+  }
   const source = findMarket(originName);
   const destination = findMarket(destinationName);
   const cargoLoad = getConfiguredCargo();
@@ -1168,12 +1741,10 @@ function appendEmptyRow(body, columns, message) {
   body.append(row);
 }
 
-function renderSettlements() {
-  const body = byId("settlements");
+function appendSettlementRows(body, settlements, emptyMessage) {
   body.replaceChildren();
-  const settlements = getSettlements();
   if (!settlements.length) {
-    appendEmptyRow(body, 5, "No settlement catalog is available.");
+    appendEmptyRow(body, 5, emptyMessage);
     return;
   }
   for (const settlement of settlements) {
@@ -1215,6 +1786,38 @@ function renderSettlements() {
     });
     body.append(row);
   }
+}
+
+function renderSettlements() {
+  const settlements = getSettlements();
+  const isUnavailable = (settlement) => {
+    const status = (settlement.status || "").toLocaleLowerCase();
+    return (
+      !status ||
+      status === "unavailable" ||
+      status === "no public market data"
+    );
+  };
+  const unavailable = settlements.filter(isUnavailable);
+  const publicMarkets = settlements.filter(
+    (settlement) => !isUnavailable(settlement),
+  );
+  appendSettlementRows(
+    byId("settlements"),
+    publicMarkets,
+    settlements.length
+      ? "No locations with public market data are listed."
+      : "No settlement catalog is available.",
+  );
+  appendSettlementRows(
+    byId("unavailable-settlements"),
+    unavailable,
+    "No locations without public market data are listed.",
+  );
+  const unavailablePanel = byId("unavailable-settlements-panel");
+  unavailablePanel.hidden = unavailable.length === 0;
+  byId("unavailable-settlements-summary").textContent =
+    `Markets without public data (${fmt(unavailable.length)})`;
 }
 
 function formatCityValue(value, suffix = "") {
@@ -1308,20 +1911,39 @@ function getHistoryMarket(cityName) {
 function clearCityHistory(message) {
   byId("city-history-status").textContent = message;
   byId("city-history-chart").replaceChildren();
-  byId("city-history-commodity").replaceChildren();
 }
 
 function loadCityHistoryCommodities(history) {
   const select = byId("city-history-commodity");
   const previous = select.value;
+  const cityMarkets = [
+    ...(snapshot?.markets || []),
+    ...(snapshot?.stale_markets || []),
+  ].filter((market) => sameCityName(market.city_name, selectedCity));
   const commodities = [
     ...new Set(
-      (history.observations || []).flatMap((observation) =>
-        Object.keys(observation.commodities || {}),
-      ),
+      [
+        ...cityMarkets.flatMap((market) =>
+          (market.commodities || []).map((item) => item.commodity),
+        ),
+        ...(findImageSnapshot(selectedCity)?.commodities || []).map(
+          (item) => item.commodity,
+        ),
+        ...(history?.observations || []).flatMap((observation) =>
+          Object.keys(observation.commodities || {}),
+        ),
+      ].filter((commodity) => typeof commodity === "string" && commodity.trim()),
     ),
   ].sort((first, second) => first.localeCompare(second));
   select.replaceChildren();
+  if (!commodities.length) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "No commodities available";
+    option.disabled = true;
+    select.append(option);
+    return;
+  }
   for (const commodity of commodities) {
     const option = document.createElement("option");
     option.value = commodity;
@@ -1445,7 +2067,9 @@ function renderCityHistory() {
 async function loadCityHistory(cityName) {
   const historyMarket = getHistoryMarket(cityName);
   if (!historyMarket?.history_key) {
-    clearCityHistory("No live-market history is available for this city yet.");
+    clearCityHistory(
+      "Trend history is not published for this city yet. Commodity choices use captured city data; trends require scheduled live-market refreshes.",
+    );
     return;
   }
   const historyKey = historyMarket.history_key;
@@ -1458,7 +2082,9 @@ async function loadCityHistory(cityName) {
       );
       if (response.status === 404) {
         if (selectedCity === cityName) {
-          clearCityHistory("No history file yet; observations begin with the next published refresh.");
+          clearCityHistory(
+            "No trend history file yet. Commodities remain selectable; observations begin with a published refresh.",
+          );
         }
         return;
       }
@@ -1550,6 +2176,7 @@ function showCityDetails(cityName) {
     : imageSnapshot
       ? "Screenshot footer totals were not recognized."
       : "";
+  loadCityHistoryCommodities(null);
   clearCityHistory("Loading published market history…");
   void loadCityHistory(cityName);
   panel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1557,8 +2184,10 @@ function showCityDetails(cityName) {
 
 function render() {
   if (!snapshot) return;
-  renderTopDeals();
-  renderRoute();
+  const tradeRanking = getRankedTradeDeals();
+  renderTopDeals(tradeRanking);
+  renderResourceRoutes(tradeRanking);
+  renderRoute(tradeRanking);
   renderPassengerRoute();
   renderPassengerDeals();
   renderSettlements();
@@ -1582,6 +2211,7 @@ function renderDataHealth() {
 async function initialize() {
   readOverrides();
   readPlannerSettings();
+  readPanelStates();
   try {
     const response = await fetch("./data/market-data.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`Snapshot request failed (${response.status}).`);
@@ -1600,8 +2230,11 @@ async function initialize() {
     byId("data-health").textContent = "Published snapshot is unavailable.";
     byId("top-deals").replaceChildren();
     byId("settlements").replaceChildren();
+    byId("unavailable-settlements").replaceChildren();
+    byId("unavailable-settlements-panel").hidden = true;
     appendEmptyRow(byId("top-deals"), 14, "Refresh the CSV catalog and publish docs/data/market-data.json.");
     appendEmptyRow(byId("settlements"), 5, "Refresh the CSV catalog and publish docs/data/market-data.json.");
+    appendEmptyRow(byId("unavailable-settlements"), 5, "Refresh the CSV catalog and publish docs/data/market-data.json.");
   }
 }
 
@@ -1610,23 +2243,35 @@ byId("ship").addEventListener("change", () => {
   if (ship) {
     byId("containers").value = ship.max_containers;
     byId("cargo-load").value = "";
+    byId("passenger-containers").value = "0";
   }
   updateCargoCapacity();
   loadPerformanceFields();
+  updateFleetConfigSummary();
   render();
 });
 byId("containers").addEventListener("input", () => {
   byId("cargo-load").value = "";
   updateCargoCapacity();
+  updatePassengerContainerControls("cargo");
+  updateFleetConfigSummary();
   render();
 });
 byId("ship-rented").addEventListener("change", () => {
   updateRentalControls();
+  updateFleetConfigSummary();
   savePlannerSettings();
   render();
 });
 byId("containers-rented").addEventListener("change", () => {
   updateRentalControls();
+  updateFleetConfigSummary();
+  savePlannerSettings();
+  render();
+});
+byId("passenger-containers-rented").addEventListener("change", () => {
+  updateRentalControls();
+  updateFleetConfigSummary();
   savePlannerSettings();
   render();
 });
@@ -1654,9 +2299,26 @@ byId("containers-rented").addEventListener("change", () => {
     render,
   ),
 );
+byId("passenger-containers").addEventListener("input", () => {
+  updateCargoCapacity("passenger");
+  updatePassengerContainerControls("passenger");
+  updateFleetConfigSummary();
+  render();
+});
 byId("city-history-commodity").addEventListener("change", renderCityHistory);
 byId("city-history-metric").addEventListener("change", renderCityHistory);
-["cruise-speed", "fuel-empty", "fuel-per-mt", "fuel-price", "ship-rent-rate", "container-rent-rate"].forEach((id) =>
+[
+  "cruise-speed",
+  "fuel-empty",
+  "fuel-per-mt",
+  "fuel-price",
+  "ship-rent-rate",
+  "container-rent-rate",
+  "passenger-capacity",
+  "passenger-container-slots",
+  "passenger-container-capacity",
+  "passenger-container-rent-rate",
+].forEach((id) =>
   byId(id).addEventListener("input", render),
 );
 byId("save-settings").addEventListener("click", savePerformanceFields);
@@ -1666,4 +2328,5 @@ byId("close-city-details").addEventListener("click", () => {
   byId("city-details").hidden = true;
 });
 
+initializeResourceScrollbars();
 initialize();

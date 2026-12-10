@@ -21,6 +21,11 @@ class TradeCalculationTests(unittest.TestCase):
         self.assertEqual(ship["max_containers"], 4)
         self.assertEqual(ship["wiki_avionics_bays"], 4)
 
+    def test_w6_passenger_capacity_matches_published_vehicle_stats(self):
+        ship = trade.SHIPS["AIR AND SPACE"]["W-6 Manx"]
+
+        self.assertEqual(ship["passenger_capacity"], 6)
+
     def test_locked_prices_are_not_tradeable(self):
         catalog = {
             "Source": {

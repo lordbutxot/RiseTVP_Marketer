@@ -180,32 +180,57 @@ the planner cannot apply a cash cap and flags those recommendations. Screenshot
 balances and lock flags can be stale because their capture times are not
 available. Fuel cost is deducted only when fuel burn rates, route time, and an
 optional user-entered fuel price are all known; rankings otherwise show profit
-after known costs and mark fuel cost unknown. No live API access or credentials
-are required by the website.
+after known costs and mark fuel cost unknown. The resource route explorer lets
+players select a commodity and see its profitable origin-destination trades
+under the same cargo, investment, credit, rental, and fuel settings. The trip
+planner's destination can be set to **Any destination** to list profitable
+trades from the selected origin. Ship and cargo-container selection and their
+owned/rented states are configured once in the shared Fleet & cargo setup
+panel, along with passenger-container count and rental. Cargo and passenger
+containers share the selected ship's total container limit. The passenger
+analyzer inherits the selected ship and uses its configured passenger capacity.
+Its destination can also be set to **Any destination** to list profitable routes
+from the selected origin. In the City Catalog, locations with no public market
+data are grouped in a collapsed dropdown; they remain selectable for route
+planning. The trip planner, shared fleet setup, passenger
+analyzer, deal rankings, resource route explorer, and city catalog can each be collapsed independently;
+their open/closed choices are saved in the current browser. No live API access
+or credentials are required by the website.
 
-The Passenger transport analyzer uses the Portal's public Ticketing snapshot
-for non-stop fares and available passenger demand. The entered expected
-passenger limit is capped by that published demand; the game may board fewer
-passengers based on reputation and group-size rules. Passenger payload mass,
-vehicle rental, fuel, per-passenger fees, alliance tax, and other route costs
-are included only when known. Blank cost inputs remain unpriced and are called
-out beside the ranking. Passenger forecasts use the same selected vehicle and
-route-time settings as the cargo planner; container rentals are not charged.
+The Passenger transport analyzer uses the public Portal Ticketing FROM/TO
+matrix for non-stop fares and route passenger demand; the collector records
+both for each origin-destination pair. Expected passengers are
+capped by demand, configured ship capacity, passenger containers, and an
+optional boarding/group limit. The game may board fewer passengers based on
+reputation and group-size rules. Passenger-container slots, seats, and rental
+rates are configurable per vehicle; unverified values are left blank rather
+than inferred from cargo-container bays. The W-6's published specification
+lists six passengers in Bay 0 instead of cargo. Passenger payload (including
+container mass), vehicle/container rental, fuel, per-passenger fees, alliance
+tax, and other route costs are included only when known. Blank costs or payload
+remain unknown and are called out beside the ranking.
 
 Clicking a city also shows sell/buy prices relative to the current mean of live
 markets with a known, unlocked price. Its history chart tracks stock,
 sellable stock, and buy/sell prices from live collector snapshots. Histories
 are retained for 30 days (up to 744 observations per city); screenshot OCR is
 not treated as dated history. New deployments begin accumulating this history
-from their first successful refresh.
+from their first successful refresh. The commodity selector lists captured
+city commodities even before trend history is published; trend plots require
+live-market observations from scheduled refreshes.
 
 The desktop refresh creates `data/ship_performance.csv` with each ship's cargo
-configuration, source-backed wiki stats, and performance/rental fields. The
-W-6's published 539 m/s cruise speed at 15 km is converted to 32.34 km/min;
-other ship speeds remain blank until verified.
-The T-19 Stratomaster is configured for four containers to match its four
-avionics bays; other ships' configured container counts are unchanged until the
-game's cargo-versus-avionics rules are confirmed. Enter verified values for
+configuration, source-backed wiki stats, editable passenger capacity and
+passenger-container slots/seats/rental fields, and performance settings. The
+supported ship profiles have total container limits of 6 (E-10 Saint), 6
+(E-11 Saint), 0 (P-13 Prowler), 3 (W-6 Manx), 1 (A-4 Wanderer), and 4 (T-19
+Stratomaster); cargo and passenger containers draw from the same limit. The
+T-19's four-container profile matches its four avionics bays. The W-6 profile
+includes six built-in passenger seats; the published specification says Bay 0
+can hold either 7 MT of stowage or 6 passengers. Other passenger capacities,
+passenger-container slots, and seats per container remain blank unless verified.
+The W-6's published 539 m/s cruise speed at 15 km is converted to 32.34 km/min;
+other ship speeds remain blank until verified. Enter verified values for
 cruise speed (km/min), empty fuel burn (units/minute),
 incremental fuel burn (units/MT/minute), and any rental rates. Rental charges
 are entered per 14-hour in-game day and prorated by calculated trip time for
@@ -279,7 +304,7 @@ Automated runs also create `TVI_Output/The_Vieneo_Index.pdf`.
 | `docs/data/market-history/` | Per-city live stock and price history for the web planner |
 | `deois_contracts.csv` | Public Deois contract listings |
 | `portal_contracts.csv` | Public Portal contract offerings |
-| `ship_performance.csv` | Ship cargo configuration, editable speed/fuel settings, and wiki stats/source links |
+| `ship_performance.csv` | Ship cargo and passenger capacity, passenger-container slots/seats/rates, editable speed/fuel settings, and wiki stats/source links |
 
 ### Opportunity grades
 

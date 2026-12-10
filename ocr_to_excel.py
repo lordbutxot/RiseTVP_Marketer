@@ -60,6 +60,7 @@ SHIPS = {
                          "wiki_source_url": "https://www.risetvp.com/P-13_Prowler"},
         "W-6 Manx": {"cargo_base": 7, "max_containers": 3, "container_mt": 17, "rental_cost_per_day": None,
                      "cruise_speed_km_per_min": 32.34,
+                     "passenger_capacity": 6,
                      "wiki_cargo_bays": 3, "wiki_avionics_bays": 4, "wiki_internal_stowage": "7 MT",
                      "wiki_fuel_capacity": "", "wiki_maximum_speed": "94 m/s IAS at MSL",
                      "wiki_cruising_speed": "539 m/s at 15 km",

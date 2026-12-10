@@ -98,6 +98,10 @@ SHIP_PERFORMANCE_FIELDS = (
     "base_cargo_mt",
     "max_containers",
     "container_mt",
+    "passenger_capacity",
+    "max_passenger_containers",
+    "passenger_container_capacity",
+    "passenger_container_rental_cost_per_day",
     "cruise_speed_km_per_min",
     "fuel_burn_empty_per_min",
     "fuel_burn_per_mt_per_min",
@@ -289,6 +293,12 @@ def _ship_performance_rows(path, ship_models):
     rows = []
     for ship, model in ship_models.items():
         old = existing_by_ship.get(ship, {})
+        def configured_value(field):
+            old_value = old.get(field)
+            if old_value not in ("", None):
+                return old_value
+            return model.get(field, "")
+
         cruise_speed = old.get("cruise_speed_km_per_min")
         if cruise_speed in ("", None):
             legacy_speed = old.get("cruise_speed_units_per_min")
@@ -307,6 +317,16 @@ def _ship_performance_rows(path, ship_models):
                 "base_cargo_mt": model["cargo_base"],
                 "max_containers": model["max_containers"],
                 "container_mt": model["container_mt"],
+                "passenger_capacity": configured_value("passenger_capacity"),
+                "max_passenger_containers": configured_value(
+                    "max_passenger_containers"
+                ),
+                "passenger_container_capacity": configured_value(
+                    "passenger_container_capacity"
+                ),
+                "passenger_container_rental_cost_per_day": configured_value(
+                    "passenger_container_rental_cost_per_day"
+                ),
                 "cruise_speed_km_per_min": cruise_speed
                 if cruise_speed not in ("", None)
                 else model.get("cruise_speed_km_per_min", ""),
@@ -906,6 +926,9 @@ def export_public_catalog(
         "portal_contracts": portal_contract_rows,
         "passenger_demand": sources.get("passenger_demand"),
         "passenger_demand_error": sources.get("passenger_demand_error", ""),
+        "passenger_demand_fetched_at": (
+            fetched_at if sources.get("passenger_demand") is not None else ""
+        ),
         "ship_performance": ship_performance_rows,
         "image_snapshots": _ocr_snapshot_payload(image_snapshots, fetched_at),
         "flight_schedules": flight_schedules or {},
