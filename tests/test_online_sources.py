@@ -1,11 +1,48 @@
 import json
+import io
 import unittest
+from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 
 import online_sources
 
 
 class PublicSourceParserTests(unittest.TestCase):
+    def test_request_retries_transient_network_errors(self):
+        with patch(
+            "online_sources.urlopen",
+            side_effect=[URLError("temporary network issue"), io.BytesIO(b"ok")],
+        ) as request, patch("online_sources.time.sleep") as sleep:
+            response = online_sources._request_bytes("https://example.com/data")
+
+        self.assertEqual(response, b"ok")
+        self.assertEqual(request.call_count, 2)
+        sleep.assert_called_once_with(0.5)
+
+    def test_request_does_not_retry_permanent_http_errors(self):
+        error = HTTPError(
+            "https://example.com/data", 404, "not found", None, None
+        )
+        with patch("online_sources.urlopen", side_effect=error) as request, patch(
+            "online_sources.time.sleep"
+        ) as sleep:
+            with self.assertRaises(HTTPError):
+                online_sources._request_bytes("https://example.com/data")
+
+        request.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_request_stops_after_bounded_transient_failures(self):
+        with patch(
+            "online_sources.urlopen",
+            side_effect=URLError("temporary network issue"),
+        ) as request, patch("online_sources.time.sleep") as sleep:
+            with self.assertRaises(URLError):
+                online_sources._request_bytes("https://example.com/data")
+
+        self.assertEqual(request.call_count, online_sources.REQUEST_MAX_ATTEMPTS)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [0.5, 1, 2])
+
     def test_portal_map_keeps_all_feature_types_and_separates_boundaries(self):
         geojson = {
             "type": "FeatureCollection",

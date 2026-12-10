@@ -1,7 +1,8 @@
-# Rise TVP — Trade Route Optimizer
+# Rise TVP — Trade Planner
 
-Extracts commodity data from city/EasyDock screenshots via OCR, then analyses
-trade opportunities and outputs a structured Excel workbook.
+The browser planner in `docs/` is the primary product. The desktop OCR and
+Excel workflow remains in the repository as a legacy utility and is no longer
+the target for feature changes.
 
 ---
 
@@ -159,7 +160,7 @@ not by itself a refresh failure. The condition is also reported during refresh.
 ### Browser planner and ship settings
 
 `docs/index.html` is a static GitHub Pages planner. It loads only the published
-JSON snapshot, ranks the top 10 net-profitable deals for the selected ship,
+JSON snapshot, ranks the top 10 deals by profit after known costs for the selected ship,
 container count, cargo load, and optional investment amount, and provides
 origin/destination and trip-performance inputs. Clicking a settlement opens its
 live or stale market data alongside any separately labeled screenshot OCR
@@ -167,17 +168,20 @@ values and recognized screenshot totals. Current Portal cash balances are
 published for settlements where the market endpoint exposes them; screenshot
 OCR balances supplement unavailable Portal values and are marked as potentially
 stale. Private or inaccessible settlements without either source remain
-unknown. Red-cell lock flags detected from screenshots are preserved for the
-desktop optimizer and exclude locked buy/sell directions from browser deals.
+unknown. Red-cell lock flags detected from screenshots exclude locked buy/sell
+directions from browser deals.
 OCR values are not represented as current Portal data. A deal buys at the
 origin's sell price and sells at the
 destination's buy price; gross profit per MT is destination buy price minus
 origin sell price. Trade quantities are limited by source stock, destination
 demand, configured cargo, a positive investment limit (zero means no limit),
-and the destination's OCR credit balance when one was captured. A missing
-credit balance is shown as unknown, not treated as zero; OCR balances may be
-stale because their image capture time is not available. No live API access or
-credentials are required by the website.
+and available buyer-credit data when captured. If buyer credits are unknown,
+the planner cannot apply a cash cap and flags those recommendations. Screenshot
+balances and lock flags can be stale because their capture times are not
+available. Fuel cost is deducted only when fuel burn rates, route time, and an
+optional user-entered fuel price are all known; rankings otherwise show profit
+after known costs and mark fuel cost unknown. No live API access or credentials
+are required by the website.
 
 The desktop refresh creates `data/ship_performance.csv` with each ship's cargo
 configuration, source-backed wiki stats, and performance/rental fields. The
@@ -196,16 +200,22 @@ Boundary centers are calculated from settlement polygons. Great-circle
 distance is converted to kilometers using Vieneo's 2,939.6 km mean radius
 (surface area about 108.59 million km²). The planner only shows trip times for
 manual overrides, documented schedule directions, or a configured verified
-ship speed; it does not infer a general speed from unrelated routes. Fuel is
-shown only when time and required rates are present. Browser-edited settings
-can be downloaded as a CSV for the desktop catalog.
+ship speed; it does not infer a general speed from unrelated routes. Fuel
+consumption is shown only when time and required rates are present; fuel cost is
+included when a fuel price is also entered. Browser-edited ship settings and
+fuel price can be downloaded as a CSV.
 
-To publish the browser app, push to `main` or `master` and set **Repository
-Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The
-included workflow publishes `docs/` on pushes and runs a public-data refresh
+To publish the browser app with branch-based Pages, publish the repository root;
+the root `index.html` forwards visitors to `docs/`. Alternatively, set
+**Repository Settings → Pages → Build and deployment → Source** to **GitHub
+Actions** to publish the `docs/` artifact directly. The included workflow
+publishes `docs/` on pushes to `main` or `master` and runs a public-data refresh
 hourly. The scheduled job installs Tesseract and the Python requirements,
 refreshes Portal/Deois/Market data and local screenshot OCR, commits the
 generated CSV/JSON catalogs when they change, then deploys the updated page.
+Refresh requests retry transient network and server errors with bounded
+backoff. A workflow summary reports refresh, commit, and deployment outcomes
+plus snapshot counts. New runs do not cancel an in-progress refresh.
 GitHub may delay scheduled jobs; OCR only reprocesses images already committed
 in `images/`, so it does not create new screenshots or make their balances
 current.

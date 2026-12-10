@@ -13,6 +13,7 @@ const PERFORMANCE_COLUMNS = [
   "cruise_speed_km_per_min",
   "fuel_burn_empty_per_min",
   "fuel_burn_per_mt_per_min",
+  "fuel_price_cr_per_unit",
   "takeoff_min",
   "landing_min",
   "rental_cost_per_day",
@@ -29,7 +30,11 @@ const PERFORMANCE_COLUMNS = [
 let snapshot = null;
 let performanceOverrides = {};
 let settingsWarning = "";
-let plannerSettings = { shipRented: false, containersRented: false };
+let plannerSettings = {
+  shipRented: false,
+  containersRented: false,
+  fuelPricePerUnit: null,
+};
 let selectedCity = "";
 
 const byId = (id) => document.getElementById(id);
@@ -65,9 +70,14 @@ function readPlannerSettings() {
       if (parsed && typeof parsed === "object") {
         plannerSettings = {
           ...plannerSettings,
-            shipRented: parsed.shipRented === true || parsed.shipOwnership === "rented",
-            containersRented:
-              parsed.containersRented === true || parsed.containerOwnership === "rented",
+          shipRented: parsed.shipRented === true || parsed.shipOwnership === "rented",
+          containersRented:
+            parsed.containersRented === true || parsed.containerOwnership === "rented",
+          fuelPricePerUnit:
+            numeric(parsed.fuelPricePerUnit) !== null &&
+            numeric(parsed.fuelPricePerUnit) >= 0
+              ? numeric(parsed.fuelPricePerUnit)
+              : null,
         };
       }
     }
@@ -77,8 +87,14 @@ function readPlannerSettings() {
 }
 
 function savePlannerSettings() {
+  const fuelPrice = byId("fuel-price").value.trim();
+  if (fuelPrice !== "" && (numeric(fuelPrice) === null || numeric(fuelPrice) < 0)) {
+    setStatus("Enter a non-negative fuel price.", "error");
+    return;
+  }
   plannerSettings.shipRented = byId("ship-rented").checked;
   plannerSettings.containersRented = byId("containers-rented").checked;
+  plannerSettings.fuelPricePerUnit = fuelPrice === "" ? null : Number(fuelPrice);
   try {
     localStorage.setItem(PLANNER_SETTINGS_KEY, JSON.stringify(plannerSettings));
   } catch (error) {
@@ -150,6 +166,7 @@ function loadSelectors() {
   }
   byId("ship-rented").checked = plannerSettings.shipRented;
   byId("containers-rented").checked = plannerSettings.containersRented;
+  byId("fuel-price").value = plannerSettings.fuelPricePerUnit ?? "";
   updateRentalControls();
   byId("market-count").textContent =
     `${(snapshot?.markets || []).length} live markets · ${locations.length} city boundaries`;
@@ -233,6 +250,11 @@ function savePerformanceFields() {
     }
     if (value !== "") fields[field] = Number(value);
   }
+  const fuelPrice = byId("fuel-price").value.trim();
+  if (fuelPrice !== "" && (numeric(fuelPrice) === null || numeric(fuelPrice) < 0)) {
+    setStatus("Enter a non-negative fuel price.", "error");
+    return;
+  }
 
   performanceOverrides[ship.ship] = {
     ...performanceOverrides[ship.ship],
@@ -242,6 +264,7 @@ function savePerformanceFields() {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(performanceOverrides));
     plannerSettings.shipRented = byId("ship-rented").checked;
     plannerSettings.containersRented = byId("containers-rented").checked;
+    plannerSettings.fuelPricePerUnit = fuelPrice === "" ? null : Number(fuelPrice);
     localStorage.setItem(PLANNER_SETTINGS_KEY, JSON.stringify(plannerSettings));
     setStatus(`Saved browser settings for ${ship.ship}.`, "ready");
   } catch (error) {
@@ -251,7 +274,10 @@ function savePerformanceFields() {
 }
 
 function downloadPerformanceCsv() {
-  const rows = currentShips();
+  const rows = currentShips().map((ship) => ({
+    ...ship,
+    fuel_price_cr_per_unit: plannerSettings.fuelPricePerUnit ?? "",
+  }));
   const csvCell = (value) => {
     const text = value === null || value === undefined ? "" : String(value);
     return `"${text.replaceAll('"', '""')}"`;
@@ -416,6 +442,26 @@ function getRentalCost(tripTime, ship, containers) {
   return cost;
 }
 
+function getFuelEstimate(tripTime, ship, cargoMt) {
+  const emptyBurn = numeric(ship?.fuel_burn_empty_per_min);
+  const cargoBurn = numeric(ship?.fuel_burn_per_mt_per_min);
+  if (
+    tripTime === null ||
+    tripTime < 0 ||
+    emptyBurn === null ||
+    cargoBurn === null
+  ) {
+    return { units: null, cost: null };
+  }
+
+  const units = tripTime * (emptyBurn + cargoBurn * Math.max(0, cargoMt));
+  const fuelPrice = numeric(byId("fuel-price").value);
+  return {
+    units,
+    cost: fuelPrice === null || fuelPrice < 0 ? null : units * fuelPrice,
+  };
+}
+
 function getCapacity(ship) {
   if (!ship) return 0;
   const containers = Math.max(
@@ -526,6 +572,9 @@ function renderTopDeals() {
   const deals = [];
   let profitableCandidates = 0;
   let costUncomputable = false;
+  let unpricedFuelCount = 0;
+  let unknownCreditCount = 0;
+  let screenshotCreditCount = 0;
   for (const source of markets) {
     for (const destination of markets) {
       if (source.city_name === destination.city_name) continue;
@@ -538,30 +587,56 @@ function renderTopDeals() {
           costUncomputable = true;
           continue;
         }
-        const netProfit = deal.tripProfit - rentalCost;
-        if (netProfit <= 0) continue;
+        const fuel = getFuelEstimate(estimate.tripTime, ship, deal.quantity);
+        if (fuel.cost === null) unpricedFuelCount += 1;
+        if (deal.buyerCreditBalance === null) unknownCreditCount += 1;
+        if (deal.buyerCreditSource === "Screenshot OCR") screenshotCreditCount += 1;
+        const profitAfterKnownCosts =
+          deal.tripProfit - rentalCost - (fuel.cost ?? 0);
+        if (profitAfterKnownCosts <= 0) continue;
         deals.push({
           ...deal,
           tripTime: estimate.tripTime,
           rentalCost,
-          netProfit,
+          fuelCost: fuel.cost,
+          profitAfterKnownCosts,
         });
       }
     }
   }
-  deals.sort((a, b) => b.netProfit - a.netProfit);
-  if (costUncomputable && deals.length) {
-    byId("deal-ranking-note").textContent =
-      "Ranking is incomplete: some otherwise profitable routes lack a verified trip time or rental rate.";
+  deals.sort((a, b) => b.profitAfterKnownCosts - a.profitAfterKnownCosts);
+  const rankingNotes = [];
+  if (costUncomputable) {
+    rankingNotes.push(
+      "Ranking omits routes with rented assets but no verified trip time or rental rate.",
+    );
+  }
+  if (unpricedFuelCount) {
+    rankingNotes.push(
+      `Fuel cost is unavailable or unpriced for ${unpricedFuelCount} candidates; profit subtracts only configured costs.`,
+    );
+  }
+  if (unknownCreditCount) {
+    rankingNotes.push(
+      `Buyer credits are unknown for ${unknownCreditCount} candidates, so those quantities are not cash-capped.`,
+    );
+  }
+  if (screenshotCreditCount) {
+    rankingNotes.push(
+      `${screenshotCreditCount} candidates use screenshot credit caps with unknown capture times.`,
+    );
+  }
+  if (rankingNotes.length) {
+    byId("deal-ranking-note").textContent = rankingNotes.join(" ");
     byId("deal-ranking-note").hidden = false;
   }
 
   if (!deals.length) {
     const message =
-      profitableCandidates && costUncomputable
-        ? "Net rankings need rental rates and a documented trip time or verified ship speed."
-        : "No profitable deals remain after ship/cargo, investment, and rental costs.";
-    appendEmptyRow(body, 13, message);
+      profitableCandidates && costUncomputable && !unpricedFuelCount
+        ? "Rankings need rental rates and a documented trip time or verified ship speed."
+        : "No profitable deals remain after ship/cargo, investment, and known costs.";
+    appendEmptyRow(body, 14, message);
     return;
   }
   for (const [index, deal] of deals.slice(0, 10).entries()) {
@@ -581,7 +656,8 @@ function renderTopDeals() {
       `${fmt(deal.profitPerMt)} CR`,
       `${fmt(deal.tripProfit)} CR`,
       `${fmt(deal.rentalCost, 2)} CR`,
-      `${fmt(deal.netProfit, 2)} CR`,
+      deal.fuelCost === null ? "Unknown" : `${fmt(deal.fuelCost, 2)} CR`,
+      `${fmt(deal.profitAfterKnownCosts, 2)} CR`,
     ].forEach((value, cellIndex) => {
       const cell = document.createElement("td");
       cell.textContent = value;
@@ -653,15 +729,31 @@ function renderRoute() {
     );
     if (rentalCost !== null) {
       addMetric(result, "Rental cost", `${fmt(rentalCost, 2)} CR`);
-      if (best) addMetric(result, "Net trip profit", `${fmt(best.tripProfit - rentalCost, 2)} CR`);
+      if (best) {
+        const fuel = getFuelEstimate(route.tripTime, ship, best.quantity);
+        addMetric(
+          result,
+          "Profit after known costs",
+          `${fmt(best.tripProfit - rentalCost - (fuel.cost ?? 0), 2)} CR`,
+        );
+      }
     } else {
       addMetric(result, "Rental cost", "Enter the required rental rate");
     }
-    const emptyBurn = numeric(ship?.fuel_burn_empty_per_min);
-    const cargoBurn = numeric(ship?.fuel_burn_per_mt_per_min);
-    if (emptyBurn !== null && cargoBurn !== null) {
-      const fuel = route.tripTime * (emptyBurn + cargoBurn * (best?.quantity ?? cargoLoad));
-      addMetric(result, "Estimated fuel", `${fmt(fuel, 2)} units`);
+    const fuel = getFuelEstimate(
+      route.tripTime,
+      ship,
+      best?.quantity ?? cargoLoad,
+    );
+    if (fuel.units !== null) {
+      addMetric(result, "Estimated fuel", `${fmt(fuel.units, 2)} units`);
+      addMetric(
+        result,
+        "Fuel cost",
+        fuel.cost === null
+          ? "Set fuel price in ship settings"
+          : `${fmt(fuel.cost, 2)} CR`,
+      );
     } else {
       addMetric(result, "Fuel", "Add verified rates in ship settings");
     }
@@ -865,6 +957,21 @@ function render() {
   renderSettlements();
 }
 
+function renderDataHealth() {
+  const settlements = getSettlements();
+  const staleCount = (snapshot?.stale_markets || []).length;
+  const unavailableCount = settlements.filter(
+    (item) => item.status === "unavailable",
+  ).length;
+  const unknownCreditCount = settlements.filter(
+    (item) => getAvailableCredits(item.settlement).balance === null,
+  ).length;
+  byId("data-health").textContent =
+    `${(snapshot?.markets || []).length} live markets · ${staleCount} stale · ` +
+    `${unavailableCount} without readable market data · ` +
+    `${unknownCreditCount} balances unknown. Screenshot capture times are unavailable.`;
+}
+
 async function initialize() {
   readOverrides();
   readPlannerSettings();
@@ -873,6 +980,7 @@ async function initialize() {
     if (!response.ok) throw new Error(`Snapshot request failed (${response.status}).`);
     snapshot = await response.json();
     loadSelectors();
+    renderDataHealth();
     render();
     const generated = snapshot.generated_at || "unknown time";
     setStatus(
@@ -882,9 +990,10 @@ async function initialize() {
   } catch (error) {
     setStatus(`Could not load market snapshot: ${error.message}`, "error");
     byId("market-count").textContent = "No markets loaded";
+    byId("data-health").textContent = "Published snapshot is unavailable.";
     byId("top-deals").replaceChildren();
     byId("settlements").replaceChildren();
-    appendEmptyRow(byId("top-deals"), 13, "Refresh the CSV catalog and publish docs/data/market-data.json.");
+    appendEmptyRow(byId("top-deals"), 14, "Refresh the CSV catalog and publish docs/data/market-data.json.");
     appendEmptyRow(byId("settlements"), 5, "Refresh the CSV catalog and publish docs/data/market-data.json.");
   }
 }
@@ -922,7 +1031,7 @@ byId("containers-rented").addEventListener("change", () => {
   "trip-time",
   "route-distance",
 ].forEach((id) => byId(id).addEventListener("input", render));
-["cruise-speed", "fuel-empty", "fuel-per-mt", "ship-rent-rate", "container-rent-rate"].forEach((id) =>
+["cruise-speed", "fuel-empty", "fuel-per-mt", "fuel-price", "ship-rent-rate", "container-rent-rate"].forEach((id) =>
   byId(id).addEventListener("input", render),
 );
 byId("save-settings").addEventListener("click", savePerformanceFields);

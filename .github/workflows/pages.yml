@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -33,6 +33,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
       - name: Refresh public data and OCR snapshot
+        id: refresh
         if: github.event_name != 'push'
         run: |
           python ocr_to_excel.py \
@@ -46,6 +47,7 @@ jobs:
             --output "$RUNNER_TEMP/rtvp-trade.xlsx" \
             --pdf-output "$RUNNER_TEMP/rtvp-index.pdf"
       - name: Commit refreshed catalogs
+        id: commit
         if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
@@ -64,3 +66,31 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Summarize refresh and deployment
+        if: always()
+        env:
+          REFRESH_OUTCOME: ${{ steps.refresh.outcome || 'not-run' }}
+          COMMIT_OUTCOME: ${{ steps.commit.outcome || 'not-run' }}
+          DEPLOY_OUTCOME: ${{ steps.deployment.outcome || 'not-run' }}
+        run: |
+          {
+            echo "## RTVP planner refresh"
+            echo "- Refresh step: $REFRESH_OUTCOME"
+            echo "- Catalog commit step: $COMMIT_OUTCOME"
+            echo "- Pages deployment step: $DEPLOY_OUTCOME"
+            if [ -f docs/data/market-data.json ]; then
+              python - <<'PY'
+          import json
+
+          with open("docs/data/market-data.json", encoding="utf-8") as handle:
+              snapshot = json.load(handle)
+
+          settlements = snapshot.get("settlements", [])
+          live = len(snapshot.get("markets", []))
+          stale = len(snapshot.get("stale_markets", []))
+          unavailable = sum(row.get("status") == "unavailable" for row in settlements)
+          print(f"- Published snapshot timestamp: {snapshot.get('generated_at', 'unknown')}")
+          print(f"- Markets: {live} live, {stale} stale; {unavailable} settlements unavailable")
+          PY
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

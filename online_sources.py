@@ -1,10 +1,14 @@
 import json
 import re
+import time
 import warnings
 from html.parser import HTMLParser
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+
+REQUEST_MAX_ATTEMPTS = 4
+RETRYABLE_HTTP_CODES = {408, 425, 429}
 
 DEOIS_URL = "https://www.deois.com/"
 MARKET_URL = "https://market.risetvp.com/"
@@ -224,8 +228,19 @@ def parse_portal_contracts(payload):
 
 def _request_bytes(url):
     request = Request(url, headers={"User-Agent": "RiseTVP-Marketer/1.0"})
-    with urlopen(request, timeout=20) as response:
-        return response.read()
+    for attempt in range(REQUEST_MAX_ATTEMPTS):
+        try:
+            with urlopen(request, timeout=20) as response:
+                return response.read()
+        except HTTPError as exc:
+            retryable = exc.code in RETRYABLE_HTTP_CODES or exc.code >= 500
+            if not retryable or attempt == REQUEST_MAX_ATTEMPTS - 1:
+                raise
+        except (URLError, TimeoutError):
+            if attempt == REQUEST_MAX_ATTEMPTS - 1:
+                raise
+        time.sleep(0.5 * (2**attempt))
+    raise RuntimeError("Request retry loop ended unexpectedly.")
 
 
 def _request_text(url):

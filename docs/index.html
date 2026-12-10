@@ -15,7 +15,10 @@
       <h1>Trade Planner</h1>
       <p class="subtitle">Market and screenshot data, ship-aware trade planning, and route estimates.</p>
     </div>
-    <div id="data-status" class="status" role="status">Loading published data…</div>
+    <div class="header-status">
+      <div id="data-status" class="status" role="status">Loading published data…</div>
+      <p id="data-health" class="help" role="status"></p>
+    </div>
   </header>
 
   <main>
@@ -68,11 +71,11 @@
           <input id="route-distance" type="number" min="0" step="0.01" placeholder="Uses boundary centers">
         </label>
       </div>
-      <p class="help">Cargo capacity follows the selected ship and container count. Boundary-center distance uses Vieneo's 2,939.6 km mean radius. Deals use the origin city's sell price (what you pay) and destination city's buy price (what you receive); profit per MT is destination buy price minus origin sell price. Quantities also respect stock, destination demand, the destination's captured credit balance, cargo capacity, and any investment limit above. Live Portal balances take precedence over screenshot OCR balances; screenshot balances and lock flags may be stale because capture times are unavailable. Screenshot red/locked prices are excluded from deal calculations. Some settlements may be private or have no readable public market data; they remain selectable, and missing market data is not necessarily a refresh failure. Times use a documented schedule, manual override, or verified ship speed.</p>
+      <p class="help">Cargo capacity follows the selected ship and container count. Boundary-center distance uses Vieneo's 2,939.6 km mean radius. Deals use the origin city's sell price (what you pay) and destination city's buy price (what you receive); profit per MT is destination buy price minus origin sell price. Quantities respect stock, destination demand, cargo capacity, positive investment limits, and captured buyer credits. When credits are unknown, no cash cap can be applied and the deal is flagged. Profit rankings subtract fuel and rental costs only when the required rates and trip estimates are known; remaining costs are clearly marked unknown. Live Portal balances take precedence over screenshot OCR balances; screenshot balances and lock flags may be stale because capture times are unavailable. Screenshot red/locked prices are excluded from deal calculations. Some settlements may be private or have no readable public market data; they remain selectable, and missing market data is not necessarily a refresh failure. Times use a documented schedule, manual override, or verified ship speed.</p>
 
       <details class="settings">
         <summary>Ship performance and rental rates</summary>
-        <p class="help">Blank values are intentionally not estimated. Enter verified values here; saved settings stay in this browser. Rental rates are CR per 14-hour in-game day and are prorated by route time.</p>
+        <p class="help">Blank values are intentionally not estimated. Fuel price is an optional user-entered rate applied to all routes; fuel cost is included when both the price and verified burn rates are available. Saved settings stay in this browser. Rental rates are CR per 14-hour in-game day and are prorated by route time.</p>
         <p id="ship-source" class="help" aria-live="polite"></p>
         <div class="form-grid settings-grid">
           <label>Cruise speed (km/min)
@@ -83,6 +86,9 @@
           </label>
           <label>Additional fuel (units/MT/min)
             <input id="fuel-per-mt" type="number" min="0" step="any">
+          </label>
+          <label>Fuel price (CR/unit)
+            <input id="fuel-price" type="number" min="0" step="any" placeholder="Optional">
           </label>
           <label id="ship-rental-rate-field" hidden>Ship rental (CR / 14-hour day)
             <input id="ship-rent-rate" type="number" min="0" step="any">
@@ -105,12 +111,12 @@
     <section class="panel">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Ranked by net trip profit</p>
+          <p class="eyebrow">Ranked by profit after known costs</p>
           <h2>Top 10 deals</h2>
         </div>
-        <p class="muted">Uses the selected ship, cargo load, investment, and rental costs when calculable.</p>
+        <p class="muted">Uses the selected ship, cargo load, investment, and configured rental and fuel costs.</p>
       </div>
-      <p id="deal-ranking-note" class="muted" aria-live="polite" hidden></p>
+      <p id="deal-ranking-note" class="muted warning" aria-live="polite" hidden></p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -118,11 +124,11 @@
               <th>#</th><th>Commodity</th><th>Origin city</th><th>Origin sell price</th>
               <th>Destination city</th><th>Destination buy price</th><th>Qty (MT)</th>
               <th>Buyer credit balance</th><th>Investment</th><th>Profit / MT</th><th>Gross profit</th>
-              <th>Rental cost</th><th>Net profit</th>
+              <th>Rental cost</th><th>Fuel cost</th><th>Profit after known costs</th>
             </tr>
           </thead>
           <tbody id="top-deals">
-            <tr><td colspan="13" class="empty">Waiting for market data.</td></tr>
+            <tr><td colspan="14" class="empty">Waiting for market data.</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,7 +182,7 @@
   </main>
 
   <footer>
-    <p>Data is a published snapshot from the desktop collector, including settlement credits when the Portal market endpoint exposes them. This static page does not contact game APIs directly.</p>
+    <p>Data is a published snapshot from the scheduled collector, including settlement credits when the Portal market endpoint exposes them. This static page does not contact game APIs directly.</p>
   </footer>
 </body>
 </html>

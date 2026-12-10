@@ -42,6 +42,17 @@ footer {
   padding: 48px 0 28px;
 }
 
+.header-status {
+  display: grid;
+  justify-items: end;
+}
+
+.header-status .help {
+  max-width: 430px;
+  margin-bottom: 0;
+  text-align: right;
+}
+
 h1,
 h2,
 p {
@@ -400,6 +411,10 @@ tbody tr:hover {
   color: var(--warning);
 }
 
+.warning {
+  color: var(--warning);
+}
+
 .empty {
   padding: 20px 12px;
   color: var(--muted);
@@ -420,6 +435,14 @@ footer {
   .site-header {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .header-status {
+    justify-items: start;
+  }
+
+  .header-status .help {
+    text-align: left;
   }
 
   .section-heading {
