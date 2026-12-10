@@ -117,23 +117,6 @@ SHIP_PERFORMANCE_FIELDS = (
     "wiki_cruising_speed",
     "wiki_source_url",
 )
-OCR_SNAPSHOT_FIELDS = (
-    "fetched_at",
-    "city_name",
-    "commodity",
-    "quantity_mt",
-    "reserve_mt",
-    "sell_price",
-    "sell_locked",
-    "buy_price",
-    "buy_locked",
-    "maximum_mt",
-    "sell_capacity_mt",
-    "buy_capacity_mt",
-    "mt_occupied",
-    "mt_available",
-    "cr_balance",
-)
 ARJ_CONTAINER_TYPES = (
     {
         "name": "Cargo",
@@ -344,6 +327,8 @@ def _geometry_centroid(geometry):
 
 def _ship_performance_rows(path, ship_models):
     existing = _read_ship_performance_csv(path)
+    if ship_models is None:
+        return existing
     existing_by_ship = {row["ship"]: row for row in existing if row.get("ship")}
     rows = []
     for ship, model in ship_models.items():
@@ -599,70 +584,7 @@ def _map_feature_geojson(sources):
     return {"type": "FeatureCollection", "features": features}
 
 
-def _ocr_snapshot_rows(image_snapshots, fetched_at):
-    rows = []
-    for snapshot in image_snapshots:
-        totals = snapshot.footer
-        for commodity in snapshot.commodities:
-            rows.append(
-                {
-                    "fetched_at": fetched_at,
-                    "city_name": snapshot.city_name,
-                    "commodity": commodity.commodity,
-                    "quantity_mt": commodity.quantity_mt,
-                    "reserve_mt": commodity.reserve_mt,
-                    "sell_price": commodity.sell_price,
-                    "sell_locked": bool(commodity.sell_locked),
-                    "buy_price": commodity.buy_price,
-                    "buy_locked": bool(commodity.buy_locked),
-                    "maximum_mt": commodity.maximum_mt,
-                    "sell_capacity_mt": commodity.sell_capacity,
-                    "buy_capacity_mt": commodity.buy_capacity,
-                    "mt_occupied": totals.mt_occupied if totals else "",
-                    "mt_available": totals.mt_available if totals else "",
-                    "cr_balance": totals.cr_balance if totals else "",
-                }
-            )
-    return rows
 
-
-def _ocr_snapshot_payload(image_snapshots, fetched_at):
-    snapshots = []
-    for snapshot in image_snapshots:
-        totals = snapshot.footer
-        snapshots.append(
-            {
-                "city_name": snapshot.city_name,
-                "source": "Screenshot OCR",
-                "processed_at": fetched_at,
-                "commodities": [
-                    {
-                        "commodity": commodity.commodity,
-                        "quantity_mt": commodity.quantity_mt,
-                        "reserve_mt": commodity.reserve_mt,
-                        "sell_price": commodity.sell_price,
-                        "sell_locked": bool(commodity.sell_locked),
-                        "buy_price": commodity.buy_price,
-                        "buy_locked": bool(commodity.buy_locked),
-                        "maximum_mt": commodity.maximum_mt,
-                        "sell_capacity_mt": commodity.sell_capacity,
-                        "buy_capacity_mt": commodity.buy_capacity,
-                    }
-                    for commodity in snapshot.commodities
-                ],
-                "totals": (
-                    {
-                        "mt_occupied": totals.mt_occupied,
-                        "mt_available": totals.mt_available,
-                        "mt_free": totals.mt_available - totals.mt_occupied,
-                        "cr_balance": totals.cr_balance,
-                    }
-                    if totals
-                    else None
-                ),
-            }
-        )
-    return snapshots
 
 
 def _market_index_rows(sources, fetched_at):
@@ -869,7 +791,6 @@ def export_public_catalog(
     ship_models,
     catalog_dir="data",
     pages_data_path="docs/data/market-data.json",
-    image_snapshots=(),
     flight_schedules=None,
     pages_history_dir=None,
 ):
@@ -897,7 +818,6 @@ def export_public_catalog(
             portal_contract_rows = previous_snapshot.get("portal_contracts", [])
     else:
         portal_contract_rows = _portal_contract_rows(sources, fetched_at)
-    ocr_rows = _ocr_snapshot_rows(image_snapshots, fetched_at)
     passenger_demand = sources.get("passenger_demand")
     if passenger_demand is None:
         passenger_demand = previous_snapshot.get("passenger_demand")
@@ -951,11 +871,6 @@ def export_public_catalog(
         portal_contract_rows,
     )
     _write_csv(
-        os.path.join(catalog_directory, "ocr_city_snapshots.csv"),
-        OCR_SNAPSHOT_FIELDS,
-        ocr_rows,
-    )
-    _write_csv(
         ship_performance_path,
         SHIP_PERFORMANCE_FIELDS,
         ship_performance_rows,
@@ -1005,7 +920,6 @@ def export_public_catalog(
         "passenger_demand_fetched_at": passenger_demand_fetched_at,
         "arj_container_types": ARJ_CONTAINER_TYPES,
         "ship_performance": ship_performance_rows,
-        "image_snapshots": _ocr_snapshot_payload(image_snapshots, fetched_at),
         "flight_schedules": flight_schedules or {},
     }
     _write_json(snapshot_path, snapshot)
@@ -1017,8 +931,6 @@ def export_public_catalog(
         "history_observation_count": history_observation_count,
         "settlement_count": len(settlement_rows),
         "map_feature_count": len(map_feature_rows),
-        "image_snapshot_city_count": len(image_snapshots),
-        "image_snapshot_row_count": len(ocr_rows),
         "live_market_count": sum(
             1 for row in market_rows if row["source"] == "Portal" and row["status"] == "live"
         ),

@@ -6,6 +6,11 @@ const PANEL_STATE_KEY = "rtvp-panel-state-v1";
 const BUILD_PROFILES_KEY = "rtvp-ship-build-profiles-v1";
 const GAME_DAY_MINUTES = 14 * 60;
 const ARJ_PASSENGER_LIMIT = 20;
+const BUILD_PRESET_TEMPLATES = [
+  { id: "aft-cargo", name: "Maximum aft-loading cargo", type: "aft" },
+  { id: "top-loading", name: "Bulk cargo (top-loading)", type: "top" },
+  { id: "passenger", name: "Maximum passenger capacity", type: "passenger" },
+];
 const SPECIAL_ARJ_TYPES = [
   {
     key: "topLoading",
@@ -265,6 +270,63 @@ function getCargoArjCapacity(name, ship, commodity) {
   return numeric(ship?.container_mt) ?? sourceCapacity;
 }
 
+function getAvailableBuildPresets(ship = currentShip()) {
+  if (!ship) return [];
+  const slots = getContainerLimit(ship) ?? 0;
+  const internalSeats = numeric(ship.passenger_capacity) ?? 0;
+  const passengerArjCapacity = numeric(ship.passenger_container_capacity) ?? 0;
+
+  return BUILD_PRESET_TEMPLATES.filter((preset) => {
+    if (preset.type === "aft") {
+      return slots > 0 && getCargoArjCapacity("Aft-loading", ship) > 0;
+    }
+    if (preset.type === "top") {
+      return slots > 0 && getCargoArjCapacity("Top-loading", ship) > 0;
+    }
+    return internalSeats > 0 || (slots > 0 && passengerArjCapacity > 0);
+  });
+}
+
+function getBuildPresetDescription(preset, ship) {
+  const slots = getContainerLimit(ship) ?? 0;
+  if (preset.type === "aft" || preset.type === "top") {
+    const typeName = preset.type === "aft" ? "Aft-loading" : "Top-loading";
+    const capacityPerArj = getCargoArjCapacity(typeName, ship);
+    const baseCapacity = numeric(ship.base_cargo_mt);
+    const totalCapacity = (baseCapacity ?? 0) + slots * capacityPerArj;
+    const baseNote =
+      baseCapacity === null ? " Built-in cargo capacity is unspecified." : "";
+    const commodityNote =
+      preset.type === "aft"
+        ? " Refined Fuel is excluded from aft-loading ARJs."
+        : " Limited to Rare/Precious, Natural Materials, and Fuel Ore.";
+    return `${slots} shared ARJ bays · up to ${fmt(totalCapacity)} MT compatible capacity.${baseNote}${commodityNote}`;
+  }
+
+  const passengerSlots = Math.min(
+    slots,
+    Math.max(
+      0,
+      Math.floor(
+        numeric(ship.max_passenger_containers) ?? slots,
+      ),
+    ),
+  );
+  const perArj = numeric(ship.passenger_container_capacity);
+  const internalSeats = numeric(ship.passenger_capacity);
+  const passengerCount =
+    perArj === null ? null : passengerSlots * perArj;
+  const internalLabel =
+    internalSeats === null
+      ? "Internal seat capacity is unspecified"
+      : `${fmt(internalSeats)} internal seats`;
+  const arjLabel =
+    passengerCount === null
+      ? "Passenger ARJ capacity must be configured"
+      : `${fmt(passengerSlots)} passenger ARJs · ${fmt(passengerCount)} seats`;
+  return `${internalLabel} · ${arjLabel}. Passenger ARJs are limited to ${ARJ_PASSENGER_LIMIT} seats each.`;
+}
+
 function getSpecialArjCapacity(type, ship = currentShip()) {
   return type.key === "topLoading"
     ? getCargoArjCapacity("Top-loading", ship)
@@ -326,6 +388,46 @@ function updateBuildProfileOptions() {
   byId("build-profile-name").value = getActiveBuildProfile()?.name || "";
 }
 
+function updateBuildPresetOptions() {
+  const select = byId("build-preset");
+  const ship = currentShip();
+  const presets = getAvailableBuildPresets(ship);
+  select.replaceChildren(
+    new Option(
+      ship
+        ? presets.length
+          ? "Choose a preset"
+          : "No presets available for this vehicle"
+        : "Choose a ship first",
+      "",
+    ),
+  );
+  for (const preset of presets) {
+    select.append(new Option(preset.name, preset.id));
+  }
+  select.disabled = presets.length === 0;
+  byId("apply-build-preset").disabled = true;
+  byId("build-preset-description").textContent = ship
+    ? presets.length
+      ? "Choose a preset to see how it uses this vehicle's published capacity."
+      : "This vehicle has no documented capacity for the available presets. Configure it manually below."
+    : "Choose a ship to see available presets.";
+  byId("build-preset-result").hidden = true;
+}
+
+function updateBuildPresetDescription() {
+  const ship = currentShip();
+  const preset = getAvailableBuildPresets(ship).find(
+    (item) => item.id === byId("build-preset").value,
+  );
+  byId("build-preset-description").textContent = preset
+    ? getBuildPresetDescription(preset, ship)
+    : ship
+      ? "Choose a preset to see how it uses this vehicle's published capacity."
+      : "Choose a ship to see available presets.";
+  byId("apply-build-preset").disabled = !preset;
+}
+
 function saveBuildProfile() {
   const name = byId("build-profile-name").value.trim();
   const ship = currentShip();
@@ -367,6 +469,7 @@ function saveBuildProfile() {
     savePlannerSettings();
     updateBuildProfileOptions();
     loadPerformanceFields();
+    updateBuildPresetOptions();
     updateCargoCapacity();
     updatePassengerContainerControls();
     updateFleetConfigSummary();
@@ -384,8 +487,66 @@ function useStandardBuildProfile() {
   updateCargoCapacity();
   updatePassengerContainerControls();
   updateFleetConfigSummary();
+  updateBuildPresetOptions();
   savePlannerSettings();
   render();
+}
+
+function applyBuildPreset(presetId) {
+  const ship = currentShip();
+  const preset = getAvailableBuildPresets(ship).find(
+    (item) => item.id === presetId,
+  );
+  if (!ship || !preset) {
+    setStatus("Choose a preset supported by the selected vehicle.", "error");
+    return;
+  }
+
+  const slots = getContainerLimit(ship) ?? 0;
+  const passengerSlots = Math.min(
+    slots,
+    Math.max(
+      0,
+      Math.floor(numeric(ship.max_passenger_containers) ?? slots),
+    ),
+  );
+  byId("containers").value = String(preset.type === "aft" ? slots : 0);
+  byId("passenger-containers").value = String(
+    preset.type === "passenger" ? passengerSlots : 0,
+  );
+  for (const type of SPECIAL_ARJ_TYPES) {
+    const presetType = type.key === "topLoading" ? "top" : type.key;
+    byId(type.id).value = String(preset.type === presetType ? slots : 0);
+  }
+
+  if (ship.ship === "W-6 Manx") {
+    byId("w6-bay0-layout").value =
+      preset.type === "passenger" ? "passenger" : "cargo";
+    byId("base-cargo-mt").value = getBaseCargoCapacity(ship) ?? "";
+    byId("passenger-capacity").value = getInternalPassengerCapacity(ship) ?? "";
+  }
+
+  updateCargoCapacity();
+  updatePassengerContainerControls();
+  updateFleetConfigSummary();
+  render();
+  const allocation = updateContainerAllocation();
+  const usedSlots =
+    allocation.cargo +
+    allocation.passenger +
+    Object.values(allocation.special).reduce((total, count) => total + count, 0);
+  const baySummary =
+    allocation.total === null
+      ? `${fmt(usedSlots)} ARJ bays configured; the total is unknown.`
+      : `${fmt(usedSlots)}/${fmt(allocation.total)} ARJ bays allocated.`;
+  const resultDetail =
+    preset.type === "passenger"
+      ? byId("passenger-capacity-summary").textContent
+      : getBuildPresetDescription(preset, ship);
+  byId("build-preset-result").textContent =
+    `${preset.name} applied to ${ship.ship}. ${baySummary} ${resultDetail}`;
+  byId("build-preset-result").hidden = false;
+  setStatus(`${preset.name} applied to ${ship.ship}.`, "ready");
 }
 
 function passengerLocationLabel(index) {
@@ -499,6 +660,7 @@ function loadSelectors() {
   byId("market-count").textContent =
     `${(snapshot?.markets || []).length} live markets · ${locations.length} city boundaries`;
   loadPassengerSelectors();
+  updateBuildPresetOptions();
 }
 
 function renderArjContainerTypes() {
@@ -1135,6 +1297,7 @@ function savePerformanceFields({ captureOnly = false } = {}) {
   updateCargoCapacity("passenger");
   updatePassengerContainerControls("passenger");
   updateFleetConfigSummary();
+  updateBuildPresetOptions();
   render();
   return true;
 }
@@ -1185,29 +1348,15 @@ function findSettlement(cityName) {
   return getSettlements().find((item) => sameCityName(item.settlement, cityName));
 }
 
-function findImageSnapshot(cityName) {
-  return (snapshot?.image_snapshots || []).find((item) =>
-    sameCityName(item.city_name, cityName),
-  );
-}
-
-function findImageCommodity(cityName, commodity) {
-  return findImageSnapshot(cityName)?.commodities?.find(
-    (item) => item.commodity === commodity,
-  );
+function getTradingMarkets() {
+  return snapshot?.markets || [];
 }
 
 function getAvailableCredits(cityName) {
   const marketBalance = numeric(findMarket(cityName)?.credit_balance);
-  if (marketBalance !== null) {
-    return { balance: marketBalance, source: "Portal" };
-  }
-  const screenshotBalance = numeric(
-    findImageSnapshot(cityName)?.totals?.cr_balance,
-  );
-  return screenshotBalance === null
+  return marketBalance === null
     ? { balance: null, source: null }
-    : { balance: screenshotBalance, source: "Screenshot OCR" };
+    : { balance: marketBalance, source: findMarket(cityName)?.source || "Portal" };
 }
 
 function getCommodity(market, commodity) {
@@ -1357,16 +1506,9 @@ function getTrade(source, destination, investmentAmount) {
   const deals = [];
   for (const sourceItem of source.commodities || []) {
     const destinationItem = getCommodity(destination, sourceItem.commodity);
-    const sourceImageItem = findImageCommodity(source.city_name, sourceItem.commodity);
-    const destinationImageItem = findImageCommodity(
-      destination.city_name,
-      sourceItem.commodity,
-    );
     if (
       sourceItem.sell_locked === true ||
-      sourceImageItem?.sell_locked === true ||
-      destinationItem?.buy_locked === true ||
-      destinationImageItem?.buy_locked === true
+      destinationItem?.buy_locked === true
     ) {
       continue;
     }
@@ -1416,6 +1558,8 @@ function getTrade(source, destination, investmentAmount) {
       investment: quantity * sourceSellPrice,
       buyerCreditBalance: buyerCredits.balance,
       buyerCreditSource: buyerCredits.source,
+      sourceDataSource: source.source || "Portal",
+      destinationDataSource: destination.source || "Portal",
       tripProfit: (destinationBuyPrice - sourceSellPrice) * quantity,
       source: source.city_name,
       destination: destination.city_name,
@@ -1428,12 +1572,11 @@ function getRankedTradeDeals() {
   const ship = currentShip();
   const investmentAmount = getInvestmentLimit();
   const cargoArjs = getCargoArjCount();
-  const markets = snapshot?.markets || [];
+  const markets = getTradingMarkets();
   const deals = [];
   let rentalCostUnknown = false;
   let unpricedFuelCount = 0;
   let unknownCreditCount = 0;
-  let screenshotCreditCount = 0;
   for (const source of markets) {
     for (const destination of markets) {
       if (source.city_name === destination.city_name) continue;
@@ -1447,7 +1590,6 @@ function getRankedTradeDeals() {
         const fuel = getFuelEstimate(estimate.tripTime, ship, deal.quantity);
         if (fuel.cost === null) unpricedFuelCount += 1;
         if (deal.buyerCreditBalance === null) unknownCreditCount += 1;
-        if (deal.buyerCreditSource === "Screenshot OCR") screenshotCreditCount += 1;
         const profitAfterKnownCosts =
           deal.tripProfit - (rentalCost ?? 0) - (fuel.cost ?? 0);
         if (profitAfterKnownCosts <= 0) continue;
@@ -1476,11 +1618,6 @@ function getRankedTradeDeals() {
   if (unknownCreditCount) {
     rankingNotes.push(
       `Buyer credits are unknown for ${unknownCreditCount} candidates, so those quantities are not cash-capped.`,
-    );
-  }
-  if (screenshotCreditCount) {
-    rankingNotes.push(
-      `${screenshotCreditCount} candidates use screenshot credit caps with unknown capture times.`,
     );
   }
   return {
@@ -1541,7 +1678,7 @@ function renderResourceRoutes(ranking) {
   const resourceList = byId("resource-list");
   const resources = [
     ...new Set(
-      (snapshot?.markets || [])
+      getTradingMarkets()
         .flatMap((market) => (market.commodities || []).map((item) => item.commodity))
         .filter((commodity) => typeof commodity === "string" && commodity.trim()),
     ),
@@ -2477,11 +2614,10 @@ function getLivePriceAverage(commodity, field) {
     const item = getCommodity(market, commodity);
     const price = numeric(item?.[field]);
     if (price === null || price <= 0) continue;
-    const imageItem = findImageCommodity(market.city_name, commodity);
     const locked =
       field === "sell_price"
-        ? item?.sell_locked === true || imageItem?.sell_locked === true
-        : item?.buy_locked === true || imageItem?.buy_locked === true;
+        ? item?.sell_locked === true
+        : item?.buy_locked === true;
     if (!locked) prices.push(price);
   }
   return prices.length
@@ -2768,7 +2904,6 @@ function showCityDetails(cityName) {
   const staleMarkets = (snapshot?.stale_markets || []).filter((market) =>
     sameCityName(market.city_name, cityName),
   );
-  const imageSnapshot = findImageSnapshot(cityName);
   const body = byId("city-market-data");
   body.replaceChildren();
 
@@ -2781,11 +2916,8 @@ function showCityDetails(cityName) {
   } else if (staleMarkets.length) {
     renderCitySourceRows("Stale Portal data", staleMarkets, []);
   }
-  if (imageSnapshot) {
-    renderCitySourceRows("Screenshot OCR", [], imageSnapshot.commodities || []);
-  }
-  if (!liveMarkets.length && !staleMarkets.length && !imageSnapshot) {
-    appendEmptyRow(body, 12, "No live market, stale market, or screenshot OCR data is available for this city.");
+  if (!liveMarkets.length && !staleMarkets.length) {
+    appendEmptyRow(body, 12, "No live or stale market data is available for this city.");
   }
 
   const dataStatus = liveMarkets.length
@@ -2793,35 +2925,22 @@ function showCityDetails(cityName) {
     : staleMarkets.length
       ? "No current market response; showing the last captured market values as stale."
       : "No live or cached market data is available.";
-  const ocrStatus = imageSnapshot
-    ? ` Screenshot OCR processed ${imageSnapshot.processed_at || imageSnapshot.refreshed_at || "at the latest snapshot"}; image capture time is unknown, so its balance may be stale.`
-    : " No screenshot OCR snapshot is available.";
-  byId("city-details-status").textContent = dataStatus + ocrStatus;
+  byId("city-details-status").textContent = dataStatus;
 
-  const totals = imageSnapshot?.totals;
   const portalCredits = numeric(findMarket(cityName)?.credit_balance);
   const stalePortalCredits =
     findSettlement(cityName)?.status === "stale"
       ? numeric(findSettlement(cityName)?.credit_balance)
       : null;
-  const screenshotCredits = numeric(totals?.cr_balance);
   const creditDetails = [];
   if (portalCredits !== null) {
     creditDetails.push(`Current Portal balance: ${fmt(portalCredits)} CR`);
   } else if (stalePortalCredits !== null) {
     creditDetails.push(`Last known Portal balance: ${fmt(stalePortalCredits)} CR (stale)`);
   }
-  if (screenshotCredits !== null) {
-    creditDetails.push(`Screenshot balance: ${fmt(screenshotCredits)} CR (capture time unknown)`);
-  }
   byId("city-market-balance").textContent = creditDetails.length
     ? creditDetails.join(" · ")
-    : "Available credits: unknown from captured sources.";
-  byId("city-snapshot-totals").textContent = totals
-    ? `Screenshot totals: ${formatCityValue(totals.mt_occupied, " MT")} occupied · ${formatCityValue(totals.mt_available, " MT")} available · ${formatCityValue(totals.mt_free, " MT")} free.`
-    : imageSnapshot
-      ? "Screenshot footer totals were not recognized."
-      : "";
+    : "Available credits: unknown from public market data.";
   loadCityHistoryCommodities(null);
   clearCityHistory("Loading published market history…");
   void loadCityHistory(cityName);
@@ -2851,7 +2970,7 @@ function renderDataHealth() {
   byId("data-health").textContent =
     `${(snapshot?.markets || []).length} live markets · ${staleCount} stale · ` +
     `${unavailableCount} without readable market data · ` +
-    `${unknownCreditCount} balances unknown. Screenshot capture times are unavailable.`;
+    `${unknownCreditCount} balances unknown.`;
 }
 
 async function initialize() {
@@ -2905,6 +3024,7 @@ byId("ship").addEventListener("change", () => {
   }
   updateCargoCapacity();
   loadPerformanceFields();
+  updateBuildPresetOptions();
   updateFleetConfigSummary();
   render();
 });
@@ -2928,12 +3048,17 @@ byId("build-profile").addEventListener("change", () => {
     }
   }
   loadPerformanceFields();
+  updateBuildPresetOptions();
   updateCargoCapacity();
   updatePassengerContainerControls();
   updateFleetConfigSummary();
   savePlannerSettings();
   render();
 });
+byId("build-preset").addEventListener("change", updateBuildPresetDescription);
+byId("apply-build-preset").addEventListener("click", () =>
+  applyBuildPreset(byId("build-preset").value),
+);
 byId("containers").addEventListener("input", () => {
   byId("cargo-load").value = "";
   updateCargoCapacity();

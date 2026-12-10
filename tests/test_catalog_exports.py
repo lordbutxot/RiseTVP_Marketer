@@ -4,9 +4,7 @@ import math
 import os
 import tempfile
 import unittest
-from types import SimpleNamespace
 
-import numpy as np
 
 import catalog_exports
 
@@ -189,29 +187,7 @@ class PublicCatalogExportTests(unittest.TestCase):
         self.assertAlmostEqual(centroid[0], 1)
         self.assertAlmostEqual(centroid[1], 0.5)
 
-    def test_export_includes_ocr_rows_totals_and_exact_flight_schedules(self):
-        screenshot = SimpleNamespace(
-            city_name="Test City",
-            commodities=[
-                SimpleNamespace(
-                    commodity="Foodstuffs",
-                    quantity_mt=70,
-                    reserve_mt=5,
-                    sell_price=12,
-                    sell_locked=np.bool_(False),
-                    buy_price=10,
-                    buy_locked=np.bool_(True),
-                    maximum_mt=100,
-                    sell_capacity=65,
-                    buy_capacity=30,
-                )
-            ],
-            footer=SimpleNamespace(
-                mt_occupied=400,
-                mt_available=500,
-                cr_balance=2500,
-            ),
-        )
+    def test_export_public_snapshot_and_exact_flight_schedules(self):
         sources = _sources(
             [{
                 "territory_id": 1,
@@ -242,18 +218,11 @@ class PublicCatalogExportTests(unittest.TestCase):
                 {},
                 catalog_dir=temporary_directory,
                 pages_data_path=snapshot_path,
-                image_snapshots=[screenshot],
                 flight_schedules={"Test City": {"Other City": 15}},
             )
 
             with open(snapshot_path, encoding="utf-8") as handle:
                 snapshot = json.load(handle)
-            with open(
-                os.path.join(temporary_directory, "ocr_city_snapshots.csv"),
-                newline="",
-                encoding="utf-8",
-            ) as handle:
-                rows = list(csv.DictReader(handle))
             with open(
                 os.path.join(temporary_directory, "market_catalog.csv"),
                 newline="",
@@ -267,10 +236,7 @@ class PublicCatalogExportTests(unittest.TestCase):
             ) as handle:
                 settlement_rows = list(csv.DictReader(handle))
 
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["sell_capacity_mt"], "65")
-        self.assertEqual(rows[0]["buy_locked"], "True")
-        self.assertEqual(snapshot["image_snapshots"][0]["totals"]["mt_free"], 100)
+        self.assertNotIn("image_snapshots", snapshot)
         test_city = next(
             market for market in snapshot["markets"] if market["city_name"] == "Test City"
         )
@@ -288,10 +254,6 @@ class PublicCatalogExportTests(unittest.TestCase):
             row for row in settlement_rows if row["settlement"] == "Test City"
         )
         self.assertEqual(settlement_row["credit_balance"], "72500")
-        self.assertIn("processed_at", snapshot["image_snapshots"][0])
-        self.assertEqual(snapshot["image_snapshots"][0]["commodities"][0]["quantity_mt"], 70)
-        self.assertIs(snapshot["image_snapshots"][0]["commodities"][0]["sell_locked"], False)
-        self.assertIs(snapshot["image_snapshots"][0]["commodities"][0]["buy_locked"], True)
         self.assertEqual(snapshot["settlement_centers"]["Test City"]["longitude"], 1)
         self.assertEqual(snapshot["settlement_centers"]["Test City"]["latitude"], 0.5)
         self.assertEqual(snapshot["flight_schedules"]["Test City"]["Other City"], 15)

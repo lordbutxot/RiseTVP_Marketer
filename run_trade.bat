@@ -18,11 +18,11 @@ echo 3. Trade Route (multi-hop chained routes)
 set /p mode="Enter 1, 2 or 3: "
 
 if "%mode%"=="1" (
-    "%PYTHON%" "%~dp0ocr_to_excel.py" --mode regular %*
+    "%PYTHON%" "%~dp0ocr_to_excel.py" --auto --mode regular %*
 ) else if "%mode%"=="2" (
-    "%PYTHON%" "%~dp0ocr_to_excel.py" --mode city %*
+    "%PYTHON%" "%~dp0ocr_to_excel.py" --auto --mode city %*
 ) else if "%mode%"=="3" (
-    "%PYTHON%" "%~dp0ocr_to_excel.py" --mode route %*
+    "%PYTHON%" "%~dp0ocr_to_excel.py" --auto --mode route %*
 ) else (
     echo Invalid choice.
     pause

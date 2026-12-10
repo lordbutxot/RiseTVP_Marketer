@@ -3,18 +3,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import numpy as np
 import openpyxl
 import ocr_to_excel as trade
 
 
 class TradeCalculationTests(unittest.TestCase):
-    def test_screenshot_city_matching_uses_dynamic_settlements(self):
-        self.assertEqual(
-            trade._match_city_name("END_Jelsos_1.png", {"Jelsos", "Neu Leuna"}),
-            "Jelsos",
-        )
-
     def test_t19_uses_its_single_arj_bay_for_container_slots(self):
         ship = trade.SHIPS["ONLY AIR"]["T-19 Stratomaster"]
 
@@ -73,25 +66,6 @@ class TradeCalculationTests(unittest.TestCase):
 
         self.assertEqual(trade.find_trade_opportunities(catalog, 5), [])
 
-    def test_red_price_cell_is_detected_as_locked(self):
-        red_image = np.full((40, 60, 3), (0, 0, 255), dtype=np.uint8)
-        gray_image = np.full((40, 60, 3), (70, 70, 70), dtype=np.uint8)
-        with patch(
-            "ocr_to_excel.pytesseract.image_to_string",
-            side_effect=["1,200", "1,200"],
-        ):
-            red_price, red_locked = trade.extract_number_from_region(
-                red_image, red_image, 0, 0, 60, 40
-            )
-            gray_price, gray_locked = trade.extract_number_from_region(
-                gray_image, gray_image, 0, 0, 60, 40
-            )
-
-        self.assertEqual(red_price, 1200)
-        self.assertTrue(red_locked)
-        self.assertEqual(gray_price, 1200)
-        self.assertFalse(gray_locked)
-
     def test_zero_budget_produces_no_opportunities(self):
         catalog = {
             "Source": {
@@ -149,8 +123,8 @@ class TradeCalculationTests(unittest.TestCase):
         self.assertEqual(graded[0]["_qty_trip"], 2)
         self.assertEqual(graded[0]["_profit_trip"], 6000)
 
-    def test_screenshot_city_credit_balance_is_in_trade_catalog(self):
-        screenshot = trade.CitySnapshot(
+    def test_market_credit_balance_is_in_trade_catalog(self):
+        market_snapshot = trade.CitySnapshot(
             city_name="Destination",
             commodities=[
                 trade.CommodityRow(
@@ -162,10 +136,10 @@ class TradeCalculationTests(unittest.TestCase):
                     maximum_mt=20,
                 )
             ],
-            footer=trade.CityTotals(mt_occupied=10, mt_available=20, cr_balance=500),
+            credit_balance=500,
         )
 
-        catalog = trade.build_trade_catalog([screenshot], [])
+        catalog = trade.build_trade_catalog([market_snapshot])
 
         self.assertEqual(catalog["Destination"]["Goods"]["credit_balance"], 500)
 
@@ -296,38 +270,6 @@ class TradeCalculationTests(unittest.TestCase):
         self.assertIn(["Origin", "First", "Second", "Origin"], [route["stops"] for route in routes])
 
 
-class EasyDockParserTests(unittest.TestCase):
-    def test_easy_dock_parser_extracts_category_and_prices(self):
-        image_context = patch("ocr_to_excel.Image.open")
-        ocr = patch(
-            "ocr_to_excel.pytesseract.image_to_string",
-            return_value="Foodstuffs 10 2 50 3 60",
-        )
-        with image_context as open_image, ocr:
-            open_image.return_value.__enter__.return_value = object()
-            rows = trade.parse_easydock_image("EasyDock_1.png", "EasyDock")
-
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["category"], "Foodstuffs")
-        self.assertEqual(rows[0]["selling_cr"], 60)
-        self.assertEqual(rows[0]["buying_cr"], 50)
-
-
-class CityTotalsParserTests(unittest.TestCase):
-    def test_extracts_the_totals_footer(self):
-        with (
-            patch("ocr_to_excel.cv2.cvtColor", return_value=object()),
-            patch("ocr_to_excel.Image.fromarray", return_value=object()),
-            patch(
-                "ocr_to_excel.pytesseract.image_to_string",
-                return_value="Totals 64,345 / 65,535 MT 97,339,730 CR",
-            ),
-        ):
-            totals = trade._parse_city_totals(object())
-
-        self.assertEqual(totals, trade.CityTotals(64345, 65535, 97339730))
-
-
 class WorkbookExportTests(unittest.TestCase):
     def test_exports_the_ten_highest_ranked_deals(self):
         opportunities = [
@@ -358,7 +300,6 @@ class WorkbookExportTests(unittest.TestCase):
             ):
                 trade.save_to_excel(
                     city_snapshots=[],
-                    easydock_rows=[],
                     opportunities=opportunities,
                     catalog={},
                     selected_ship="E-10 Saint",

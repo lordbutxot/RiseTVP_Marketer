@@ -25,47 +25,75 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Python
+        if: github.event_name != 'push'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install refresh requirements
         if: github.event_name != 'push'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y tesseract-ocr
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
-      - name: Refresh public data and OCR snapshot
+        run: python -m pip install -r requirements.txt
+      - name: Refresh public data into staging
         id: refresh
         if: github.event_name != 'push'
+        continue-on-error: true
         run: |
-          python ocr_to_excel.py \
-            --auto \
-            --ship "E-10 Saint" \
-            --containers 6 \
-            --status purchased \
-            --origin Kansas \
-            --mode regular \
-            --non-interactive \
-            --output "$RUNNER_TEMP/rtvp-trade.xlsx" \
-            --pdf-output "$RUNNER_TEMP/rtvp-index.pdf"
-      - name: Commit refreshed catalogs
+          mkdir -p "$RUNNER_TEMP/rtvp-refresh"
+          python scripts/refresh_public_data.py \
+            --output-dir "$RUNNER_TEMP/rtvp-refresh"
+      - name: Prepare last-published site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site-previous"
+          cp -a docs/. "$RUNNER_TEMP/site-previous/"
+      - name: Prepare refreshed site
+        id: refreshed_site
+        if: steps.refresh.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/site-refreshed"
+          cp -a docs/. "$RUNNER_TEMP/site-refreshed/"
+          cp -a "$RUNNER_TEMP/rtvp-refresh/docs-data/." \
+            "$RUNNER_TEMP/site-refreshed/data/"
+          echo "path=$RUNNER_TEMP/site-refreshed" >> "$GITHUB_OUTPUT"
+      - name: Sync refreshed data into the checkout
+        id: sync_data
+        if: steps.refresh.outcome == 'success'
+        continue-on-error: true
+        run: |
+          cp -a "$RUNNER_TEMP/rtvp-refresh/data/." data/
+          cp -a "$RUNNER_TEMP/rtvp-refresh/docs-data/." docs/data/
+          rm -f data/ocr_city_snapshots.csv
+      - name: Commit refreshed data
         id: commit
-        if: github.event_name != 'push'
+        if: steps.refresh.outcome == 'success' && steps.sync_data.outcome == 'success'
+        continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*.csv data/*.geojson docs/data/market-data.json
-          if compgen -G "docs/data/market-history/*.json" > /dev/null; then
-            git add docs/data/market-history/*.json
-          fi
+          git add data docs/data
           if ! git diff --cached --quiet; then
             git commit -m "Refresh published RTVP market data"
             git push origin "$GITHUB_REF_NAME"
+          fi
+      - name: Select site snapshot
+        id: site
+        if: always()
+        env:
+          REFRESH_OUTCOME: ${{ steps.refresh.outcome || 'not-run' }}
+          REFRESHED_SITE_OUTCOME: ${{ steps.refreshed_site.outcome || 'not-run' }}
+        run: |
+          if [ "$REFRESH_OUTCOME" = "success" ] && \
+             [ "$REFRESHED_SITE_OUTCOME" = "success" ]; then
+            echo "path=$RUNNER_TEMP/site-refreshed" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=$RUNNER_TEMP/site-previous" >> "$GITHUB_OUTPUT"
           fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: ${{ steps.site.outputs.path }}
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
@@ -73,6 +101,7 @@ jobs:
         if: always()
         env:
           REFRESH_OUTCOME: ${{ steps.refresh.outcome || 'not-run' }}
+          SITE_OUTCOME: ${{ steps.site.outcome || 'not-run' }}
           COMMIT_OUTCOME: ${{ steps.commit.outcome || 'not-run' }}
           DEPLOY_OUTCOME: ${{ steps.deployment.outcome || 'not-run' }}
         run: |
@@ -80,12 +109,15 @@ jobs:
             echo "## RTVP planner refresh"
             echo "- Refresh step: $REFRESH_OUTCOME"
             echo "- Catalog commit step: $COMMIT_OUTCOME"
+            echo "- Site selection step: $SITE_OUTCOME"
             echo "- Pages deployment step: $DEPLOY_OUTCOME"
-            if [ -f docs/data/market-data.json ]; then
-              python - <<'PY'
+            SNAPSHOT="${{ steps.site.outputs.path }}/data/market-data.json"
+            if [ -f "$SNAPSHOT" ]; then
+              python - "$SNAPSHOT" <<'PY'
           import json
+          import sys
 
-          with open("docs/data/market-data.json", encoding="utf-8") as handle:
+          with open(sys.argv[1], encoding="utf-8") as handle:
               snapshot = json.load(handle)
 
           settlements = snapshot.get("settlements", [])

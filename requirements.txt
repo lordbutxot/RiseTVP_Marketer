@@ -1,15 +1,7 @@
-# Rise TVP Trade Route Optimizer — Python dependencies
+# Rise TVP market refresh and report dependencies
 # Install with: pip install -r requirements.txt
 
-# OCR engine wrapper
-pytesseract>=0.3.10
-
-# Computer vision / image preprocessing
-numpy>=1.24.0
-opencv-python>=4.8.0
-matplotlib>=3.7.0
-
-# Image handling
+# Image support for newspaper PDF artwork
 Pillow>=10.0.0
 
 # Excel read/write

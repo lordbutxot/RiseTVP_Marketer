@@ -19,11 +19,11 @@ echo "3. Trade Route (multi-hop chained routes)"
 read -p "Enter 1, 2 or 3: " mode
 
 if [ "$mode" == "1" ]; then
-    "$PYTHON" "ocr_to_excel.py" --mode regular "$@"
+    "$PYTHON" "ocr_to_excel.py" --auto --mode regular "$@"
 elif [ "$mode" == "2" ]; then
-    "$PYTHON" "ocr_to_excel.py" --mode city "$@"
+    "$PYTHON" "ocr_to_excel.py" --auto --mode city "$@"
 elif [ "$mode" == "3" ]; then
-    "$PYTHON" "ocr_to_excel.py" --mode route "$@"
+    "$PYTHON" "ocr_to_excel.py" --auto --mode route "$@"
 else
     echo "Invalid choice."
     exit 1

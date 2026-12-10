@@ -41,7 +41,7 @@
       <p class="help">Choose the vehicle and ARJ allocation once for the trade and passenger tools. All ARJ types share the vehicle's total bay limit. Cargo trades use only documented aft- and top-loading ARJs, with their commodity restrictions. The cargo rental option applies to both cargo ARJ types.</p>
       <div class="form-grid fleet-grid">
         <div class="route-field">
-          <label for="ship">Ship or vehicle</label>
+          <label for="ship">1. Choose a ship or vehicle</label>
           <div class="input-option-row">
             <select id="ship"></select>
             <label class="inline-option" for="ship-rented">
@@ -50,8 +50,12 @@
           </div>
         </div>
         <div class="route-field">
-          <label for="build-profile">Saved vehicle/build profile</label>
-          <select id="build-profile"></select>
+          <label for="build-preset">2. Choose a preset</label>
+          <select id="build-preset" disabled>
+            <option value="">Choose a ship first</option>
+          </select>
+          <span id="build-preset-description" class="help">Choose a ship to see available presets.</span>
+          <button id="apply-build-preset" class="secondary" type="button" disabled>Apply preset</button>
         </div>
         <div class="route-field">
           <label for="containers">Aft-loading ARJs</label>
@@ -99,6 +103,7 @@
         </div>
       </div>
       <p id="container-allocation-summary" class="help" aria-live="polite">Shared ARJ bays: configure a ship to see the limit.</p>
+      <p id="build-preset-result" class="build-preset-result" role="status" aria-live="polite" hidden></p>
       <div id="fleet-capacity-breakdown" class="fleet-capacity-breakdown" aria-live="polite"></div>
       <section class="arj-info" aria-labelledby="arj-info-title">
         <h3 id="arj-info-title">ARJ container types</h3>
@@ -154,6 +159,9 @@
           <button id="save-settings" type="button">Save vehicle settings</button>
           <button id="download-settings" class="secondary" type="button">Download settings CSV</button>
         </div>
+        <label for="build-profile">Load a saved vehicle profile
+          <select id="build-profile"></select>
+        </label>
         <div class="form-grid saved-preset-grid">
           <label for="build-profile-name">Save vehicle configuration as a named build
             <input id="build-profile-name" type="text" maxlength="60" placeholder="e.g. E-10 passenger fit">
@@ -197,7 +205,7 @@
           <input id="route-distance" type="number" min="0" step="0.01" placeholder="Uses boundary centers">
         </label>
       </div>
-      <p class="help">Cargo capacity follows the shared ship and ARJ configuration and the commodity rules published in the internal ARJ data. Leave Destination set to “Any destination” to list profitable cargo trades from the selected origin to all destinations. Boundary-center distance uses Vieneo's 2,939.6 km mean radius. Deals use the origin city's sell price (what you pay) and destination city's buy price (what you receive); profit per MT is destination buy price minus origin sell price. Quantities respect stock, destination demand, compatible cargo capacity, positive investment limits, and captured buyer credits. When credits are unknown, no cash cap can be applied and the deal is flagged. Profit rankings deduct known fuel and rental costs and keep routes visible when rental inputs are missing; unknown costs are labeled and excluded from the “after known costs” total. Live Portal balances take precedence over screenshot OCR balances; screenshot balances and lock flags may be stale because capture times are unavailable. Screenshot red/locked prices are excluded from deal calculations. Some settlements may be private or have no readable public market data; they remain selectable, and missing market data is not necessarily a refresh failure. Times use a documented schedule, manual override, or verified ship speed.</p>
+      <p class="help">Cargo capacity follows the shared ship and ARJ configuration and the commodity rules published in the internal ARJ data. Leave Destination set to “Any destination” to list profitable cargo trades from the selected origin to all destinations. Boundary-center distance uses Vieneo's 2,939.6 km mean radius. Deals use the origin city's sell price (what you pay) and destination city's buy price (what you receive); profit per MT is destination buy price minus origin sell price. Quantities respect stock, destination demand, compatible cargo capacity, positive investment limits, and available buyer credits. When credits are unknown, no cash cap can be applied and the deal is flagged. Profit rankings deduct known fuel and rental costs and keep routes visible when rental inputs are missing; unknown costs are labeled and excluded from the “after known costs” total. Market prices, balances, and lock flags come from the published API snapshot; screenshots and OCR are not used. Some settlements may be private or have no readable public market data; they remain selectable, and missing market data is not necessarily a refresh failure. Times use a documented schedule, manual override, or verified ship speed.</p>
 
       <div id="route-result" class="result" aria-live="polite">
         Select a route to see current market information.
@@ -372,8 +380,7 @@
       </div>
       <p id="city-details-status" class="muted"></p>
       <p id="city-market-balance" class="help"></p>
-      <p id="city-snapshot-totals" class="help"></p>
-      <p class="help">Price comparisons use the current mean of live markets with a known, unlocked price for that commodity and direction. Commodity choices include this city's captured market data; trend charts use published live-market observations only and begin as scheduled refreshes accumulate. Screenshot OCR is not used as a dated observation.</p>
+      <p class="help">Price comparisons use the current mean of live markets with a known, unlocked price for that commodity and direction. Commodity choices use this city's published API market data; trend charts use published live-market observations and begin as scheduled refreshes accumulate.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -386,7 +393,7 @@
             </tr>
           </thead>
           <tbody id="city-market-data">
-            <tr><td colspan="12" class="empty">Select a city to view its market and screenshot data.</td></tr>
+            <tr><td colspan="12" class="empty">Select a city to view its API market data.</td></tr>
           </tbody>
         </table>
       </div>

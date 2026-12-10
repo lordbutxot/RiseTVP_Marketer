@@ -48,6 +48,102 @@
           "buy_price": 50
         }
       }
+    },
+    {
+      "fetched_at": "2026-12-10T20:07:21+00:00",
+      "source": "Portal",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 12262,
+          "reserve_mt": 10,
+          "sell_price": 6000,
+          "buy_price": 3000
+        },
+        "Foodstuffs": {
+          "stock_mt": 10010,
+          "reserve_mt": 1500,
+          "sell_price": 250,
+          "buy_price": 125
+        },
+        "Natural Materials": {
+          "stock_mt": 29810,
+          "reserve_mt": 0,
+          "sell_price": 8,
+          "buy_price": 4
+        },
+        "Fuel Ore": {
+          "stock_mt": 37477,
+          "reserve_mt": 4,
+          "sell_price": 100,
+          "buy_price": 50
+        },
+        "Consumer Goods": {
+          "stock_mt": 9999,
+          "reserve_mt": 750,
+          "sell_price": 2000,
+          "buy_price": 1000
+        },
+        "Fabricated Material": {
+          "stock_mt": 18740,
+          "reserve_mt": 0,
+          "sell_price": 80,
+          "buy_price": 40
+        },
+        "Refined Fuel": {
+          "stock_mt": 14804,
+          "reserve_mt": 75,
+          "sell_price": 130,
+          "buy_price": 50
+        }
+      }
+    },
+    {
+      "fetched_at": "2026-12-10T20:40:11+00:00",
+      "source": "Portal",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 12262,
+          "reserve_mt": 10,
+          "sell_price": 6000,
+          "buy_price": 3000
+        },
+        "Foodstuffs": {
+          "stock_mt": 10010,
+          "reserve_mt": 1500,
+          "sell_price": 250,
+          "buy_price": 125
+        },
+        "Natural Materials": {
+          "stock_mt": 29810,
+          "reserve_mt": 0,
+          "sell_price": 8,
+          "buy_price": 4
+        },
+        "Fuel Ore": {
+          "stock_mt": 37477,
+          "reserve_mt": 4,
+          "sell_price": 100,
+          "buy_price": 50
+        },
+        "Consumer Goods": {
+          "stock_mt": 9999,
+          "reserve_mt": 750,
+          "sell_price": 2000,
+          "buy_price": 1000
+        },
+        "Fabricated Material": {
+          "stock_mt": 18740,
+          "reserve_mt": 0,
+          "sell_price": 80,
+          "buy_price": 40
+        },
+        "Refined Fuel": {
+          "stock_mt": 14804,
+          "reserve_mt": 75,
+          "sell_price": 130,
+          "buy_price": 50
+        }
+      }
     }
   ]
 }

@@ -1,126 +1,50 @@
-# Rise TVP — Trade Planner
+# Rise TVP Trade Planner
 
-The browser planner in `docs/` is the primary product. The desktop OCR and
-Excel workflow remains in the repository as a legacy utility and is no longer
-the target for feature changes.
+The browser planner in `docs/` is the primary product. It consumes a published
+JSON snapshot of public Portal and Deois market data; the browser does not call
+those APIs directly.
 
----
+## Hourly data refresh and Pages deployment
 
-## How screenshots are parsed
+The GitHub Actions workflow attempts a public-data refresh every hour and on
+manual dispatch. It stages the fetched data separately, checks that at least
+half of the previously live Portal markets are still available, and only then
+uses the new snapshot. If fetching or validation fails, it deploys the last
+published snapshot instead. A refresh failure therefore does not prevent the
+Pages deployment. Pushes deploy the checked-in snapshot without fetching.
 
-### City images (`CityName_1.png`, `CityName_2.png`, …)
+The refresh needs no Portal credentials. GitHub-hosted runners have previously
+received HTTP 403 responses from Portal; in that case, the workflow keeps the
+last good snapshot and reports the refresh outcome in the Actions summary. For
+local refreshes, run `scripts/refresh-public-data.ps1` from a clean checkout on
+`main`, `master`, or `new-new-main`, on a machine that can reach Portal and has
+Git push credentials configured.
 
-Every city screen always shows **exactly 7 commodity rows in a fixed order**:
+For a review-first manual refresh from any branch, run:
 
-| Row | Commodity |
-|-----|-----------|
-| 1 | Rare/Precious |
-| 2 | Foodstuffs |
-| 3 | Natural Materials |
-| 4 | Fuel Ore |
-| 5 | Consumer Goods |
-| 6 | Fabricated Material |
-| 7 | Refined Fuel |
+```powershell
+.\.venv\Scripts\python.exe -B scripts\manual_refresh_public_data.py
+```
 
-The script uses **positional parsing** — each row is mapped directly to its
-commodity by index, not by trying to read the OCR name. This makes extraction
-robust even when Tesseract mis-reads a character.
+It requires `data/` and `docs/data/` to have no pending changes, writes the
+validated refresh locally, and leaves it unstaged and uncommitted for review.
+After reviewing, stage and commit `data/` and `docs/data/`, then push to a
+deployment branch to publish the update.
 
-Each row yields five numbers in column order:
+## Local workbook report
 
-| Col | Field |
-|-----|-------|
-| 0 | Quantity MT (currently in city) |
-| 1 | Reserve MT (locked, not tradeable) |
-| 2 | Selling CR/MT (price to **buy from** this city) |
-| 3 | Buying CR/MT (price this city will **pay**) |
-| 4 | Maximum MT (maximum the city will accept) |
+The optional Excel/PDF report uses fetched public data and no longer reads
+screenshots or runs OCR. Install Python 3.10+ and the packages in
+`requirements.txt`:
 
-The **Totals** line (e.g. `Totals  64,345 / 65,535 MT  97,339,730 CR`) is read
-from the screenshot and, when recognized, shown in a summary table at the
-bottom of the Cities sheet with MT used, MT free, and CR in the city.
-
-### EasyDock image (`EasyDock_1.png`)
-
-EasyDock commodities are not in a fixed order, so name-prefix + positional
-column parsing is used. Rows with a non-zero buying or selling price are kept.
-
-### Skipped images
-
-Files whose base name starts with `tvi` (case-insensitive) are automatically
-skipped — these are newspaper/header assets, not city data.
-
----
-
-## Requirements
-
-### 1. Tesseract OCR
-
-Download and install from: https://github.com/UB-Mannheim/tesseract/wiki
-
-On Windows the script auto-detects the default install locations. On Linux/macOS
-it uses the `tesseract` command from PATH (`sudo apt install tesseract-ocr`).
-
-### 2. Python packages
-
-Use Python 3.10 or newer.
-
-```bash
-# Windows
+```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-
-# Linux / macOS
-pip install -r requirements.txt
 ```
 
-The project uses `pytesseract`, `Pillow`, `openpyxl`, `numpy`,
-`opencv-python`, `matplotlib`, `reportlab`, and `PyMuPDF`. Matplotlib is only
-used by the optional calibration view; ReportLab and PyMuPDF power the news PDF.
-
----
-
-## Usage
-
-Place screenshots in the `images/` folder, then run:
-
-```bash
-# Windows
-run_trade.bat
-
-# Linux / macOS
-bash ln_run_trade.sh
-```
-
-You will be prompted to choose a mode:
-
-| Mode | Description |
-|------|-------------|
-| **1 — Regular Trade** | All opportunities from all cities |
-| **2 — City-Specific** | All opportunities + a filtered sheet from your origin |
-| **3 — Trade Route** | Multi-hop chained routes (A → B → C → origin) |
-
-Then answer the prompts for ship, containers, rental, origin city, and budget.
-
-### Automated online workflow
-
-On Windows, run `run_all.bat` to fetch the public sources, combine them with any
-screenshots in `images/`, calculate trade opportunities, and create both the
-Excel workbook and newspaper PDF. The workflow still asks for ship and trade
-configuration. The equivalent CLI command is:
-
-```bash
-python ocr_to_excel.py --auto
-```
-
-Online-only runs do not require an `images/` folder. Use `--output` and
-`--pdf-output` to choose output paths, and pass normal ship/trade arguments to
-run without prompts.
-
-Each automated refresh also writes a local CSV catalog under `data/` and a
-static-site snapshot to `docs/data/market-data.json`. The CSV files are the
-editable local catalog; the JSON file is a generated copy for the browser app.
-Use `--catalog-dir` and `--pages-data` to choose different paths.
+Run `run_all.bat` on Windows or use `python ocr_to_excel.py --auto`. The
+interactive report launcher asks for ship and trade settings. Add
+`--non-interactive` and the required ship arguments to run without prompts.
 
 The automated workflow reads:
 
@@ -132,11 +56,10 @@ The automated workflow reads:
 * **Market:** local and offworld province-wide index indicators. These are
   contextual only and are not used as settlement prices in trade calculations.
 
-For a settlement present in both screenshots and online data, the live Portal
-snapshot takes precedence. Deois data takes precedence for the Deois location.
-Source tables are included in the workbook for reference. Public source changes
-or network errors are reported and stop the automated run rather than silently
-producing a partial workbook.
+Deois data takes precedence for the Deois location. Source tables are included
+in the workbook for reference. Unavailable Portal settlements are recorded as
+stale or unavailable rather than presented as current; broader source failures
+are reported by the refresh.
 
 The Portal map is collected in one full-extent GeoJSON request; zooming through
 sectors is not needed. `data/portal_map_features.csv` records all returned map
@@ -165,22 +88,16 @@ failure. The condition is also reported during refresh.
 JSON snapshot, ranks the top 10 deals by profit after known costs for the selected ship,
 container count, cargo load, and optional investment amount, and provides
 origin/destination and trip-performance inputs. Clicking a settlement opens its
-live or stale market data alongside any separately labeled screenshot OCR
-values and recognized screenshot totals. Current Portal cash balances are
-published for settlements where the market endpoint exposes them; screenshot
-OCR balances supplement unavailable Portal values and are marked as potentially
-stale. Private or inaccessible settlements without either source remain
-unknown. Red-cell lock flags detected from screenshots exclude locked buy/sell
-directions from browser deals.
-OCR values are not represented as current Portal data. A deal buys at the
+live or stale API market data. Current Portal cash balances are published for
+settlements where the market endpoint exposes them. The planner does not use
+screenshots or OCR for market prices, balances, or lock flags. A deal buys at the
 origin's sell price and sells at the
 destination's buy price; gross profit per MT is destination buy price minus
 origin sell price. Trade quantities are limited by source stock, destination
 demand, configured cargo, a positive investment limit (zero means no limit),
-and available buyer-credit data when captured. If buyer credits are unknown,
-the planner cannot apply a cash cap and flags those recommendations. Screenshot
-balances and lock flags can be stale because their capture times are not
-available. Fuel cost is deducted only when fuel burn rates, route time, and an
+and available buyer-credit data. If buyer credits are unknown,
+the planner cannot apply a cash cap and flags those recommendations. Fuel
+cost is deducted only when fuel burn rates, route time, and an
 optional user-entered fuel price are all known; rankings otherwise show profit
 after known costs and mark fuel cost unknown. Rented-asset routes remain
 visible when a rental rate or trip time is missing; the unknown rental is not
@@ -236,8 +153,7 @@ remain unknown and are called out beside the ranking.
 Clicking a city also shows sell/buy prices relative to the current mean of live
 markets with a known, unlocked price. Its history chart tracks stock,
 sellable stock, and buy/sell prices from live collector snapshots. Histories
-are retained for 30 days (up to 744 observations per city); screenshot OCR is
-not treated as dated history. New deployments begin accumulating this history
+are retained for 30 days (up to 744 observations per city). New deployments begin accumulating this history
 from their first successful refresh. The commodity selector lists captured
 city commodities even before trend history is published; trend plots require
 live-market observations from scheduled refreshes. A compact Market tendencies
@@ -278,27 +194,11 @@ consumption is shown only when time and required rates are present; fuel cost is
 included when a fuel price is also entered. Browser-edited ship settings and
 fuel price can be downloaded as a CSV.
 
-To publish the browser app with branch-based Pages, publish the repository root;
-the root `index.html` forwards visitors to `docs/`. Alternatively, set
-**Repository Settings → Pages → Build and deployment → Source** to **GitHub
-Actions** to publish the `docs/` artifact directly. The included workflow
-publishes `docs/` on pushes to `main`, `master`, or `new-new-main` and runs a
-public-data refresh hourly on the default branch. The scheduled job installs
-Tesseract and the Python requirements,
-refreshes Portal/Deois/Market data and local screenshot OCR, commits the
-generated CSV/JSON catalogs when they change, then deploys the updated page.
-Refresh requests retry transient network and server errors with bounded
-backoff. A workflow summary reports refresh, commit, and deployment outcomes
-plus snapshot counts. New runs do not cancel an in-progress refresh.
-GitHub may delay scheduled jobs; OCR only reprocesses images already committed
-in `images/`, so it does not create new screenshots or make their balances
-current.
-
 You can also run without prompts by providing the ship, container count, status,
 and any city or route settings required by the selected mode:
 
 ```bash
-python ocr_to_excel.py --ship "E-10 Saint" --containers 6 --status purchased --origin Kansas --mode regular --non-interactive
+python ocr_to_excel.py --auto --ship "E-10 Saint" --containers 6 --status purchased --origin Kansas --mode regular --non-interactive
 ```
 
 For route mode, optional `--commodities` accepts comma-separated commodity names
@@ -314,8 +214,7 @@ allows no purchases.
 | Sheet | Contents |
 |-------|----------|
 | **Config** | Selected ship, capacity, origin, budget, rental info |
-| **Cities** | All city commodity rows + recognized Totals summary table |
-| **EasyDock** | EasyDock commodity rows |
+| **Cities** | Public API market rows and prices |
 | **Opportunities** | Every profitable A→B route, graded A–D, with ROI colour |
 | **Top 10 Deals** | Highest trip-profit deals within commodity-compatible cargo capacity |
 | **From CityName** | *(City mode only)* Opportunities originating from your city |
@@ -357,14 +256,6 @@ Automated runs also create `TVI_Output/The_Vieneo_Index.pdf`.
 | 🟡 Yellow | 20–50 % |
 | 🟠 Orange | 0–20 % |
 | 🔴 Red | negative |
-
-### Cities Totals summary
-
-At the bottom of the **Cities** sheet a summary table shows, per city:
-
-- **MT Used / MT Total** — storage fill level (highlighted red if > 90 % full)
-- **MT Free** — remaining capacity
-- **CR in City** — money currently held in the city treasury
 
 ---
 
@@ -434,8 +325,8 @@ day needed to cover the rental cost. The Opportunities sheet gains a
 
 ## News PDF (`generate_news_pdf.py`)
 
-The newspaper generator is a **separate script** and is no longer called
-automatically by `ocr_to_excel.py`. Run it independently when needed:
+The automated `ocr_to_excel.py --auto` report also creates the newspaper PDF.
+You can run the generator independently when needed:
 
 ```bash
 python generate_news_pdf.py --workbook final_trade.xlsx
@@ -443,6 +334,8 @@ python generate_news_pdf.py --workbook final_trade.xlsx
 
 Output is written to `TVI_Output/The_Vieneo_Index.pdf` and each page is also
 exported as a PNG image in the same folder.
+Optional masthead and rotating advertisement artwork for the report lives in
+`report_assets/`; the PDF still runs if those images are absent.
 
 Optional arguments:
 

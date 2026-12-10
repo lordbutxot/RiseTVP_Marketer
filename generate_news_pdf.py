@@ -16,6 +16,7 @@ NEWSPAPER_NAME = "The Vieneo Index"
 DEFAULT_IMAGE_OUTPUT_DIR = "TVI_Output"
 DEFAULT_OUTPUT = os.path.join(DEFAULT_IMAGE_OUTPUT_DIR, "The_Vieneo_Index.pdf")
 ADS_STATE_FILE = ".tvi_ads_state.json"
+REPORT_ASSET_DIR = "report_assets"
 
 
 def build_config_data(selected_ship=None, origin=None, ship_capacity=None, budget=None, status=None):
@@ -51,14 +52,14 @@ def _load_header_image(header_image):
     if header_image and os.path.exists(header_image):
         return header_image
 
-    fallback = os.path.join("images", "TVI_Index.jpg")
+    fallback = os.path.join(REPORT_ASSET_DIR, "TVI_Index.jpg")
     if os.path.exists(fallback):
         return fallback
     return None
 
 
 def _find_ad_library():
-    image_dir = "images"
+    image_dir = REPORT_ASSET_DIR
     if not os.path.isdir(image_dir):
         return []
     ads = []
