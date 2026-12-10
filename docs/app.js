@@ -4,14 +4,12 @@ const SETTINGS_KEY = "rtvp-ship-performance-v1";
 const PLANNER_SETTINGS_KEY = "rtvp-planner-settings-v1";
 const PANEL_STATE_KEY = "rtvp-panel-state-v1";
 const BUILD_PROFILES_KEY = "rtvp-ship-build-profiles-v1";
-const MISSION_PRESETS_KEY = "rtvp-mission-presets-v1";
 const GAME_DAY_MINUTES = 14 * 60;
 const ARJ_PASSENGER_LIMIT = 20;
 const SPECIAL_ARJ_TYPES = [
   {
     key: "topLoading",
     id: "top-loading-containers",
-    missionMode: "max-top",
     label: "Top-loading",
     unit: "MT",
     detail: "24 MT each; Rare/Precious, Natural Materials, or Fuel Ore only.",
@@ -19,7 +17,6 @@ const SPECIAL_ARJ_TYPES = [
   {
     key: "auxiliaryFuel",
     id: "auxiliary-fuel-containers",
-    missionMode: "max-fuel",
     label: "Auxiliary Fuel",
     capacity: 17000,
     unit: "kg",
@@ -28,7 +25,6 @@ const SPECIAL_ARJ_TYPES = [
   {
     key: "munitions",
     id: "munitions-containers",
-    missionMode: "max-munitions",
     label: "Munitions",
     capacity: 8,
     unit: "Longarm missiles",
@@ -66,9 +62,7 @@ const PERFORMANCE_COLUMNS = [
 let snapshot = null;
 let performanceOverrides = {};
 let buildProfiles = [];
-let missionPresets = [];
 let activeBuildProfileId = "";
-let missionProposal = null;
 let settingsWarning = "";
 let plannerSettings = {
   shipRented: false,
@@ -170,54 +164,8 @@ function readBuildProfiles() {
   }
 }
 
-function readMissionPresets() {
-  try {
-    const stored = localStorage.getItem(MISSION_PRESETS_KEY);
-    if (!stored) return;
-    const parsed = JSON.parse(stored);
-    if (!Array.isArray(parsed)) {
-      throw new TypeError("Saved mission presets must be a list.");
-    }
-    missionPresets = parsed.filter(
-      (preset) =>
-        preset &&
-        typeof preset.id === "string" &&
-        typeof preset.name === "string" &&
-        typeof preset.ship === "string" &&
-        preset.allocation &&
-        typeof preset.allocation === "object" &&
-        !Array.isArray(preset.allocation),
-    );
-    for (const preset of missionPresets) {
-      const special = { ...preset.allocation.special };
-      const legacyAftCount = Math.max(
-        0,
-        Math.floor(numeric(special.aftLoading) ?? 0),
-      );
-      if (legacyAftCount > 0) {
-        preset.allocation.cargo =
-          Math.max(0, Math.floor(numeric(preset.allocation.cargo) ?? 0)) +
-          legacyAftCount;
-      }
-      delete special.aftLoading;
-      preset.allocation.special = special;
-    }
-    if (missionPresets.length !== parsed.length) {
-      settingsWarning =
-        "Some saved mission presets were invalid and were not loaded.";
-    }
-  } catch {
-    missionPresets = [];
-    settingsWarning = "Saved mission presets could not be loaded.";
-  }
-}
-
 function saveBuildProfiles() {
   localStorage.setItem(BUILD_PROFILES_KEY, JSON.stringify(buildProfiles));
-}
-
-function saveMissionPresets() {
-  localStorage.setItem(MISSION_PRESETS_KEY, JSON.stringify(missionPresets));
 }
 
 function getActiveBuildProfile() {
@@ -366,7 +314,7 @@ function setOptions(select, values, placeholder) {
 
 function updateBuildProfileOptions() {
   const select = byId("build-profile");
-  select.replaceChildren(new Option("Standard ship profile", ""));
+  select.replaceChildren(new Option("Standard vehicle profile", ""));
   for (const profile of buildProfiles) {
     const option = new Option(`${profile.name} (${profile.ship})`, profile.id);
     select.append(option);
@@ -378,27 +326,11 @@ function updateBuildProfileOptions() {
   byId("build-profile-name").value = getActiveBuildProfile()?.name || "";
 }
 
-function updateMissionPresetOptions() {
-  const select = byId("saved-mission-preset");
-  select.replaceChildren(new Option("Choose a saved mission", ""));
-  byId("mission-preset-name").value = "";
-  const ship = currentShip();
-  for (const preset of missionPresets
-    .filter(
-      (item) =>
-        item.ship === ship?.ship &&
-        (item.buildProfileId || "") === activeBuildProfileId,
-    )
-    .sort((first, second) => first.name.localeCompare(second.name))) {
-    select.append(new Option(preset.name, preset.id));
-  }
-}
-
 function saveBuildProfile() {
   const name = byId("build-profile-name").value.trim();
   const ship = currentShip();
   if (!ship) {
-    setStatus("Choose a ship before saving a build profile.", "error");
+    setStatus("Choose a vehicle before saving a build profile.", "error");
     return;
   }
   if (!name) {
@@ -438,8 +370,6 @@ function saveBuildProfile() {
     updateCargoCapacity();
     updatePassengerContainerControls();
     updateFleetConfigSummary();
-    updateMissionPresetOptions();
-    invalidateMissionProposal();
     render();
     setStatus(`Saved build profile "${name}".`, "ready");
   } catch {
@@ -454,7 +384,6 @@ function useStandardBuildProfile() {
   updateCargoCapacity();
   updatePassengerContainerControls();
   updateFleetConfigSummary();
-  updateMissionPresetOptions();
   savePlannerSettings();
   render();
 }
@@ -532,7 +461,11 @@ function loadSelectors() {
   const locations = [...new Set(settlements)];
   setOptions(byId("origin"), locations, "Choose origin");
   setOptions(byId("destination"), locations, "Any destination");
-  setOptions(byId("ship"), currentShips().map((item) => item.ship), "Choose ship");
+  setOptions(
+    byId("ship"),
+    currentShips().map((item) => item.ship),
+    "Choose vehicle",
+  );
   updateBuildProfileOptions();
 
   if (locations.length) {
@@ -563,8 +496,6 @@ function loadSelectors() {
   byId("fuel-price").value = plannerSettings.fuelPricePerUnit ?? "";
   updateRentalControls();
   updateFleetConfigSummary();
-  updateMissionPresetOptions();
-  updateQuickMissionFields();
   byId("market-count").textContent =
     `${(snapshot?.markets || []).length} live markets · ${locations.length} city boundaries`;
   loadPassengerSelectors();
@@ -815,7 +746,10 @@ function updateCargoCapacity(priority = "cargo") {
     currentLoad === null ? capacity : Math.min(Math.max(currentLoad, 0), capacity),
   );
   byId("cargo-capacity").textContent =
-    `Maximum compatible capacity: ${fmt(capacity)} MT; each route applies commodity limits.`;
+    `${getBaseCargoCapacity(ship) === null ? "Known" : "Maximum"} compatible capacity: ${fmt(capacity)} MT; each route applies commodity limits.` +
+    (getBaseCargoCapacity(ship) === null
+      ? " Unspecified built-in cargo capacity is excluded."
+      : "");
   updateRentalControls();
 }
 
@@ -944,14 +878,17 @@ function updateFleetConfigSummary() {
     if (base === null && (count === 0 || perContainer === null)) {
       return {
         value: "Unknown",
-        detail: "Configure verified ship and container capacity in ship settings.",
+        detail:
+          "Built-in capacity is unspecified; enter verified vehicle or container data in the settings.",
       };
     }
     if (base === null) {
       const containerTotal = count * perContainer;
       return {
-        value: `${fmt(containerTotal)} ${unit} + unknown ship capacity`,
-        detail: `${fmt(count)} ${containerName} × ${fmt(perContainer)} ${unit} each; ship capacity is not configured.`,
+        value: `${fmt(containerTotal)} ${unit} + unspecified built-in capacity`,
+        detail:
+          `${fmt(count)} ${containerName} × ${fmt(perContainer)} ${unit} each; ` +
+          "built-in capacity is unspecified and excluded.",
       };
     }
     if (count > 0 && perContainer === null) {
@@ -987,7 +924,7 @@ function updateFleetConfigSummary() {
   const topCapacityPerArj = getCargoArjCapacity("Top-loading", ship);
   const bulkCargoValue =
     baseCargoCapacity === null
-      ? `${fmt(containerCount * aftCapacityPerArj + topCount * topCapacityPerArj)} MT + unknown Bay 0 capacity`
+      ? `${fmt(containerCount * aftCapacityPerArj + topCount * topCapacityPerArj)} MT from ARJs; built-in capacity unspecified`
       : aftCapacityPerArj <= 0 && containerCount > 0
         ? "Unknown aft-loading capacity"
         : `${fmt(baseCargoCapacity + containerCount * aftCapacityPerArj + topCount * topCapacityPerArj)} MT`;
@@ -1052,6 +989,10 @@ function updateFleetConfigSummary() {
   arjNote.className = "fleet-capacity-note";
   arjNote.textContent =
     `Trade capacity follows published ARJ data: ${getArjType("Aft-loading")?.detail || "Aft-loading compatibility is unavailable."} ${getArjType("Top-loading")?.detail || "Top-loading compatibility is unavailable."} No unrestricted generic Cargo ARJ payload is assumed.`;
+  if (baseCargoCapacity === null) {
+    arjNote.textContent +=
+      " Built-in cargo capacity is unspecified and excluded from calculations.";
+  }
   breakdown.append(arjNote);
 
   if (ship?.ship === "W-6 Manx") {
@@ -1062,437 +1003,6 @@ function updateFleetConfigSummary() {
         ? "W-6 Bay 0 is fitted as 7 MT cargo stowage; its 6 internal passenger seats are unavailable in this configuration."
         : "W-6 Bay 0 is fitted for 6 internal passengers; its 7 MT cargo stowage is unavailable in this configuration.";
     breakdown.append(note);
-  }
-}
-
-function updateQuickMissionFields() {
-  const mode = byId("mission-mode").value;
-  const targets = byId("mission-targets");
-  const targetMode = mode === "mixed-targets" || mode === "custom-targets";
-  targets.hidden = !targetMode;
-  for (const field of targets.querySelectorAll("[data-target]")) {
-    field.hidden =
-      mode === "mixed-targets" &&
-      !["aft", "passengers"].includes(field.dataset.target);
-  }
-}
-
-function invalidateMissionProposal() {
-  missionProposal = null;
-  byId("apply-mission").disabled = true;
-  byId("mission-preview-summary").textContent =
-    "Inputs changed; preview the configuration before applying it.";
-}
-
-function getCurrentFleetAllocation() {
-  return {
-    cargo: Math.max(0, Math.floor(numeric(byId("containers").value) ?? 0)),
-    passenger: Math.max(
-      0,
-      Math.floor(numeric(byId("passenger-containers").value) ?? 0),
-    ),
-    special: getSpecialArjCounts(),
-  };
-}
-
-function getAllocationSlotCount(allocation) {
-  return (
-    allocation.cargo +
-    allocation.passenger +
-    Object.values(allocation.special).reduce((total, count) => total + count, 0)
-  );
-}
-
-function validateMissionAllocation(allocation, ship) {
-  const totalSlots = getContainerLimit(ship);
-  if (totalSlots === null) {
-    return { error: "Set a verified maximum ARJ slot count for this ship first." };
-  }
-  const counts = [
-    allocation.cargo,
-    allocation.passenger,
-    ...SPECIAL_ARJ_TYPES.map((type) => allocation.special[type.key] || 0),
-  ];
-  if (counts.some((count) => !Number.isInteger(count) || count < 0)) {
-    return { error: "ARJ allocations must be non-negative whole numbers." };
-  }
-  const usedSlots = getAllocationSlotCount(allocation);
-  if (usedSlots > totalSlots) {
-    return {
-      error: `This setup needs ${fmt(usedSlots)} ARJ bays, but ${ship.ship} has ${fmt(totalSlots)}.`,
-    };
-  }
-  const passengerLimit = numeric(ship.max_passenger_containers);
-  if (
-    passengerLimit !== null &&
-    allocation.passenger > Math.max(0, Math.floor(passengerLimit))
-  ) {
-    return {
-      error: `This setup exceeds ${ship.ship}'s configured passenger-container limit.`,
-    };
-  }
-  return { totalSlots, usedSlots };
-}
-
-function missionCapacityDescription(ship, allocation) {
-  const cargoBase = getBaseCargoCapacity(ship);
-  const cargoPerContainer = getCargoArjCapacity("Aft-loading", ship);
-  const passengerBase = getInternalPassengerCapacity(ship);
-  const passengerPerContainer = numeric(ship.passenger_container_capacity);
-  const topCount = allocation.special.topLoading || 0;
-  const topCapacityPerArj = getCargoArjCapacity("Top-loading", ship);
-  const aftCapacityKnown = allocation.cargo === 0 || cargoPerContainer !== null;
-  const aftCapacity =
-    cargoBase === null || !aftCapacityKnown
-      ? "unknown"
-      : `${fmt(cargoBase + allocation.cargo * (cargoPerContainer || 0))} MT`;
-  const bulkCapacity =
-    cargoBase === null || !aftCapacityKnown
-      ? "unknown"
-    : `${fmt(cargoBase + allocation.cargo * (cargoPerContainer || 0) + topCount * topCapacityPerArj)} MT`;
-  const refinedFuelCapacity =
-    cargoBase === null ? "unknown" : `${fmt(cargoBase)} MT`;
-  const cargo =
-    `${aftCapacity} aft-compatible, ${bulkCapacity} for bulk commodities, ` +
-    `${refinedFuelCapacity} for Refined Fuel`;
-  const passengers =
-    allocation.passenger > 0 && passengerPerContainer === null
-      ? "unknown"
-      : passengerBase === null
-        ? `${fmt(allocation.passenger * (passengerPerContainer || 0))} container places plus unknown ship seats`
-        : `${fmt(passengerBase + allocation.passenger * (passengerPerContainer || 0))} passengers`;
-  const specialized = SPECIAL_ARJ_TYPES.map((type) => {
-    const count = allocation.special[type.key] || 0;
-    if (type.unit === "Longarm missiles") {
-      return count
-        ? `${fmt(count)} munitions ARJ${count === 1 ? "" : "s"} (up to ${fmt(count * type.capacity)} missiles)`
-        : "";
-    }
-    return count
-      ? `${fmt(count * getSpecialArjCapacity(type, ship))} ${type.unit} ${type.label.toLowerCase()}`
-      : "";
-  }).filter(Boolean);
-  return [
-    `Aft-compatible cargo ${cargo}`,
-    `passengers ${passengers}`,
-    ...specialized,
-  ].join("; ");
-}
-
-function formatAllocation(allocation) {
-  return [
-    `${fmt(allocation.cargo)} aft-loading`,
-    `${fmt(allocation.passenger)} passenger`,
-    ...SPECIAL_ARJ_TYPES
-      .filter((type) => (allocation.special[type.key] || 0) > 0)
-      .map((type) => `${fmt(allocation.special[type.key])} ${type.label}`),
-  ].join(" + ");
-}
-
-function buildTargetAllocation(mode, ship) {
-  const targetFields = [
-    ["passengers", "target-passengers", true],
-    ["aft", "target-aft-mt", false],
-    ["top", "target-top-mt", false],
-    ["fuel", "target-fuel-kg", false],
-    ["munitions", "target-munitions", true],
-  ];
-  const allowedTargets =
-    mode === "mixed-targets"
-      ? new Set(["aft", "passengers"])
-      : new Set(targetFields.map(([key]) => key));
-  const targets = {};
-  for (const [key, id, wholeNumber] of targetFields) {
-    if (!allowedTargets.has(key)) {
-      targets[key] = 0;
-      continue;
-    }
-    const raw = byId(id).value.trim();
-    const value = raw === "" ? 0 : numeric(raw);
-    if (
-      value === null ||
-      value < 0 ||
-      (wholeNumber && !Number.isInteger(value))
-    ) {
-      return {
-        error: `${id === "target-passengers" ? "Passenger" : "Capacity"} targets must be non-negative${wholeNumber ? " whole numbers" : " numbers"}.`,
-      };
-    }
-    targets[key] = value;
-  }
-  if (Object.values(targets).every((target) => target === 0)) {
-    return { error: "Enter at least one capacity target greater than zero." };
-  }
-  const allocation = {
-    cargo: 0,
-    passenger: 0,
-    special: Object.fromEntries(SPECIAL_ARJ_TYPES.map((type) => [type.key, 0])),
-  };
-  const notes = [];
-  const cargoBase = getBaseCargoCapacity(ship);
-  if (targets.aft > 0) {
-    const perContainer = getCargoArjCapacity("Aft-loading", ship);
-    if (perContainer <= 0) {
-      return { error: "Set aft-loading ARJ capacity in this ship profile first." };
-    }
-    if (cargoBase === null) {
-      notes.push("Unknown built-in cargo is not counted toward the target.");
-    }
-    allocation.cargo = Math.ceil(
-      Math.max(0, targets.aft - (cargoBase ?? 0)) / perContainer,
-    );
-  }
-
-  const passengerBase = getInternalPassengerCapacity(ship);
-  if (targets.passengers > 0) {
-    const perContainer = numeric(ship.passenger_container_capacity);
-    if (perContainer === null || perContainer <= 0) {
-      return {
-        error: "Set passenger capacity per container in this ship profile first.",
-      };
-    }
-    if (passengerBase === null) {
-      notes.push("Unknown built-in seats are not counted toward the target.");
-    }
-    allocation.passenger = Math.ceil(
-      Math.max(0, targets.passengers - (passengerBase ?? 0)) / perContainer,
-    );
-  }
-
-  const specialTargets = [
-    ["top", "topLoading"],
-    ["fuel", "auxiliaryFuel"],
-    ["munitions", "munitions"],
-  ];
-  for (const [targetKey, typeKey] of specialTargets) {
-    const type = SPECIAL_ARJ_TYPES.find((item) => item.key === typeKey);
-    const target = targets[targetKey];
-    if (target > 0) {
-      const capacity = getSpecialArjCapacity(type, ship);
-      if (capacity <= 0) {
-        return { error: `${type.label} capacity is unavailable in the published ARJ data.` };
-      }
-      allocation.special[typeKey] = Math.ceil(target / capacity);
-    }
-  }
-  return { allocation, notes };
-}
-
-function previewMissionConfiguration() {
-  const ship = currentShip();
-  if (!ship) {
-    byId("mission-preview-summary").textContent = "Choose a ship first.";
-    byId("apply-mission").disabled = true;
-    return;
-  }
-  const mode = byId("mission-mode").value;
-  const totalSlots = getContainerLimit(ship);
-  if (totalSlots === null) {
-    byId("mission-preview-summary").textContent =
-      "Set a verified maximum ARJ slot count for this ship before previewing a setup.";
-    byId("apply-mission").disabled = true;
-    missionProposal = null;
-    return;
-  }
-
-  let allocation = {
-    cargo: 0,
-    passenger: 0,
-    special: Object.fromEntries(SPECIAL_ARJ_TYPES.map((type) => [type.key, 0])),
-  };
-  let notes = [];
-  const modeTargets = mode === "mixed-targets" || mode === "custom-targets";
-  if (modeTargets) {
-    const targetResult = buildTargetAllocation(mode, ship);
-    if (targetResult.error) {
-      byId("mission-preview-summary").textContent = targetResult.error;
-      byId("apply-mission").disabled = true;
-      missionProposal = null;
-      return;
-    }
-    allocation = targetResult.allocation;
-    notes = targetResult.notes;
-  } else {
-    const passengerLimit = numeric(ship.max_passenger_containers);
-    const maxPassengers =
-      passengerLimit === null
-        ? totalSlots
-        : Math.min(totalSlots, Math.max(0, Math.floor(passengerLimit)));
-    if (mode === "max-cargo") allocation.cargo = totalSlots;
-    if (mode === "max-passengers") allocation.passenger = maxPassengers;
-    const selectedType = SPECIAL_ARJ_TYPES.find(
-      (type) => type.missionMode === mode,
-    );
-    if (selectedType) allocation.special[selectedType.key] = totalSlots;
-  }
-
-  const validation = validateMissionAllocation(allocation, ship);
-  if (validation.error) {
-    byId("mission-preview-summary").textContent = validation.error;
-    byId("apply-mission").disabled = true;
-    missionProposal = null;
-    return;
-  }
-  missionProposal = {
-    ship: ship.ship,
-    buildProfileId: activeBuildProfileId,
-    allocation,
-  };
-  const noteText = notes.length ? ` ${notes.join(" ")}` : "";
-  byId("mission-preview-summary").textContent =
-    `Proposed for ${ship.ship}: ${formatAllocation(allocation)} ` +
-    `(${fmt(validation.usedSlots)} of ${fmt(validation.totalSlots)} slots). ` +
-    `${missionCapacityDescription(ship, allocation)}.${noteText} Apply to replace the current allocation.`;
-  byId("apply-mission").disabled = false;
-}
-
-function applyMissionConfiguration() {
-  if (
-    !missionProposal ||
-    missionProposal.ship !== currentShip()?.ship ||
-    missionProposal.buildProfileId !== activeBuildProfileId
-  ) {
-    invalidateMissionProposal();
-    return;
-  }
-  const validation = validateMissionAllocation(
-    missionProposal.allocation,
-    currentShip(),
-  );
-  if (validation.error) {
-    byId("mission-preview-summary").textContent = validation.error;
-    byId("apply-mission").disabled = true;
-    return;
-  }
-  byId("containers").value = String(missionProposal.allocation.cargo);
-  byId("passenger-containers").value = String(
-    missionProposal.allocation.passenger,
-  );
-  for (const type of SPECIAL_ARJ_TYPES) {
-    byId(type.id).value = String(
-      missionProposal.allocation.special[type.key] || 0,
-    );
-  }
-  byId("cargo-load").value = "";
-  updateCargoCapacity();
-  updatePassengerContainerControls();
-  updateFleetConfigSummary();
-  render();
-  byId("mission-preview-summary").textContent += " Configuration applied.";
-  byId("apply-mission").disabled = true;
-  missionProposal = null;
-}
-
-function previewSavedMissionPreset() {
-  const preset = missionPresets.find(
-    (item) => item.id === byId("saved-mission-preset").value,
-  );
-  if (!preset) {
-    byId("mission-preview-summary").textContent = "Choose a saved mission preset first.";
-    return;
-  }
-  const ship = currentShip();
-  if (!ship) {
-    byId("mission-preview-summary").textContent = "Choose a ship first.";
-    return;
-  }
-  const allocation = {
-    cargo: preset.allocation.cargo,
-    passenger: preset.allocation.passenger,
-    special: Object.fromEntries(
-      SPECIAL_ARJ_TYPES.map((type) => [
-        type.key,
-        preset.allocation.special?.[type.key] ?? 0,
-      ]),
-    ),
-  };
-  const validation = validateMissionAllocation(allocation, ship);
-  if (validation.error) {
-    byId("mission-preview-summary").textContent = validation.error;
-    byId("apply-mission").disabled = true;
-    missionProposal = null;
-    return;
-  }
-  missionProposal = {
-    ship: preset.ship,
-    buildProfileId: preset.buildProfileId || "",
-    allocation,
-  };
-  byId("mission-preview-summary").textContent =
-    `Saved preset "${preset.name}": ${formatAllocation(allocation)} ` +
-    `(${fmt(validation.usedSlots)} of ${fmt(validation.totalSlots)} slots). ` +
-    `${missionCapacityDescription(ship, allocation)}. Apply to replace the current allocation.`;
-  byId("apply-mission").disabled = false;
-}
-
-function saveMissionPreset() {
-  const name = byId("mission-preset-name").value.trim();
-  const ship = currentShip();
-  if (!ship || !name) {
-    setStatus("Choose a ship and enter a name for the mission preset.", "error");
-    return;
-  }
-  const allocation = getCurrentFleetAllocation();
-  const validation = validateMissionAllocation(allocation, ship);
-  if (validation.error) {
-    setStatus(validation.error, "error");
-    return;
-  }
-  const selectedId = byId("saved-mission-preset").value;
-  const existing =
-    missionPresets.find(
-      (preset) =>
-        preset.id === selectedId &&
-        preset.ship === ship.ship &&
-        (preset.buildProfileId || "") === activeBuildProfileId,
-    ) || null;
-  const duplicate = missionPresets.find(
-    (preset) =>
-      preset.id !== existing?.id &&
-      preset.ship === ship.ship &&
-      (preset.buildProfileId || "") === activeBuildProfileId &&
-      preset.name.toLocaleLowerCase() === name.toLocaleLowerCase(),
-  );
-  if (duplicate) {
-    setStatus(`A mission preset named "${name}" already exists for this build.`, "error");
-    return;
-  }
-  const preset = existing || {
-    id: `mission-${Date.now()}`,
-    name,
-    ship: ship.ship,
-    buildProfileId: activeBuildProfileId,
-    allocation,
-  };
-  preset.name = name;
-  preset.allocation = allocation;
-  if (!existing) missionPresets.push(preset);
-  try {
-    saveMissionPresets();
-    updateMissionPresetOptions();
-    byId("saved-mission-preset").value = preset.id;
-    byId("mission-preset-name").value = preset.name;
-    setStatus(`Saved mission preset "${name}".`, "ready");
-  } catch {
-    setStatus("Could not save this mission preset in browser storage.", "error");
-  }
-}
-
-function deleteMissionPreset() {
-  const presetId = byId("saved-mission-preset").value;
-  if (!presetId) {
-    setStatus("Choose a saved mission preset to delete.", "error");
-    return;
-  }
-  missionPresets = missionPresets.filter((preset) => preset.id !== presetId);
-  try {
-    saveMissionPresets();
-    updateMissionPresetOptions();
-    byId("mission-preset-name").value = "";
-    invalidateMissionProposal();
-    setStatus("Deleted the saved mission preset.", "ready");
-  } catch {
-    setStatus("Could not delete the saved mission preset.", "error");
   }
 }
 
@@ -1513,7 +1023,7 @@ function updatePassengerContainerControls(priority = "passenger") {
         "Internal passenger capacity: - (not specified); set verified seats per passenger ARJ.";
     } else {
       summary.textContent =
-        "Internal passenger capacity: - (not specified). Add a passenger ARJ or enter verified ship seats.";
+        "Internal passenger capacity: - (not specified). Add a passenger ARJ or enter verified vehicle seats.";
     }
   } else if (count > 0 && perContainerCapacity === null) {
     summary.textContent =
@@ -1625,7 +1135,6 @@ function savePerformanceFields({ captureOnly = false } = {}) {
   updateCargoCapacity("passenger");
   updatePassengerContainerControls("passenger");
   updateFleetConfigSummary();
-  invalidateMissionProposal();
   render();
   return true;
 }
@@ -2235,7 +1744,7 @@ function readPassengerInputs() {
       passengerContainers > configuredPassengerLimit)
   ) {
     return {
-      error: "All cargo, passenger, and specialized ARJs must fit within the selected ship's shared ARJ bay limit.",
+      error: "All cargo, passenger, and specialized ARJs must fit within the selected vehicle's shared ARJ bay limit.",
     };
   }
   if (passengerContainers > 0) {
@@ -3348,7 +2857,6 @@ function renderDataHealth() {
 async function initialize() {
   readOverrides();
   readBuildProfiles();
-  readMissionPresets();
   readPlannerSettings();
   readPanelStates();
   try {
@@ -3398,8 +2906,6 @@ byId("ship").addEventListener("change", () => {
   updateCargoCapacity();
   loadPerformanceFields();
   updateFleetConfigSummary();
-  updateMissionPresetOptions();
-  invalidateMissionProposal();
   render();
 });
 byId("build-profile").addEventListener("change", () => {
@@ -3425,8 +2931,6 @@ byId("build-profile").addEventListener("change", () => {
   updateCargoCapacity();
   updatePassengerContainerControls();
   updateFleetConfigSummary();
-  updateMissionPresetOptions();
-  invalidateMissionProposal();
   savePlannerSettings();
   render();
 });
@@ -3435,7 +2939,6 @@ byId("containers").addEventListener("input", () => {
   updateCargoCapacity();
   updatePassengerContainerControls("cargo");
   updateFleetConfigSummary();
-  invalidateMissionProposal();
   render();
 });
 byId("w6-bay0-layout").addEventListener("change", () => {
@@ -3450,7 +2953,6 @@ byId("w6-bay0-layout").addEventListener("change", () => {
   updateCargoCapacity();
   updatePassengerContainerControls();
   updateFleetConfigSummary();
-  invalidateMissionProposal();
   render();
 });
 byId("ship-rented").addEventListener("change", () => {
@@ -3499,7 +3001,6 @@ byId("passenger-containers").addEventListener("input", () => {
   updateCargoCapacity("passenger");
   updatePassengerContainerControls("passenger");
   updateFleetConfigSummary();
-  invalidateMissionProposal();
   render();
 });
 for (const type of SPECIAL_ARJ_TYPES) {
@@ -3507,35 +3008,9 @@ for (const type of SPECIAL_ARJ_TYPES) {
     updateCargoCapacity(type.key);
     updatePassengerContainerControls(type.key);
     updateFleetConfigSummary();
-    invalidateMissionProposal();
     render();
   });
 }
-byId("mission-mode").addEventListener("change", () => {
-  updateQuickMissionFields();
-  invalidateMissionProposal();
-});
-[
-  "target-passengers",
-  "target-aft-mt",
-  "target-top-mt",
-  "target-fuel-kg",
-  "target-munitions",
-].forEach((id) =>
-  byId(id).addEventListener("input", invalidateMissionProposal),
-);
-byId("preview-mission").addEventListener("click", previewMissionConfiguration);
-byId("apply-mission").addEventListener("click", applyMissionConfiguration);
-byId("saved-mission-preset").addEventListener("change", () => {
-  const preset = missionPresets.find(
-    (item) => item.id === byId("saved-mission-preset").value,
-  );
-  byId("mission-preset-name").value = preset?.name || "";
-  invalidateMissionProposal();
-});
-byId("preview-saved-mission").addEventListener("click", previewSavedMissionPreset);
-byId("save-mission-preset").addEventListener("click", saveMissionPreset);
-byId("delete-mission-preset").addEventListener("click", deleteMissionPreset);
 byId("save-build-profile").addEventListener("click", saveBuildProfile);
 byId("use-standard-build").addEventListener("click", useStandardBuildProfile);
 byId("city-history-commodity").addEventListener("change", renderCityHistory);
@@ -3556,7 +3031,6 @@ byId("city-history-metric").addEventListener("change", renderCityHistory);
   "passenger-container-rent-rate",
 ].forEach((id) =>
   byId(id).addEventListener("input", () => {
-    invalidateMissionProposal();
     render();
   }),
 );

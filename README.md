@@ -189,23 +189,20 @@ players select a commodity and see its profitable origin-destination trades
 under the same cargo, investment, credit, rental, and fuel settings. The trip
 planner's destination can be set to **Any destination** to list profitable
 trades from the selected origin; choosing a specific destination lists all
-profitable commodities for that city pair. Ship and ARJ selection and their
+profitable commodities for that city pair. Vehicle and ARJ selection and their
 owned/rented states are configured once in the shared Fleet & cargo setup
 panel, along with ship performance, rental rates, and ARJ counts. Cargo,
 passenger, aft-loading, top-loading, auxiliary-fuel, and munitions ARJs share
-the selected ship's total bay limit. The passenger analyzer inherits the
-selected ship and its configured passenger capacity. The fleet panel shows
+the selected vehicle's total bay limit. The passenger analyzer inherits the
+selected vehicle and its configured passenger capacity. The fleet panel shows
 source-backed cargo compatibility: aft-loading ARJs carry any commodity except
 Refined Fuel (17 MT each), and top-loading ARJs carry only Rare/Precious,
 Natural Materials, or Fuel Ore (24 MT each). The app does not assume an
 unrestricted generic Cargo ARJ payload. The W-6's Bay 0 selector chooses
 either 7 MT cargo stowage or 6 internal passenger seats; the unused fit is
 excluded from capacity and passenger calculations.
-The quick mission configurator is collapsible and offers one-click maximum-role allocations and
-target-based mixed/custom previews. Applying a plan is explicit; impossible
-slot requirements are rejected before changing the fleet. Named build profiles
-and mission allocations are saved in browser storage and can be reused for the
-same ship/build. Route locations and unknown costs remain user-entered.
+Named vehicle/build profiles are saved in browser storage and can be reused for
+the same vehicle/build. Route locations and unknown costs remain user-entered.
 Its destination can also be set to **Any destination** to list profitable routes
 from the selected origin. In the City Catalog, locations with no public market
 data are grouped in a collapsed dropdown; they remain selectable for route
@@ -248,20 +245,24 @@ bar compares average commodity sell/buy price changes between the latest two
 saved live-market observations; it appears once hourly snapshots have
 accumulated.
 
-The desktop refresh creates `data/ship_performance.csv` with each ship's cargo
+The desktop refresh creates `data/ship_performance.csv` with each vehicle's cargo
 configuration, source-backed wiki stats, editable passenger capacity and
 passenger-container slots/seats/rental fields, and performance settings. The
-supported ship profiles have total ARJ bay limits of 6 (E-10 Saint), 6
+supported vehicle profiles have total ARJ bay limits of 6 (E-10 Saint), 6
 (E-11 Saint), 0 (P-13 Prowler), 3 (W-6 Manx), 1 (A-4 Wanderer), and 1 (T-19
-Stratomaster); cargo and passenger ARJs draw from the same limit. The T-19's
+Stratomaster); T-120 Steerhead has one documented ARJ bay. Cargo and passenger
+ARJs draw from the same limit. The T-19's
 ARJ specification lists one bay; its four avionics bays are not cargo bays.
+The T-120's built-in cargo capacity is unspecified and excluded from
+calculations; its ARJ bay count comes from the
+[ARJ specifications](https://www.risetvp.com/ARJ).
 The W-6 profile includes six built-in passenger seats when Bay 0 is fitted for
 passengers; the published specification says Bay 0 can hold either 7 MT of
-stowage or 6 passengers. Other ship passenger capacities
+stowage or 6 passengers. Other vehicle passenger capacities
 and passenger-container slots remain blank unless verified. Passenger ARJ
 capacity is 20 per container.
 The W-6's published 539 m/s cruise speed at 15 km is converted to 32.34 km/min;
-other ship speeds remain blank until verified. Enter verified values for
+other vehicle speeds remain blank until verified. Enter verified values for
 cruise speed (km/min), empty fuel burn (units/minute),
 incremental fuel burn (units/MT/minute), and any rental rates. Rental charges
 are entered per 14-hour in-game day and prorated by calculated trip time for
@@ -367,7 +368,7 @@ At the bottom of the **Cities** sheet a summary table shows, per city:
 
 ---
 
-## Ships
+## Ships and ARJ carriers
 
 ### AIR AND SPACE
 
@@ -385,11 +386,18 @@ At the bottom of the **Cities** sheet a summary table shows, per city:
 | A-4 Wanderer | 1 | 1 | 17 | 18 MT | 1 | 2 |
 | T-19 Stratomaster | 1 | 1 | 17 | 18 MT | 1 | 4 |
 
+### GROUND VEHICLES
+
+| Vehicle | Base MT | Max containers | Container MT | Known ARJ cargo | Cargo bays | Avionics bays |
+|---------|---------|---------------|--------------|----------------|------------|---------------|
+| T-120 Steerhead | — (unspecified) | 1 | 17 | At least 17 MT | 1 | — |
+
 Capacity formula: `Base MT + (containers carried × 17 MT)`
 
 This table and formula describe the legacy desktop workbook's single-size
 container model. The browser planner uses the documented aft/top-loading ARJ
 types and their commodity restrictions.
+The T-120's known ARJ cargo figure excludes any unspecified built-in capacity.
 
 ---
 

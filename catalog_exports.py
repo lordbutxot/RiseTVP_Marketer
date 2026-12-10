@@ -387,8 +387,10 @@ def _ship_performance_rows(path, ship_models):
                 else model.get("cruise_speed_km_per_min", ""),
                 "fuel_burn_empty_per_min": old.get("fuel_burn_empty_per_min", ""),
                 "fuel_burn_per_mt_per_min": old.get("fuel_burn_per_mt_per_min", ""),
-                "takeoff_min": old.get("takeoff_min") or 5,
-                "landing_min": old.get("landing_min") or 10,
+                "takeoff_min": old.get("takeoff_min")
+                or model.get("takeoff_min", 5),
+                "landing_min": old.get("landing_min")
+                or model.get("landing_min", 10),
                 "rental_cost_per_day": old.get("rental_cost_per_day")
                 or model.get("rental_cost_per_day")
                 or "",

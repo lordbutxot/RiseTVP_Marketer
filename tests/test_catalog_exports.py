@@ -516,6 +516,36 @@ class PublicCatalogExportTests(unittest.TestCase):
             self.assertEqual(rows[0]["wiki_avionics_bays"], 4)
             self.assertEqual(rows[0]["wiki_source_url"], ship_models["T-19 Stratomaster"]["wiki_source_url"])
 
+    def test_ship_performance_keeps_unspecified_vehicle_capacity_blank(self):
+        ship_models = {
+            "T-120 Steerhead": {
+                "cargo_base": "",
+                "max_containers": 1,
+                "container_mt": 17,
+                "takeoff_min": "",
+                "landing_min": "",
+                "wiki_cargo_bays": 1,
+                "wiki_source_url": "https://www.risetvp.com/ARJ",
+            }
+        }
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            performance_path = os.path.join(
+                temporary_directory, "ship_performance.csv"
+            )
+            rows = catalog_exports._ship_performance_rows(
+                performance_path, ship_models
+            )
+
+        self.assertEqual(rows[0]["base_cargo_mt"], "")
+        self.assertEqual(rows[0]["max_containers"], 1)
+        self.assertEqual(rows[0]["wiki_cargo_bays"], 1)
+        self.assertEqual(rows[0]["takeoff_min"], "")
+        self.assertEqual(rows[0]["landing_min"], "")
+        self.assertEqual(
+            rows[0]["wiki_source_url"], "https://www.risetvp.com/ARJ"
+        )
+
     def test_ship_performance_preserves_rental_rates(self):
         ship_models = {
             "Test Ship": {

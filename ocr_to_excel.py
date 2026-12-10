@@ -76,6 +76,24 @@ SHIPS = {
                              "wiki_fuel_capacity": "", "wiki_maximum_speed": "", "wiki_cruising_speed": "",
                              "wiki_source_url": "https://www.risetvp.com/T-19_Stratomaster"},
     },
+    "GROUND VEHICLES": {
+        "T-120 Steerhead": {
+            "cargo_base": "",
+            "max_containers": 1,
+            "container_mt": 17,
+            "passenger_container_capacity": 20,
+            "takeoff_min": "",
+            "landing_min": "",
+            "rental_cost_per_day": None,
+            "wiki_cargo_bays": 1,
+            "wiki_avionics_bays": "",
+            "wiki_internal_stowage": "",
+            "wiki_fuel_capacity": "",
+            "wiki_maximum_speed": "",
+            "wiki_cruising_speed": "",
+            "wiki_source_url": "https://www.risetvp.com/ARJ",
+        },
+    },
 }
 
 CITY_LIST = sorted(
@@ -1214,14 +1232,21 @@ def save_to_excel(
     max_c   = ship_data["max_containers"] if ship_data else 0
     c_used  = containers_used if containers_used is not None else max_c
     c_mt    = ship_data["container_mt"] if ship_data else 17
-    cargo_b = ship_data["cargo_base"]   if ship_data else 0
+    cargo_b = ship_data["cargo_base"] if ship_data else 0
+    cargo_base_unknown = cargo_b in ("", None)
+    cargo_b_display = "Not specified" if cargo_base_unknown else cargo_b
+    total_capacity_display = (
+        f"At least {ship_capacity} MT from ARJs; built-in cargo unspecified"
+        if cargo_base_unknown
+        else f"{cargo_b} + {c_used} x {c_mt} = {ship_capacity}"
+    )
     config_rows = [
         ("Ship",                  selected_ship),
         ("Category",              ship_cat),
-        ("Base cargo (fixed MT)", cargo_b),
+        ("Base cargo (fixed MT)", cargo_b_display),
         ("Containers carried",    f"{c_used} / {max_c} max"),
         ("MT per container",      c_mt),
-        ("Total Capacity (MT)",   f"{cargo_b} + {c_used} x {c_mt} = {ship_capacity}"),
+        ("Total Capacity (MT)",   total_capacity_display),
         ("Origin",                origin),
         ("OS",                    platform.system()),
         ("Status",                "Rented" if is_rental else "Purchased"),
@@ -1557,25 +1582,41 @@ def main(image_folder, selected_ship=None, output_file="final_trade.xlsx",
     else:
         if not interactive:
             raise ValueError("--ship is required in non-interactive mode.")
-        print("\nCategory:\n  1. AIR AND SPACE\n  2. ONLY AIR")
+        categories = list(SHIPS)
+        print("\nCategory:")
+        for index, ship_category in enumerate(categories, 1):
+            print(f"  {index}. {ship_category}")
         while True:
             try:
                 choice = int(input("Category number: ").strip())
-                if choice in (1, 2):
-                    category = ["AIR AND SPACE", "ONLY AIR"][choice - 1]
+                if 1 <= choice <= len(categories):
+                    category = categories[choice - 1]
                     break
             except ValueError:
                 pass
-            print("  Enter 1 or 2.")
+            print(f"  Enter 1 or {len(categories)}.")
 
         ships = SHIPS[category]
         ship_list = list(ships.keys())
         print(f"\nAvailable ships in {category}:")
         for i, ship_name in enumerate(ship_list, 1):
             ship = ships[ship_name]
-            capacity = ship["cargo_base"] + ship["max_containers"] * ship["container_mt"]
-            print(f"  {i}. {ship_name}  —  {ship['cargo_base']} + "
-                  f"{ship['max_containers']}×{ship['container_mt']} MT  (max {capacity} MT)")
+            base_cargo = ship["cargo_base"]
+            known_capacity = (
+                (base_cargo or 0)
+                + ship["max_containers"] * ship["container_mt"]
+            )
+            if base_cargo in ("", None):
+                capacity_label = (
+                    f"built-in cargo unspecified; at least {known_capacity} MT "
+                    "from ARJs"
+                )
+            else:
+                capacity_label = (
+                    f"{base_cargo} + {ship['max_containers']}×"
+                    f"{ship['container_mt']} MT (max {known_capacity} MT)"
+                )
+            print(f"  {i}. {ship_name}  —  {capacity_label}")
         while True:
             try:
                 choice = int(input("Model number: ").strip())
@@ -1608,8 +1649,20 @@ def main(image_folder, selected_ship=None, output_file="final_trade.xlsx",
     if not isinstance(containers_used, int) or not 0 <= containers_used <= max_c:
         raise ValueError(f"Container count must be between 0 and {max_c} for {selected_ship}.")
 
-    ship_capacity = ship_data["cargo_base"] + containers_used * ship_data["container_mt"]
-    print(f"  Capacity: {ship_data['cargo_base']} + {containers_used}×{ship_data['container_mt']} = {ship_capacity} MT")
+    base_cargo = ship_data["cargo_base"]
+    ship_capacity = (
+        (base_cargo or 0) + containers_used * ship_data["container_mt"]
+    )
+    if base_cargo in ("", None):
+        print(
+            f"  Known capacity: at least {ship_capacity} MT from ARJs; "
+            "built-in cargo capacity is unspecified and excluded."
+        )
+    else:
+        print(
+            f"  Capacity: {base_cargo} + {containers_used}×"
+            f"{ship_data['container_mt']} = {ship_capacity} MT"
+        )
 
     # 4. Rental
     if rental_status is None:
@@ -1862,10 +1915,14 @@ def main(image_folder, selected_ship=None, output_file="final_trade.xlsx",
             image_snapshots=image_snapshots,
             flight_schedules=DOCUMENTED_FLIGHT_TIMES,
         )
+        portal_contracts = online_data["portal_contracts"]
+        portal_contract_count = (
+            "unavailable" if portal_contracts is None else len(portal_contracts)
+        )
         print(
             f"  Portal markets: {len(online_data['portal_markets'])} | "
             f"Market board rows: {len(online_data['market_rows'])} | "
-            f"Portal contracts: {len(online_data['portal_contracts'])}"
+            f"Portal contracts: {portal_contract_count}"
         )
         print(
             f"  Screenshot cities: {catalog_status['image_snapshot_city_count']} | "

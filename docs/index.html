@@ -36,12 +36,12 @@
           <span class="eyebrow">Shared vehicle configuration</span>
           <span class="panel-heading-title" role="heading" aria-level="2">Fleet &amp; cargo setup</span>
         </span>
-        <span id="fleet-config-summary" class="badge">Choose ship</span>
+        <span id="fleet-config-summary" class="badge">Choose vehicle</span>
       </summary>
-      <p class="help">Choose the ship and ARJ allocation once for the trade and passenger tools. All ARJ types share the ship's total bay limit. Cargo trades use only documented aft- and top-loading ARJs, with their commodity restrictions. The cargo rental option applies to both cargo ARJ types.</p>
+      <p class="help">Choose the vehicle and ARJ allocation once for the trade and passenger tools. All ARJ types share the vehicle's total bay limit. Cargo trades use only documented aft- and top-loading ARJs, with their commodity restrictions. The cargo rental option applies to both cargo ARJ types.</p>
       <div class="form-grid fleet-grid">
         <div class="route-field">
-          <label for="ship">Ship</label>
+          <label for="ship">Ship or vehicle</label>
           <div class="input-option-row">
             <select id="ship"></select>
             <label class="inline-option" for="ship-rented">
@@ -50,7 +50,7 @@
           </div>
         </div>
         <div class="route-field">
-          <label for="build-profile">Saved ship/build profile</label>
+          <label for="build-profile">Saved vehicle/build profile</label>
           <select id="build-profile"></select>
         </div>
         <div class="route-field">
@@ -100,70 +100,18 @@
       </div>
       <p id="container-allocation-summary" class="help" aria-live="polite">Shared ARJ bays: configure a ship to see the limit.</p>
       <div id="fleet-capacity-breakdown" class="fleet-capacity-breakdown" aria-live="polite"></div>
-      <details class="quick-setup" aria-labelledby="quick-setup-title">
-        <summary id="quick-setup-title">Quick configure mission</summary>
-        <p class="help">Choose a ready-made cargo or passenger role, or enter compatible cargo targets to calculate the minimum ARJs. Preview first; nothing changes until you apply it.</p>
-        <div class="form-grid quick-setup-grid">
-          <label for="mission-mode">Mission preset
-            <select id="mission-mode">
-              <option value="max-cargo">Maximize aft-loading cargo</option>
-              <option value="max-passengers">Maximize passengers</option>
-              <option value="max-top">Maximize top-loading</option>
-              <option value="max-fuel">Maximize auxiliary fuel</option>
-              <option value="max-munitions">Maximize munitions</option>
-              <option value="mixed-targets">Mixed cargo + passenger targets</option>
-              <option value="custom-targets">Custom capacity targets</option>
-            </select>
-          </label>
-        </div>
-        <div id="mission-targets" class="form-grid quick-targets" hidden>
-          <label data-target="passengers">Passenger target
-            <input id="target-passengers" type="number" min="0" step="1" value="0">
-          </label>
-          <label data-target="aft">Aft-loading cargo target (MT)
-            <input id="target-aft-mt" type="number" min="0" step="any" value="0">
-          </label>
-          <label data-target="top">Top-loading target (MT)
-            <input id="target-top-mt" type="number" min="0" step="any" value="0">
-          </label>
-          <label data-target="fuel">Auxiliary fuel target (kg)
-            <input id="target-fuel-kg" type="number" min="0" step="any" value="0">
-          </label>
-          <label data-target="munitions">Longarm missile target
-            <input id="target-munitions" type="number" min="0" step="1" value="0">
-          </label>
-        </div>
-        <div class="button-row">
-          <button id="preview-mission" type="button">Preview configuration</button>
-          <button id="apply-mission" type="button" disabled>Apply configuration</button>
-        </div>
-        <p id="mission-preview-summary" class="help" aria-live="polite">Select a mission preset and preview its capacity.</p>
-        <div class="form-grid saved-preset-grid">
-          <label for="saved-mission-preset">Saved mission preset
-            <select id="saved-mission-preset"></select>
-          </label>
-          <label for="mission-preset-name">Preset name
-            <input id="mission-preset-name" type="text" maxlength="60" placeholder="e.g. Kansas mixed run">
-          </label>
-        </div>
-        <div class="button-row">
-          <button id="preview-saved-mission" class="secondary" type="button">Preview saved preset</button>
-          <button id="save-mission-preset" class="secondary" type="button">Save current allocation</button>
-          <button id="delete-mission-preset" class="secondary" type="button">Delete selected preset</button>
-        </div>
-      </details>
       <section class="arj-info" aria-labelledby="arj-info-title">
         <h3 id="arj-info-title">ARJ container types</h3>
         <div id="arj-container-types" class="arj-type-list"></div>
         <p class="help">See the <a href="https://www.risetvp.com/ARJ" target="_blank" rel="noopener noreferrer">ARJ specifications</a> for vehicle compatibility and operating details.</p>
       </section>
       <details class="settings">
-        <summary>Ship performance and rental rates</summary>
+        <summary>Vehicle performance and rental rates</summary>
         <p class="help">Blank values are intentionally not estimated; unspecified internal passenger capacity appears as "-". Configure verified passenger capacity, passenger-container slots and seats here. Passenger routes can still use configured passenger ARJs when internal capacity is unspecified; those unknown seats are excluded. Passenger ARJs hold up to 20 passengers. Fuel price is an optional user-entered rate applied to all routes. Saved settings stay in this browser. Rental rates are CR per 14-hour in-game day and are prorated by route time.</p>
         <p id="ship-source" class="help" aria-live="polite"></p>
         <div class="form-grid settings-grid">
           <label>Built-in cargo capacity (MT)
-            <input id="base-cargo-mt" type="number" min="0" step="any">
+            <input id="base-cargo-mt" type="number" min="0" step="any" placeholder="Unknown">
           </label>
           <label>Maximum ARJ slots
             <input id="max-containers" type="number" min="0" step="1">
@@ -203,11 +151,11 @@
           </label>
         </div>
         <div class="button-row">
-          <button id="save-settings" type="button">Save ship settings</button>
+          <button id="save-settings" type="button">Save vehicle settings</button>
           <button id="download-settings" class="secondary" type="button">Download settings CSV</button>
         </div>
         <div class="form-grid saved-preset-grid">
-          <label for="build-profile-name">Save ship configuration as a named build
+          <label for="build-profile-name">Save vehicle configuration as a named build
             <input id="build-profile-name" type="text" maxlength="60" placeholder="e.g. E-10 passenger fit">
           </label>
           <div class="button-row">
@@ -264,7 +212,7 @@
         </span>
         <span id="passenger-data-status" class="muted" role="status">Waiting for Ticketing data.</span>
       </summary>
-      <p class="help">Uses Portal non-stop fares and demand, capped by the ship and passenger-container configuration in Fleet &amp; cargo setup. Set an optional boarding/group limit for reputation or other game rules. The analyzer uses only configured ARJ bays and verified seats; rental is charged only when marked rented and a rate is known. Routes remain visible when rental rates are unknown, with that cost excluded from the known-cost total. Enter known fees, taxes, other costs, and total passenger-plus-container payload mass. Blank costs or payload are unknown, not zero.</p>
+      <p class="help">Uses Portal non-stop fares and demand, capped by the vehicle and passenger-container configuration in Fleet &amp; cargo setup. Set an optional boarding/group limit for reputation or other game rules. The analyzer uses only configured ARJ bays and verified seats; rental is charged only when marked rented and a rate is known. Routes remain visible when rental rates are unknown, with that cost excluded from the known-cost total. Enter known fees, taxes, other costs, and total passenger-plus-container payload mass. Blank costs or payload are unknown, not zero.</p>
       <div class="form-grid route-grid">
         <label for="passenger-origin">Origin
           <select id="passenger-origin"></select>
@@ -274,7 +222,7 @@
         </label>
         <label for="passenger-limit">Boarding/group limit (optional)
           <input id="passenger-limit" type="number" min="0" step="1" placeholder="No extra limit">
-          <span class="help">Further caps ship capacity and published demand</span>
+          <span class="help">Further caps vehicle capacity and published demand</span>
         </label>
         <label for="passenger-load-mt">Passenger + container payload (MT)
           <input id="passenger-load-mt" type="number" min="0" step="any" placeholder="Needed for payload fuel estimate">
@@ -322,7 +270,7 @@
           <span class="panel-heading-title" role="heading" aria-level="2">Top 10 deals</span>
         </span>
       </summary>
-      <p class="muted">Uses the selected ship, cargo load, investment, and configured rental and fuel costs.</p>
+      <p class="muted">Uses the selected vehicle, cargo load, investment, and configured rental and fuel costs.</p>
       <p id="deal-ranking-note" class="muted warning" aria-live="polite" hidden></p>
       <div class="table-wrap">
         <table>

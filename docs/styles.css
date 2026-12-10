@@ -365,7 +365,38 @@ main {
 }
 
 .fleet-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  grid-auto-rows: minmax(176px, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+
+.fleet-grid > .route-field {
+  min-width: 0;
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0c1020a8;
+}
+
+.fleet-grid > .route-field[hidden] {
+  display: none;
+}
+
+.fleet-grid .route-field > label {
+  min-height: 2.5em;
+}
+
+.fleet-grid .route-field input:not([type="checkbox"]),
+.fleet-grid .route-field select {
+  min-height: 42px;
+}
+
+.fleet-grid .route-field > .help {
+  min-height: 3em;
+  margin-bottom: 0;
 }
 
 .fleet-capacity-breakdown {
@@ -411,25 +442,6 @@ main {
   font-size: 0.86rem;
 }
 
-.quick-setup {
-  margin: 16px 0;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #101629;
-}
-
-.quick-setup > summary {
-  color: var(--text);
-  cursor: pointer;
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.quick-setup[open] > summary {
-  margin-bottom: 12px;
-}
-
 .route-summary-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
@@ -441,31 +453,10 @@ main {
   min-width: 0;
 }
 
-.quick-setup-grid {
-  grid-template-columns: minmax(0, 360px);
-}
-
-.quick-targets {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  margin-top: 12px;
-}
-
-.quick-targets[hidden],
-.quick-targets [data-target][hidden] {
-  display: none;
-}
-
 .saved-preset-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   align-items: end;
   margin-top: 12px;
-}
-
-#mission-preview-summary {
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: #0c1020;
 }
 
 .route-field {

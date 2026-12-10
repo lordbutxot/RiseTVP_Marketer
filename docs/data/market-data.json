@@ -5943,6 +5943,30 @@
       "wiki_maximum_speed": "",
       "wiki_cruising_speed": "",
       "wiki_source_url": "https://www.risetvp.com/T-19_Stratomaster"
+    },
+    {
+      "ship": "T-120 Steerhead",
+      "base_cargo_mt": "",
+      "max_containers": 1,
+      "container_mt": 17,
+      "passenger_capacity": "",
+      "max_passenger_containers": "",
+      "passenger_container_capacity": 20,
+      "passenger_container_rental_cost_per_day": "",
+      "cruise_speed_km_per_min": "",
+      "fuel_burn_empty_per_min": "",
+      "fuel_burn_per_mt_per_min": "",
+      "takeoff_min": "",
+      "landing_min": "",
+      "rental_cost_per_day": "",
+      "container_rental_cost_per_day": "",
+      "wiki_cargo_bays": 1,
+      "wiki_avionics_bays": "",
+      "wiki_internal_stowage": "",
+      "wiki_fuel_capacity": "",
+      "wiki_maximum_speed": "",
+      "wiki_cruising_speed": "",
+      "wiki_source_url": "https://www.risetvp.com/ARJ"
     }
   ],
   "image_snapshots": [
