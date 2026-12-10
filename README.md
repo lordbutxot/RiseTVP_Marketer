@@ -56,10 +56,11 @@ The automated workflow reads:
 * **Market:** local and offworld province-wide index indicators. These are
   contextual only and are not used as settlement prices in trade calculations.
 
-Deois data takes precedence for the Deois location. Source tables are included
-in the workbook for reference. Unavailable Portal settlements are recorded as
-stale or unavailable rather than presented as current; broader source failures
-are reported by the refresh.
+Portal data is canonical for a settlement whenever its market is live; the
+separate Deois feed remains a fallback when no live Portal market is available.
+Source tables are included in the workbook for reference. Unavailable Portal
+settlements are recorded as stale or unavailable rather than presented as
+current; broader source failures are reported by the refresh.
 
 The Portal map is collected in one full-extent GeoJSON request; zooming through
 sectors is not needed. `data/portal_map_features.csv` records all returned map

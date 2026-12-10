@@ -83,25 +83,33 @@ def _sources(boundaries, live_ids, unavailable_ids=()):
 
 
 class PublicCatalogExportTests(unittest.TestCase):
-    def test_direct_deois_market_keeps_live_portal_credit_balance(self):
-        markets = catalog_exports._prefer_direct_deois(
+    def test_live_portal_market_wins_conflicting_source_data(self):
+        markets = catalog_exports._prefer_portal_markets(
             [
+                {
+                    "city_name": "  DEOIS ",
+                    "source": "Deois",
+                    "credit_balance": None,
+                },
                 {
                     "city_name": "Deois",
                     "source": "Portal",
                     "credit_balance": 250000,
                 },
-                {
-                    "city_name": "Deois",
-                    "source": "Deois",
-                    "credit_balance": None,
-                },
             ]
         )
 
         self.assertEqual(len(markets), 1)
-        self.assertEqual(markets[0]["source"], "Deois")
+        self.assertEqual(markets[0]["source"], "Portal")
         self.assertEqual(markets[0]["credit_balance"], 250000)
+
+    def test_non_portal_market_remains_when_no_live_portal_market_exists(self):
+        markets = catalog_exports._prefer_portal_markets(
+            [{"city_name": "Deois", "source": "Deois"}]
+        )
+
+        self.assertEqual(len(markets), 1)
+        self.assertEqual(markets[0]["source"], "Deois")
 
     def test_unavailable_portal_feeds_preserve_last_successful_snapshot(self):
         sources = _sources([], {})
@@ -432,7 +440,8 @@ class PublicCatalogExportTests(unittest.TestCase):
                 market for market in snapshot["markets"] if market["city_name"] == "Deois"
             ]
             self.assertEqual(len(deois_markets), 1)
-            self.assertEqual(deois_markets[0]["source"], "Deois")
+            self.assertEqual(deois_markets[0]["source"], "Portal")
+            self.assertEqual(deois_markets[0]["commodities"][0]["buy_price"], 15)
 
     def test_ship_performance_migrates_legacy_csv_and_exports_wiki_stats(self):
         ship_models = {

@@ -768,21 +768,15 @@ def _append_market_history(history_directory, markets, fetched_at):
     return observation_count
 
 
-def _prefer_direct_deois(markets):
+def _prefer_portal_markets(markets):
     unique = {}
     for market in markets:
-        key = market["city_name"].casefold()
+        key = " ".join(market["city_name"].split()).casefold()
         existing = unique.get(key)
         if existing is None:
             unique[key] = market
-        elif market["source"] == "Deois":
-            direct_market = dict(market)
-            direct_market["credit_balance"] = (
-                market.get("credit_balance")
-                if market.get("credit_balance") is not None
-                else existing.get("credit_balance")
-            )
-            unique[key] = direct_market
+        elif market["source"] == "Portal" and existing["source"] != "Portal":
+            unique[key] = market
     return list(unique.values())
 
 
@@ -876,7 +870,7 @@ def export_public_catalog(
         ship_performance_rows,
     )
 
-    live_markets = _prefer_direct_deois(_group_markets(market_rows, "live"))
+    live_markets = _prefer_portal_markets(_group_markets(market_rows, "live"))
     stale_markets = _group_markets(market_rows, "stale")
     for market in live_markets + stale_markets:
         market["history_key"] = _market_history_key(market["city_name"])
