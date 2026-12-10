@@ -519,6 +519,19 @@ def fetch_public_sources():
             RuntimeWarning,
             stacklevel=2,
         )
+    portal_contracts_error = ""
+    try:
+        portal_contracts = parse_portal_contracts(
+            _request_json(PORTAL_CONTRACTS_URL)
+        )
+    except (URLError, TimeoutError, ValueError) as exc:
+        portal_contracts = None
+        portal_contracts_error = f"{type(exc).__name__}: {exc}"
+        warnings.warn(
+            f"Portal contract data is unavailable: {portal_contracts_error}",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     return {
         "deois_commodities": parse_deois_html(deois_html),
         "deois_contracts": parse_deois_contracts(deois_html),
@@ -527,7 +540,8 @@ def fetch_public_sources():
         "portal_boundaries": portal_boundaries,
         "portal_markets": portal_markets,
         "unavailable_portal_markets": unavailable_portal_markets,
-        "portal_contracts": parse_portal_contracts(_request_json(PORTAL_CONTRACTS_URL)),
+        "portal_contracts": portal_contracts,
+        "portal_contracts_error": portal_contracts_error,
         "passenger_demand": passenger_demand,
         "passenger_demand_error": passenger_demand_error,
     }

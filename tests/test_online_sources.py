@@ -249,6 +249,40 @@ class PublicSourceParserTests(unittest.TestCase):
         self.assertIn("Ticketing unavailable", sources["passenger_demand_error"])
         self.assertEqual(sources["portal_contracts"], [])
 
+    def test_contract_failure_is_reported_without_breaking_market_refresh(self):
+        forbidden = HTTPError(
+            "https://portal.example/contracts", 403, "forbidden", None, None
+        )
+        with patch("online_sources._request_text", return_value=""), patch(
+            "online_sources.parse_deois_html",
+            return_value=[],
+        ), patch(
+            "online_sources.parse_deois_contracts",
+            return_value=[],
+        ), patch(
+            "online_sources.parse_market_html",
+            return_value=[],
+        ), patch(
+            "online_sources.fetch_portal_map",
+            return_value=([], []),
+        ), patch(
+            "online_sources._fetch_portal_market_data",
+            return_value=([], []),
+        ), patch(
+            "online_sources.fetch_portal_passenger_demand",
+            return_value=None,
+        ), patch(
+            "online_sources._request_json",
+            side_effect=forbidden,
+        ):
+            with self.assertWarnsRegex(
+                RuntimeWarning, "contract data is unavailable"
+            ):
+                sources = online_sources.fetch_public_sources()
+
+        self.assertIsNone(sources["portal_contracts"])
+        self.assertIn("HTTP Error 403", sources["portal_contracts_error"])
+
     def test_portal_skips_unreadable_settlement_with_warning(self):
         geojson = {
             "type": "FeatureCollection",

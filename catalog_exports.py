@@ -254,6 +254,16 @@ def _read_csv(path, required_fields):
         return list(reader)
 
 
+def _read_json_object(path):
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        payload = json.load(handle)
+    if not isinstance(payload, dict):
+        raise ValueError(f"JSON file must contain an object: {path}")
+    return payload
+
+
 def _read_ship_performance_csv(path):
     if not os.path.exists(path):
         return []
@@ -864,6 +874,8 @@ def export_public_catalog(
     fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     catalog_directory = _absolute_path(catalog_dir)
     os.makedirs(catalog_directory, exist_ok=True)
+    snapshot_path = _absolute_path(pages_data_path)
+    previous_snapshot = _read_json_object(snapshot_path)
 
     market_path = os.path.join(catalog_directory, "market_catalog.csv")
     previous_market_rows = _read_csv(
@@ -874,8 +886,24 @@ def export_public_catalog(
     map_feature_rows = _map_feature_rows(sources, fetched_at)
     market_index_rows = _market_index_rows(sources, fetched_at)
     deois_contract_rows = _deois_contract_rows(sources, fetched_at)
-    portal_contract_rows = _portal_contract_rows(sources, fetched_at)
+    portal_contract_path = os.path.join(catalog_directory, "portal_contracts.csv")
+    if sources.get("portal_contracts") is None:
+        portal_contract_rows = _read_csv(
+            portal_contract_path, set(PORTAL_CONTRACT_FIELDS)
+        )
+        if not portal_contract_rows:
+            portal_contract_rows = previous_snapshot.get("portal_contracts", [])
+    else:
+        portal_contract_rows = _portal_contract_rows(sources, fetched_at)
     ocr_rows = _ocr_snapshot_rows(image_snapshots, fetched_at)
+    passenger_demand = sources.get("passenger_demand")
+    if passenger_demand is None:
+        passenger_demand = previous_snapshot.get("passenger_demand")
+        passenger_demand_fetched_at = previous_snapshot.get(
+            "passenger_demand_fetched_at", ""
+        )
+    else:
+        passenger_demand_fetched_at = fetched_at
     settlement_centers = {
         row["settlement"]: {
             "longitude": row["center_longitude"],
@@ -916,7 +944,7 @@ def export_public_catalog(
         deois_contract_rows,
     )
     _write_csv(
-        os.path.join(catalog_directory, "portal_contracts.csv"),
+        portal_contract_path,
         PORTAL_CONTRACT_FIELDS,
         portal_contract_rows,
     )
@@ -969,17 +997,15 @@ def export_public_catalog(
         "market_index": market_index_rows,
         "deois_contracts": deois_contract_rows,
         "portal_contracts": portal_contract_rows,
-        "passenger_demand": sources.get("passenger_demand"),
+        "portal_contracts_error": sources.get("portal_contracts_error", ""),
+        "passenger_demand": passenger_demand,
         "passenger_demand_error": sources.get("passenger_demand_error", ""),
-        "passenger_demand_fetched_at": (
-            fetched_at if sources.get("passenger_demand") is not None else ""
-        ),
+        "passenger_demand_fetched_at": passenger_demand_fetched_at,
         "arj_container_types": ARJ_CONTAINER_TYPES,
         "ship_performance": ship_performance_rows,
         "image_snapshots": _ocr_snapshot_payload(image_snapshots, fetched_at),
         "flight_schedules": flight_schedules or {},
     }
-    snapshot_path = _absolute_path(pages_data_path)
     _write_json(snapshot_path, snapshot)
     return {
         "catalog_dir": catalog_directory,

@@ -105,6 +105,73 @@ class PublicCatalogExportTests(unittest.TestCase):
         self.assertEqual(markets[0]["source"], "Deois")
         self.assertEqual(markets[0]["credit_balance"], 250000)
 
+    def test_unavailable_portal_feeds_preserve_last_successful_snapshot(self):
+        sources = _sources([], {})
+        sources["portal_contracts"] = None
+        sources["portal_contracts_error"] = "HTTPError: HTTP Error 403: Forbidden"
+        sources["passenger_demand"] = None
+        sources["passenger_demand_error"] = "HTTPError: HTTP Error 403: Forbidden"
+        previous_contract = {
+            "fetched_at": "2026-12-09T12:00:00+00:00",
+            "id": "contract-1",
+            "created": "2026-12-09",
+            "type": "cargo",
+            "destination": "Deois",
+            "apn": "APN123",
+            "units_required": "5",
+            "limit_per_contract": "10",
+            "reward_per_unit_cr": "100",
+            "taxable_reward_per_unit_cr": "0",
+            "pay_on_completion": "False",
+            "time_to_finish_days": "2",
+        }
+        previous_demand = {"destinations": ["Deois"], "passengers": [[4]]}
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            snapshot_path = os.path.join(temporary_directory, "market-data.json")
+            contracts_path = os.path.join(
+                temporary_directory, "portal_contracts.csv"
+            )
+            with open(contracts_path, "w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(
+                    handle, fieldnames=catalog_exports.PORTAL_CONTRACT_FIELDS
+                )
+                writer.writeheader()
+                writer.writerow(previous_contract)
+            with open(snapshot_path, "w", encoding="utf-8") as handle:
+                json.dump(
+                    {
+                        "portal_contracts": [previous_contract],
+                        "passenger_demand": previous_demand,
+                        "passenger_demand_fetched_at": "2026-12-09T12:00:00+00:00",
+                    },
+                    handle,
+                )
+
+            catalog_exports.export_public_catalog(
+                sources,
+                {},
+                catalog_dir=temporary_directory,
+                pages_data_path=snapshot_path,
+            )
+
+            with open(snapshot_path, encoding="utf-8") as handle:
+                snapshot = json.load(handle)
+            with open(contracts_path, newline="", encoding="utf-8") as handle:
+                contract_rows = list(csv.DictReader(handle))
+
+        self.assertEqual(snapshot["portal_contracts"], [previous_contract])
+        self.assertEqual(
+            snapshot["portal_contracts_error"],
+            sources["portal_contracts_error"],
+        )
+        self.assertEqual(snapshot["passenger_demand"], previous_demand)
+        self.assertEqual(
+            snapshot["passenger_demand_fetched_at"],
+            "2026-12-09T12:00:00+00:00",
+        )
+        self.assertEqual(contract_rows, [previous_contract])
+
     def test_boundary_centroid_uses_polygon_coordinates(self):
         centroid = catalog_exports._geometry_centroid(
             {
