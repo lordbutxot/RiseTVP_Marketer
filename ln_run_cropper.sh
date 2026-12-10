@@ -1,16 +1,18 @@
 #!/bin/bash
+cd "$(dirname "$0")"
 
 echo "========================================"
 echo "Running your Python script..."
 echo "========================================"
 
-# Option 1: Use python3 (most common)
-python3 website_screenshot_translator_script.py
+if [ -x ".venv/bin/python" ]; then
+    PYTHON=".venv/bin/python"
+else
+    PYTHON="python3"
+fi
 
-# Option 2: Use python (if that's what you use)
-# python your_script.py
-
-# Option 3: Use full path (if needed)
-# /usr/bin/python3 your_script.py
+"$PYTHON" "website_screenshot_translator_script.py" "$@"
+status=$?
 
 read -p "Press Enter to exit..."
+exit "$status"

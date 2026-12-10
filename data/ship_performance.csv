@@ -1,0 +1,7 @@
+ship,base_cargo_mt,max_containers,container_mt,cruise_speed_km_per_min,fuel_burn_empty_per_min,fuel_burn_per_mt_per_min,takeoff_min,landing_min,rental_cost_per_day,container_rental_cost_per_day,wiki_cargo_bays,wiki_avionics_bays,wiki_internal_stowage,wiki_fuel_capacity,wiki_maximum_speed,wiki_cruising_speed,wiki_source_url
+E-10 Saint,7,6,17,,,,5,10,,,6,4,7 MT,,,,https://www.risetvp.com/E-10_Saint
+E-11 Saint,7,6,17,,,,5,10,,,6,5,7 MT,,,,https://www.risetvp.com/E-11_Saint
+P-13 Prowler,1,0,17,,,,5,10,,,0,3,1 MT,,,,https://www.risetvp.com/P-13_Prowler
+W-6 Manx,7,3,17,32.34,,,5,10,,,3,4,7 MT,,94 m/s IAS at MSL,539 m/s at 15 km,https://www.risetvp.com/W-6_Manx
+A-4 Wanderer,1,1,17,,,,5,10,,,1,2,1 MT,,,,https://www.risetvp.com/A-4_Wanderer
+T-19 Stratomaster,1,4,17,,,,5,10,,,1,4,1 MT,,,,https://www.risetvp.com/T-19_Stratomaster

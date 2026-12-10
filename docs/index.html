@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b17">
+  <title>RTVP Trade Planner</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Rise The Vieneo Province</p>
+      <h1>Trade Planner</h1>
+      <p class="subtitle">Market and screenshot data, ship-aware trade planning, and route estimates.</p>
+    </div>
+    <div id="data-status" class="status" role="status">Loading published data…</div>
+  </header>
+
+  <main>
+    <section class="panel planner">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Route calculator</p>
+          <h2>Plan a trip</h2>
+        </div>
+        <span id="market-count" class="badge">No markets loaded</span>
+      </div>
+
+      <div class="form-grid route-grid">
+        <label for="origin">Origin
+          <select id="origin"></select>
+        </label>
+        <label for="destination">Destination
+          <select id="destination"></select>
+        </label>
+        <div class="route-field">
+          <label for="ship">Ship</label>
+          <div class="input-option-row">
+            <select id="ship"></select>
+            <label class="inline-option" for="ship-rented">
+              <input id="ship-rented" type="checkbox"> Rented
+            </label>
+          </div>
+        </div>
+        <div class="route-field">
+          <label for="containers">Containers</label>
+          <div class="input-option-row">
+            <input id="containers" type="number" min="0" step="1" value="0">
+            <label class="inline-option" for="containers-rented">
+              <input id="containers-rented" type="checkbox"> Rented
+            </label>
+          </div>
+        </div>
+        <label for="cargo-load">Cargo to load (MT)
+          <input id="cargo-load" type="number" min="0" step="1">
+          <span id="cargo-capacity" class="help">Capacity: — MT</span>
+        </label>
+        <label for="investment-amount">Investment amount (CR)
+          <input id="investment-amount" type="number" min="0" step="1" value="0">
+          <span class="help">0 = no investment limit</span>
+        </label>
+        <label for="trip-time">Trip time override (minutes)
+          <input id="trip-time" type="number" min="0" step="0.1" placeholder="Auto for documented routes">
+        </label>
+        <label for="route-distance">Distance override (km)
+          <input id="route-distance" type="number" min="0" step="0.01" placeholder="Uses boundary centers">
+        </label>
+      </div>
+      <p class="help">Cargo capacity follows the selected ship and container count. Boundary-center distance uses Vieneo's 2,939.6 km mean radius. Deals use the origin city's sell price (what you pay) and destination city's buy price (what you receive); profit per MT is destination buy price minus origin sell price. Quantities also respect stock, destination demand, the destination's captured credit balance, cargo capacity, and any investment limit above. Live Portal balances take precedence over screenshot OCR balances; screenshot balances and lock flags may be stale because capture times are unavailable. Screenshot red/locked prices are excluded from deal calculations. Some settlements may be private or have no readable public market data; they remain selectable, and missing market data is not necessarily a refresh failure. Times use a documented schedule, manual override, or verified ship speed.</p>
+
+      <details class="settings">
+        <summary>Ship performance and rental rates</summary>
+        <p class="help">Blank values are intentionally not estimated. Enter verified values here; saved settings stay in this browser. Rental rates are CR per 14-hour in-game day and are prorated by route time.</p>
+        <p id="ship-source" class="help" aria-live="polite"></p>
+        <div class="form-grid settings-grid">
+          <label>Cruise speed (km/min)
+            <input id="cruise-speed" type="number" min="0" step="any">
+          </label>
+          <label>Fuel burn, empty (units/min)
+            <input id="fuel-empty" type="number" min="0" step="any">
+          </label>
+          <label>Additional fuel (units/MT/min)
+            <input id="fuel-per-mt" type="number" min="0" step="any">
+          </label>
+          <label id="ship-rental-rate-field" hidden>Ship rental (CR / 14-hour day)
+            <input id="ship-rent-rate" type="number" min="0" step="any">
+          </label>
+          <label id="container-rental-rate-field" hidden>Container rental (CR / container / 14-hour day)
+            <input id="container-rent-rate" type="number" min="0" step="any">
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="save-settings" type="button">Save ship settings</button>
+          <button id="download-settings" class="secondary" type="button">Download settings CSV</button>
+        </div>
+      </details>
+
+      <div id="route-result" class="result" aria-live="polite">
+        Select a route to see current market information.
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Ranked by net trip profit</p>
+          <h2>Top 10 deals</h2>
+        </div>
+        <p class="muted">Uses the selected ship, cargo load, investment, and rental costs when calculable.</p>
+      </div>
+      <p id="deal-ranking-note" class="muted" aria-live="polite" hidden></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Commodity</th><th>Origin city</th><th>Origin sell price</th>
+              <th>Destination city</th><th>Destination buy price</th><th>Qty (MT)</th>
+              <th>Buyer credit balance</th><th>Investment</th><th>Profit / MT</th><th>Gross profit</th>
+              <th>Rental cost</th><th>Net profit</th>
+            </tr>
+          </thead>
+          <tbody id="top-deals">
+            <tr><td colspan="13" class="empty">Waiting for market data.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">City catalog</p>
+          <h2>City / settlement boundaries</h2>
+        </div>
+        <p class="muted">Only city and settlement boundaries are shown. Locations without public market data remain selectable for manual route-time and fuel planning.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>City / settlement</th><th>Territory ID</th><th>Market status</th><th>Available credits</th><th>Last successful refresh</th></tr></thead>
+          <tbody id="settlements">
+            <tr><td colspan="5" class="empty">Waiting for city data.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="city-details" class="panel" hidden aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">City market data</p>
+          <h2 id="city-details-title">Select a city</h2>
+        </div>
+        <button id="close-city-details" class="secondary" type="button">Close</button>
+      </div>
+      <p id="city-details-status" class="muted"></p>
+      <p id="city-market-balance" class="help"></p>
+      <p id="city-snapshot-totals" class="help"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Source</th><th>Commodity</th><th>Stock (MT)</th><th>Reserve (MT)</th>
+              <th>City sells (CR/MT)</th><th>City buys (CR/MT)</th>
+              <th>Maximum (MT)</th><th>Available to buy (MT)</th>
+              <th>City buy capacity (MT)</th><th>Price status</th>
+            </tr>
+          </thead>
+          <tbody id="city-market-data">
+            <tr><td colspan="10" class="empty">Select a city to view its market and screenshot data.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data is a published snapshot from the desktop collector, including settlement credits when the Portal market endpoint exposes them. This static page does not contact game APIs directly.</p>
+  </footer>
+</body>
+</html>

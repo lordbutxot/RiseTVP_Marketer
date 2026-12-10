@@ -1,0 +1,792 @@
+import csv
+import json
+import math
+import os
+import tempfile
+from datetime import datetime, timezone
+
+
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+COMMODITIES = (
+    "Rare/Precious",
+    "Foodstuffs",
+    "Natural Materials",
+    "Fuel Ore",
+    "Consumer Goods",
+    "Fabricated Material",
+    "Refined Fuel",
+)
+
+MARKET_FIELDS = (
+    "fetched_at",
+    "last_success_at",
+    "source",
+    "territory_id",
+    "settlement",
+    "commodity",
+    "status",
+    "credit_balance",
+    "quantity_mt",
+    "reserve_mt",
+    "sell_price",
+    "buy_price",
+    "maximum_mt",
+    "last_error",
+)
+SETTLEMENT_FIELDS = (
+    "territory_id",
+    "settlement",
+    "status",
+    "fetched_at",
+    "last_success_at",
+    "credit_balance",
+    "last_error",
+    "center_longitude",
+    "center_latitude",
+    "geometry_json",
+)
+VIENEO_RADIUS_KM = 2939.6
+MAP_FEATURE_FIELDS = (
+    "fetched_at",
+    "feature_index",
+    "feature_type",
+    "feature_id",
+    "name",
+    "territory_id",
+    "geometry_type",
+    "properties_json",
+)
+MARKET_INDEX_FIELDS = (
+    "fetched_at",
+    "scope",
+    "commodity",
+    "value_cr_per_mt",
+    "change",
+    "open_interest_mt",
+    "settlement_cr",
+    "unrealized_cr",
+)
+DEOIS_CONTRACT_FIELDS = (
+    "fetched_at",
+    "name",
+    "apn",
+    "distance_km",
+    "commodity",
+    "quantity_mt",
+    "profit_each_cr",
+    "atm",
+)
+PORTAL_CONTRACT_FIELDS = (
+    "fetched_at",
+    "id",
+    "created",
+    "type",
+    "destination",
+    "apn",
+    "units_required",
+    "limit_per_contract",
+    "reward_per_unit_cr",
+    "taxable_reward_per_unit_cr",
+    "pay_on_completion",
+    "time_to_finish_days",
+)
+SHIP_PERFORMANCE_FIELDS = (
+    "ship",
+    "base_cargo_mt",
+    "max_containers",
+    "container_mt",
+    "cruise_speed_km_per_min",
+    "fuel_burn_empty_per_min",
+    "fuel_burn_per_mt_per_min",
+    "takeoff_min",
+    "landing_min",
+    "rental_cost_per_day",
+    "container_rental_cost_per_day",
+    "wiki_cargo_bays",
+    "wiki_avionics_bays",
+    "wiki_internal_stowage",
+    "wiki_fuel_capacity",
+    "wiki_maximum_speed",
+    "wiki_cruising_speed",
+    "wiki_source_url",
+)
+OCR_SNAPSHOT_FIELDS = (
+    "fetched_at",
+    "city_name",
+    "commodity",
+    "quantity_mt",
+    "reserve_mt",
+    "sell_price",
+    "sell_locked",
+    "buy_price",
+    "buy_locked",
+    "maximum_mt",
+    "sell_capacity_mt",
+    "buy_capacity_mt",
+    "mt_occupied",
+    "mt_available",
+    "cr_balance",
+)
+LEGACY_SHIP_PERFORMANCE_FIELDS = (
+    "ship",
+    "base_cargo_mt",
+    "max_containers",
+    "container_mt",
+    "cruise_speed_units_per_min",
+    "fuel_burn_empty_per_min",
+    "fuel_burn_per_mt_per_min",
+    "takeoff_min",
+    "landing_min",
+)
+
+
+def _absolute_path(path):
+    if os.path.isabs(path):
+        return path
+    return os.path.join(PROJECT_ROOT, path)
+
+
+def _write_csv(path, headers, rows):
+    directory = os.path.dirname(path)
+    os.makedirs(directory, exist_ok=True)
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            newline="",
+            encoding="utf-8",
+            dir=directory,
+            prefix=".catalog-",
+            suffix=".tmp",
+            delete=False,
+        ) as handle:
+            temporary_path = handle.name
+            writer = csv.DictWriter(handle, fieldnames=headers, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(rows)
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path and os.path.exists(temporary_path):
+            os.remove(temporary_path)
+
+
+def _write_json(path, payload):
+    directory = os.path.dirname(path)
+    os.makedirs(directory, exist_ok=True)
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=directory,
+            prefix=".snapshot-",
+            suffix=".tmp",
+            delete=False,
+        ) as handle:
+            temporary_path = handle.name
+            json.dump(payload, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path and os.path.exists(temporary_path):
+            os.remove(temporary_path)
+
+
+def _read_csv(path, required_fields):
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="", encoding="utf-8-sig") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames or not set(required_fields).issubset(reader.fieldnames):
+            raise ValueError(f"CSV file has an invalid header: {path}")
+        return list(reader)
+
+
+def _read_ship_performance_csv(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="", encoding="utf-8-sig") as handle:
+        reader = csv.DictReader(handle)
+        fields = set(reader.fieldnames or ())
+        required = set(LEGACY_SHIP_PERFORMANCE_FIELDS) - {
+            "cruise_speed_units_per_min"
+        }
+        speed_fields = {
+            "cruise_speed_units_per_min",
+            "cruise_speed_km_per_min",
+        }
+        if not required.issubset(fields) or not fields.intersection(speed_fields):
+            raise ValueError(f"CSV file has an invalid header: {path}")
+        return list(reader)
+
+
+def _ring_centroid(ring):
+    if not ring or len(ring) < 3:
+        return None
+    points = ring if ring[0] == ring[-1] else [*ring, ring[0]]
+    area_twice = 0.0
+    centroid_x = 0.0
+    centroid_y = 0.0
+    for first, second in zip(points, points[1:]):
+        cross = first[0] * second[1] - second[0] * first[1]
+        area_twice += cross
+        centroid_x += (first[0] + second[0]) * cross
+        centroid_y += (first[1] + second[1]) * cross
+    if area_twice == 0:
+        return None
+    return (
+        area_twice / 2,
+        centroid_x / (3 * area_twice),
+        centroid_y / (3 * area_twice),
+    )
+
+
+def _polygon_centroid(rings):
+    measurements = [_ring_centroid(ring) for ring in rings]
+    measurements = [measurement for measurement in measurements if measurement]
+    if not measurements:
+        return None
+    area = sum(measurement[0] for measurement in measurements)
+    if area == 0:
+        return None
+    return (
+        sum(signed_area * longitude for signed_area, longitude, _ in measurements) / area,
+        sum(signed_area * latitude for signed_area, _, latitude in measurements) / area,
+        area,
+    )
+
+
+def _geometry_centroid(geometry):
+    if not isinstance(geometry, dict):
+        return None
+    geometry_type = geometry.get("type")
+    coordinates = geometry.get("coordinates") or []
+    if geometry_type == "Point" and len(coordinates) >= 2:
+        return coordinates[0], coordinates[1]
+    polygons = [coordinates] if geometry_type == "Polygon" else (
+        coordinates if geometry_type == "MultiPolygon" else []
+    )
+    centroids = [
+        _polygon_centroid(polygon)
+        for polygon in polygons
+    ]
+    centroids = [centroid for centroid in centroids if centroid]
+    total_area = sum(abs(centroid[2]) for centroid in centroids)
+    if total_area == 0:
+        return None
+    return (
+        sum(centroid[0] * abs(centroid[2]) for centroid in centroids) / total_area,
+        sum(centroid[1] * abs(centroid[2]) for centroid in centroids) / total_area,
+    )
+
+
+def _ship_performance_rows(path, ship_models):
+    existing = _read_ship_performance_csv(path)
+    existing_by_ship = {row["ship"]: row for row in existing if row.get("ship")}
+    rows = []
+    for ship, model in ship_models.items():
+        old = existing_by_ship.get(ship, {})
+        cruise_speed = old.get("cruise_speed_km_per_min")
+        if cruise_speed in ("", None):
+            legacy_speed = old.get("cruise_speed_units_per_min")
+            if legacy_speed not in ("", None):
+                try:
+                    cruise_speed = (
+                        float(legacy_speed) * math.pi * VIENEO_RADIUS_KM / 180
+                    )
+                except (TypeError, ValueError) as error:
+                    raise ValueError(
+                        f"Invalid legacy angular cruise speed for {ship}: {legacy_speed}"
+                    ) from error
+        rows.append(
+            {
+                "ship": ship,
+                "base_cargo_mt": model["cargo_base"],
+                "max_containers": model["max_containers"],
+                "container_mt": model["container_mt"],
+                "cruise_speed_km_per_min": cruise_speed
+                if cruise_speed not in ("", None)
+                else model.get("cruise_speed_km_per_min", ""),
+                "fuel_burn_empty_per_min": old.get("fuel_burn_empty_per_min", ""),
+                "fuel_burn_per_mt_per_min": old.get("fuel_burn_per_mt_per_min", ""),
+                "takeoff_min": old.get("takeoff_min") or 5,
+                "landing_min": old.get("landing_min") or 10,
+                "rental_cost_per_day": old.get("rental_cost_per_day")
+                or model.get("rental_cost_per_day")
+                or "",
+                "container_rental_cost_per_day": old.get(
+                    "container_rental_cost_per_day"
+                )
+                or model.get("container_rental_cost_per_day")
+                or "",
+                "wiki_cargo_bays": model.get("wiki_cargo_bays", ""),
+                "wiki_avionics_bays": model.get("wiki_avionics_bays", ""),
+                "wiki_internal_stowage": model.get("wiki_internal_stowage", ""),
+                "wiki_fuel_capacity": model.get("wiki_fuel_capacity", ""),
+                "wiki_maximum_speed": model.get("wiki_maximum_speed", ""),
+                "wiki_cruising_speed": model.get("wiki_cruising_speed", ""),
+                "wiki_source_url": model.get("wiki_source_url", ""),
+            }
+        )
+    return rows
+
+
+def _catalog_market_rows(sources, fetched_at, previous_rows):
+    rows = []
+    previous_by_id = {}
+    for row in previous_rows:
+        if row.get("source") != "Portal" or not row.get("territory_id"):
+            continue
+        previous_by_id.setdefault(row["territory_id"], []).append(row)
+
+    live_ids = set()
+    for market in sources["portal_markets"]:
+        territory_id = str(market["territory_id"])
+        live_ids.add(territory_id)
+        for commodity in market["commodities"]:
+            rows.append(
+                {
+                    "fetched_at": fetched_at,
+                    "last_success_at": fetched_at,
+                    "source": "Portal",
+                    "territory_id": territory_id,
+                    "settlement": market["city_name"],
+                    "commodity": commodity["commodity"],
+                    "status": "live",
+                    "credit_balance": market.get("credit_balance", ""),
+                    "quantity_mt": commodity["quantity_mt"],
+                    "reserve_mt": commodity["reserve_mt"],
+                    "sell_price": commodity["sell_price"],
+                    "buy_price": commodity["buy_price"],
+                    "maximum_mt": commodity["maximum_mt"],
+                    "last_error": "",
+                }
+            )
+
+    for unavailable in sources.get("unavailable_portal_markets", []):
+        territory_id = str(unavailable["territory_id"])
+        cached_rows = [
+            row
+            for row in previous_by_id.get(territory_id, [])
+            if row.get("last_success_at")
+        ]
+        if cached_rows:
+            for old in cached_rows:
+                cached = dict(old)
+                cached.update(
+                    {
+                        "fetched_at": fetched_at,
+                        "status": "stale",
+                        "last_success_at": cached.get("last_success_at")
+                        or cached.get("fetched_at", ""),
+                        "last_error": unavailable["error"],
+                    }
+                )
+                rows.append(cached)
+        else:
+            for commodity in COMMODITIES:
+                rows.append(
+                    {
+                        "fetched_at": fetched_at,
+                        "last_success_at": "",
+                        "source": "Portal",
+                        "territory_id": territory_id,
+                        "settlement": unavailable["city_name"],
+                        "commodity": commodity,
+                        "status": "unavailable",
+                        "credit_balance": "",
+                        "quantity_mt": "",
+                        "reserve_mt": "",
+                        "sell_price": "",
+                        "buy_price": "",
+                        "maximum_mt": "",
+                        "last_error": unavailable["error"],
+                    }
+                )
+
+    unavailable_ids = {
+        str(item["territory_id"])
+        for item in sources.get("unavailable_portal_markets", [])
+    }
+    for old in previous_rows:
+        territory_id = old.get("territory_id", "")
+        if (
+            old.get("source") == "Portal"
+            and territory_id
+            and territory_id not in live_ids
+            and territory_id not in unavailable_ids
+        ):
+            cached = dict(old)
+            cached.update({"fetched_at": fetched_at, "status": "not_in_current_map"})
+            rows.append(cached)
+
+    portal_credit_by_name = {
+        market["city_name"].casefold(): market.get("credit_balance", "")
+        for market in sources["portal_markets"]
+    }
+    for commodity in sources["deois_commodities"]:
+        stock = commodity["on_hand_mt"]
+        rows.append(
+            {
+                "fetched_at": fetched_at,
+                "last_success_at": fetched_at,
+                "source": "Deois",
+                "territory_id": "",
+                "settlement": "Deois",
+                "commodity": commodity["commodity"],
+                "status": "live",
+                "credit_balance": portal_credit_by_name.get("deois", ""),
+                "quantity_mt": stock,
+                "reserve_mt": max(stock - commodity["selling_mt"], 0),
+                "sell_price": commodity["sell_price"],
+                "buy_price": commodity["buy_price"],
+                "maximum_mt": stock + commodity["buying_mt"],
+                "last_error": "",
+            }
+        )
+    return rows
+
+
+def _settlement_rows(sources, fetched_at, market_rows):
+    status_by_id = {}
+    success_by_id = {}
+    credit_by_id = {}
+    error_by_id = {}
+    for row in market_rows:
+        territory_id = row.get("territory_id", "")
+        status_by_id[territory_id] = row["status"]
+        if row.get("credit_balance") not in ("", None):
+            credit_by_id[territory_id] = row["credit_balance"]
+        if row.get("last_success_at"):
+            success_by_id[territory_id] = row["last_success_at"]
+        if row.get("last_error"):
+            error_by_id[territory_id] = row["last_error"]
+
+    rows = []
+    for boundary in sources["portal_boundaries"]:
+        territory_id = str(boundary["territory_id"])
+        center = _geometry_centroid(boundary.get("geometry"))
+        rows.append(
+            {
+                "territory_id": territory_id,
+                "settlement": boundary["name"],
+                "status": status_by_id.get(territory_id, "unavailable"),
+                "fetched_at": fetched_at,
+                "last_success_at": success_by_id.get(territory_id, ""),
+                "credit_balance": credit_by_id.get(territory_id, ""),
+                "last_error": error_by_id.get(territory_id, ""),
+                "center_longitude": center[0] if center else "",
+                "center_latitude": center[1] if center else "",
+                "geometry_json": json.dumps(
+                    boundary.get("geometry"), separators=(",", ":"), ensure_ascii=False
+                ),
+            }
+        )
+    return rows
+
+
+def _map_feature_rows(sources, fetched_at):
+    return [
+        {
+            "fetched_at": fetched_at,
+            "feature_index": feature["feature_index"],
+            "feature_type": feature["feature_type"],
+            "feature_id": feature.get("feature_id") or "",
+            "name": feature["name"],
+            "territory_id": feature.get("territory_id") or "",
+            "geometry_type": (feature.get("geometry") or {}).get("type", ""),
+            "properties_json": json.dumps(
+                feature.get("properties"), separators=(",", ":"), ensure_ascii=False
+            ),
+        }
+        for feature in sources["portal_map_features"]
+    ]
+
+
+def _map_feature_geojson(sources):
+    features = []
+    for feature in sources["portal_map_features"]:
+        properties = dict(feature.get("properties") or {})
+        properties["feature_index"] = feature["feature_index"]
+        features.append(
+            {
+                "type": "Feature",
+                "id": feature.get("feature_id"),
+                "geometry": feature.get("geometry"),
+                "properties": properties,
+            }
+        )
+    return {"type": "FeatureCollection", "features": features}
+
+
+def _ocr_snapshot_rows(image_snapshots, fetched_at):
+    rows = []
+    for snapshot in image_snapshots:
+        totals = snapshot.footer
+        for commodity in snapshot.commodities:
+            rows.append(
+                {
+                    "fetched_at": fetched_at,
+                    "city_name": snapshot.city_name,
+                    "commodity": commodity.commodity,
+                    "quantity_mt": commodity.quantity_mt,
+                    "reserve_mt": commodity.reserve_mt,
+                    "sell_price": commodity.sell_price,
+                    "sell_locked": bool(commodity.sell_locked),
+                    "buy_price": commodity.buy_price,
+                    "buy_locked": bool(commodity.buy_locked),
+                    "maximum_mt": commodity.maximum_mt,
+                    "sell_capacity_mt": commodity.sell_capacity,
+                    "buy_capacity_mt": commodity.buy_capacity,
+                    "mt_occupied": totals.mt_occupied if totals else "",
+                    "mt_available": totals.mt_available if totals else "",
+                    "cr_balance": totals.cr_balance if totals else "",
+                }
+            )
+    return rows
+
+
+def _ocr_snapshot_payload(image_snapshots, fetched_at):
+    snapshots = []
+    for snapshot in image_snapshots:
+        totals = snapshot.footer
+        snapshots.append(
+            {
+                "city_name": snapshot.city_name,
+                "source": "Screenshot OCR",
+                "processed_at": fetched_at,
+                "commodities": [
+                    {
+                        "commodity": commodity.commodity,
+                        "quantity_mt": commodity.quantity_mt,
+                        "reserve_mt": commodity.reserve_mt,
+                        "sell_price": commodity.sell_price,
+                        "sell_locked": bool(commodity.sell_locked),
+                        "buy_price": commodity.buy_price,
+                        "buy_locked": bool(commodity.buy_locked),
+                        "maximum_mt": commodity.maximum_mt,
+                        "sell_capacity_mt": commodity.sell_capacity,
+                        "buy_capacity_mt": commodity.buy_capacity,
+                    }
+                    for commodity in snapshot.commodities
+                ],
+                "totals": (
+                    {
+                        "mt_occupied": totals.mt_occupied,
+                        "mt_available": totals.mt_available,
+                        "mt_free": totals.mt_available - totals.mt_occupied,
+                        "cr_balance": totals.cr_balance,
+                    }
+                    if totals
+                    else None
+                ),
+            }
+        )
+    return snapshots
+
+
+def _market_index_rows(sources, fetched_at):
+    return [
+        {"fetched_at": fetched_at, **row}
+        for row in sources["market_rows"]
+    ]
+
+
+def _deois_contract_rows(sources, fetched_at):
+    return [
+        {"fetched_at": fetched_at, **row}
+        for row in sources["deois_contracts"]
+    ]
+
+
+def _portal_contract_rows(sources, fetched_at):
+    return [
+        {"fetched_at": fetched_at, **row}
+        for row in sources["portal_contracts"]
+    ]
+
+
+def _group_markets(rows, status):
+    grouped = {}
+    for row in rows:
+        if row["status"] != status:
+            continue
+        key = (row["source"], row["territory_id"], row["settlement"])
+        market = grouped.setdefault(
+            key,
+            {
+                "city_name": row["settlement"],
+                "territory_id": int(row["territory_id"]) if row["territory_id"] else None,
+                "source": row["source"],
+                "status": row["status"],
+                "credit_balance": _as_number(row.get("credit_balance")),
+                "commodities": [],
+            },
+        )
+        if row["quantity_mt"] == "" and row["status"] == "unavailable":
+            continue
+        market["commodities"].append(
+            {
+                "commodity": row["commodity"],
+                "quantity_mt": _as_number(row["quantity_mt"]),
+                "reserve_mt": _as_number(row["reserve_mt"]),
+                "sell_price": _as_number(row["sell_price"]),
+                "buy_price": _as_number(row["buy_price"]),
+                "maximum_mt": _as_number(row["maximum_mt"]),
+            }
+        )
+    return list(grouped.values())
+
+
+def _as_number(value):
+    if value in ("", None):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return value
+    return int(number) if number.is_integer() else number
+
+
+def _prefer_direct_deois(markets):
+    unique = {}
+    for market in markets:
+        key = market["city_name"].casefold()
+        existing = unique.get(key)
+        if existing is None:
+            unique[key] = market
+        elif market["source"] == "Deois":
+            direct_market = dict(market)
+            direct_market["credit_balance"] = (
+                market.get("credit_balance")
+                if market.get("credit_balance") is not None
+                else existing.get("credit_balance")
+            )
+            unique[key] = direct_market
+    return list(unique.values())
+
+
+def export_public_catalog(
+    sources,
+    ship_models,
+    catalog_dir="data",
+    pages_data_path="docs/data/market-data.json",
+    image_snapshots=(),
+    flight_schedules=None,
+):
+    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    catalog_directory = _absolute_path(catalog_dir)
+    os.makedirs(catalog_directory, exist_ok=True)
+
+    market_path = os.path.join(catalog_directory, "market_catalog.csv")
+    previous_market_rows = _read_csv(
+        market_path, set(MARKET_FIELDS) - {"credit_balance"}
+    )
+    market_rows = _catalog_market_rows(sources, fetched_at, previous_market_rows)
+    settlement_rows = _settlement_rows(sources, fetched_at, market_rows)
+    map_feature_rows = _map_feature_rows(sources, fetched_at)
+    market_index_rows = _market_index_rows(sources, fetched_at)
+    deois_contract_rows = _deois_contract_rows(sources, fetched_at)
+    portal_contract_rows = _portal_contract_rows(sources, fetched_at)
+    ocr_rows = _ocr_snapshot_rows(image_snapshots, fetched_at)
+    settlement_centers = {
+        row["settlement"]: {
+            "longitude": row["center_longitude"],
+            "latitude": row["center_latitude"],
+        }
+        for row in settlement_rows
+        if row["center_longitude"] != "" and row["center_latitude"] != ""
+    }
+
+    ship_performance_path = os.path.join(catalog_directory, "ship_performance.csv")
+    ship_performance_rows = _ship_performance_rows(
+        ship_performance_path, ship_models
+    )
+
+    _write_csv(market_path, MARKET_FIELDS, market_rows)
+    _write_csv(
+        os.path.join(catalog_directory, "portal_settlements.csv"),
+        SETTLEMENT_FIELDS,
+        settlement_rows,
+    )
+    _write_csv(
+        os.path.join(catalog_directory, "portal_map_features.csv"),
+        MAP_FEATURE_FIELDS,
+        map_feature_rows,
+    )
+    _write_json(
+        os.path.join(catalog_directory, "portal_map_features.geojson"),
+        _map_feature_geojson(sources),
+    )
+    _write_csv(
+        os.path.join(catalog_directory, "market_index.csv"),
+        MARKET_INDEX_FIELDS,
+        market_index_rows,
+    )
+    _write_csv(
+        os.path.join(catalog_directory, "deois_contracts.csv"),
+        DEOIS_CONTRACT_FIELDS,
+        deois_contract_rows,
+    )
+    _write_csv(
+        os.path.join(catalog_directory, "portal_contracts.csv"),
+        PORTAL_CONTRACT_FIELDS,
+        portal_contract_rows,
+    )
+    _write_csv(
+        os.path.join(catalog_directory, "ocr_city_snapshots.csv"),
+        OCR_SNAPSHOT_FIELDS,
+        ocr_rows,
+    )
+    _write_csv(
+        ship_performance_path,
+        SHIP_PERFORMANCE_FIELDS,
+        ship_performance_rows,
+    )
+
+    live_markets = _prefer_direct_deois(_group_markets(market_rows, "live"))
+    stale_markets = _group_markets(market_rows, "stale")
+    snapshot = {
+        "generated_at": fetched_at,
+        "settlements": [
+            {key: value for key, value in row.items() if key != "geometry_json"}
+            for row in settlement_rows
+        ],
+        "settlement_centers": settlement_centers,
+        "map_features": [
+            {
+                key: feature[key]
+                for key in (
+                    "feature_index",
+                    "feature_type",
+                    "feature_id",
+                    "name",
+                    "territory_id",
+                )
+            }
+            for feature in sources["portal_map_features"]
+        ],
+        "markets": live_markets,
+        "stale_markets": stale_markets,
+        "market_index": market_index_rows,
+        "deois_contracts": deois_contract_rows,
+        "portal_contracts": portal_contract_rows,
+        "ship_performance": ship_performance_rows,
+        "image_snapshots": _ocr_snapshot_payload(image_snapshots, fetched_at),
+        "flight_schedules": flight_schedules or {},
+    }
+    snapshot_path = _absolute_path(pages_data_path)
+    _write_json(snapshot_path, snapshot)
+    return {
+        "catalog_dir": catalog_directory,
+        "market_catalog": market_path,
+        "pages_snapshot": snapshot_path,
+        "settlement_count": len(settlement_rows),
+        "map_feature_count": len(map_feature_rows),
+        "image_snapshot_city_count": len(image_snapshots),
+        "image_snapshot_row_count": len(ocr_rows),
+        "live_market_count": sum(
+            1 for row in market_rows if row["source"] == "Portal" and row["status"] == "live"
+        ),
+        "stale_market_count": len(stale_markets),
+    }

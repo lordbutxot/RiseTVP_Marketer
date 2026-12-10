@@ -35,14 +35,14 @@ Each row yields five numbers in column order:
 | 3 | Buying CR/MT (price this city will **pay**) |
 | 4 | Maximum MT (maximum the city will accept) |
 
-The **Totals** line (e.g. `Totals  64,345 / 65,535 MT  97,339,730 CR`) is also
-parsed and surfaced in the Cities sheet as a summary table showing MT used, MT
-free, and CR currently in the city.
+The **Totals** line (e.g. `Totals  64,345 / 65,535 MT  97,339,730 CR`) is read
+from the screenshot and, when recognized, shown in a summary table at the
+bottom of the Cities sheet with MT used, MT free, and CR in the city.
 
 ### EasyDock image (`EasyDock_1.png`)
 
 EasyDock commodities are not in a fixed order, so name-prefix + positional
-column parsing is used. Only rows with a non-zero `Selling CR` are kept.
+column parsing is used. Rows with a non-zero buying or selling price are kept.
 
 ### Skipped images
 
@@ -62,14 +62,20 @@ it uses the `tesseract` command from PATH (`sudo apt install tesseract-ocr`).
 
 ### 2. Python packages
 
+Use Python 3.10 or newer.
+
 ```bash
+# Windows
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Linux / macOS
 pip install -r requirements.txt
 ```
 
-Core dependencies: `pytesseract`, `Pillow`, `openpyxl`
-
-The optional `reportlab` and `PyMuPDF` packages are only needed if you run
-`generate_news_pdf.py` separately.
+The project uses `pytesseract`, `Pillow`, `openpyxl`, `numpy`,
+`opencv-python`, `matplotlib`, `reportlab`, and `PyMuPDF`. Matplotlib is only
+used by the optional calibration view; ReportLab and PyMuPDF power the news PDF.
 
 ---
 
@@ -95,11 +101,127 @@ You will be prompted to choose a mode:
 
 Then answer the prompts for ship, containers, rental, origin city, and budget.
 
-You can also pass arguments directly:
+### Automated online workflow
+
+On Windows, run `run_all.bat` to fetch the public sources, combine them with any
+screenshots in `images/`, calculate trade opportunities, and create both the
+Excel workbook and newspaper PDF. The workflow still asks for ship and trade
+configuration. The equivalent CLI command is:
 
 ```bash
-python ocr_to_excel.py --ship "E-10 Saint" --origin Kansas --mode regular
+python ocr_to_excel.py --auto
 ```
+
+Online-only runs do not require an `images/` folder. Use `--output` and
+`--pdf-output` to choose output paths, and pass normal ship/trade arguments to
+run without prompts.
+
+Each automated refresh also writes a local CSV catalog under `data/` and a
+static-site snapshot to `docs/data/market-data.json`. The CSV files are the
+editable local catalog; the JSON file is a generated copy for the browser app.
+Use `--catalog-dir` and `--pages-data` to choose different paths.
+
+The automated workflow reads:
+
+* **Portal:** public settlement boundaries and their read-only market data, plus
+  public contract offerings. No account credentials or state-changing actions
+  are used.
+* **Deois:** commodity stock, buy/sell quantities and prices, plus public
+  contracts. Deois commodity data is treated as its own trade location.
+* **Market:** local and offworld province-wide index indicators. These are
+  contextual only and are not used as settlement prices in trade calculations.
+
+For a settlement present in both screenshots and online data, the live Portal
+snapshot takes precedence. Deois data takes precedence for the Deois location.
+Source tables are included in the workbook for reference. Public source changes
+or network errors are reported and stop the automated run rather than silently
+producing a partial workbook.
+
+The Portal map is collected in one full-extent GeoJSON request; zooming through
+sectors is not needed. `data/portal_map_features.csv` records all returned map
+feature types, including regions, boundaries, TDZs, fixes, FAFs, and POIs.
+Full geometry is retained in the companion `data/portal_map_features.geojson`
+so very large polygons do not become oversized CSV cells.
+`data/portal_settlements.csv` records settlement boundaries, market
+availability, and live Portal cash balances when exposed by the API.
+`data/market_catalog.csv` also stores each market's credit balance. The web
+planner and GitHub Pages app show and select only city and settlement
+boundaries; non-city map features remain available in the local CSV/GeoJSON
+exports but are not shown in the planner. Boundary locations remain available
+for route planning when no live market exists; they need a manually entered
+trip time or distance and verified ship speed. Where the API
+explicitly has no readable market response, the catalog preserves any last-good
+values as `stale` (not used for current trade calculations) or records the
+location as having no public market data. Such settlements may be private or
+temporarily inaccessible; the API does not identify which, and their absence is
+not by itself a refresh failure. The condition is also reported during refresh.
+
+### Browser planner and ship settings
+
+`docs/index.html` is a static GitHub Pages planner. It loads only the published
+JSON snapshot, ranks the top 10 net-profitable deals for the selected ship,
+container count, cargo load, and optional investment amount, and provides
+origin/destination and trip-performance inputs. Clicking a settlement opens its
+live or stale market data alongside any separately labeled screenshot OCR
+values and recognized screenshot totals. Current Portal cash balances are
+published for settlements where the market endpoint exposes them; screenshot
+OCR balances supplement unavailable Portal values and are marked as potentially
+stale. Private or inaccessible settlements without either source remain
+unknown. Red-cell lock flags detected from screenshots are preserved for the
+desktop optimizer and exclude locked buy/sell directions from browser deals.
+OCR values are not represented as current Portal data. A deal buys at the
+origin's sell price and sells at the
+destination's buy price; gross profit per MT is destination buy price minus
+origin sell price. Trade quantities are limited by source stock, destination
+demand, configured cargo, a positive investment limit (zero means no limit),
+and the destination's OCR credit balance when one was captured. A missing
+credit balance is shown as unknown, not treated as zero; OCR balances may be
+stale because their image capture time is not available. No live API access or
+credentials are required by the website.
+
+The desktop refresh creates `data/ship_performance.csv` with each ship's cargo
+configuration, source-backed wiki stats, and performance/rental fields. The
+W-6's published 539 m/s cruise speed at 15 km is converted to 32.34 km/min;
+other ship speeds remain blank until verified.
+The T-19 Stratomaster is configured for four containers to match its four
+avionics bays; other ships' configured container counts are unchanged until the
+game's cargo-versus-avionics rules are confirmed. Enter verified values for
+cruise speed (km/min), empty fuel burn (units/minute),
+incremental fuel burn (units/MT/minute), and any rental rates. Rental charges
+are entered per 14-hour in-game day and prorated by calculated trip time for
+both the ship and each rented container. Ship and container rental are
+independently enabled with unchecked-by-default **Rented** checkboxes.
+
+Boundary centers are calculated from settlement polygons. Great-circle
+distance is converted to kilometers using Vieneo's 2,939.6 km mean radius
+(surface area about 108.59 million km²). The planner only shows trip times for
+manual overrides, documented schedule directions, or a configured verified
+ship speed; it does not infer a general speed from unrelated routes. Fuel is
+shown only when time and required rates are present. Browser-edited settings
+can be downloaded as a CSV for the desktop catalog.
+
+To publish the browser app, push to `main` or `master` and set **Repository
+Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The
+included workflow publishes `docs/` on pushes and runs a public-data refresh
+hourly. The scheduled job installs Tesseract and the Python requirements,
+refreshes Portal/Deois/Market data and local screenshot OCR, commits the
+generated CSV/JSON catalogs when they change, then deploys the updated page.
+GitHub may delay scheduled jobs; OCR only reprocesses images already committed
+in `images/`, so it does not create new screenshots or make their balances
+current.
+
+You can also run without prompts by providing the ship, container count, status,
+and any city or route settings required by the selected mode:
+
+```bash
+python ocr_to_excel.py --ship "E-10 Saint" --containers 6 --status purchased --origin Kansas --mode regular --non-interactive
+```
+
+For route mode, optional `--commodities` accepts comma-separated commodity names
+and `--max-hops` accepts 2–5 intermediate stops. Without those options,
+interactive mode prompts for them; non-interactive mode uses all commodities
+and 3 stops by default. A budget is unlimited when omitted, and `--budget 0`
+allows no purchases.
 
 ---
 
@@ -108,12 +230,29 @@ python ocr_to_excel.py --ship "E-10 Saint" --origin Kansas --mode regular
 | Sheet | Contents |
 |-------|----------|
 | **Config** | Selected ship, capacity, origin, budget, rental info |
-| **Cities** | All city commodity rows + Totals summary table |
+| **Cities** | All city commodity rows + recognized Totals summary table |
 | **EasyDock** | EasyDock commodity rows |
 | **Opportunities** | Every profitable A→B route, graded A–D, with ROI colour |
+| **Top 10 Deals** | Highest trip-profit deals for the selected cargo capacity |
 | **From CityName** | *(City mode only)* Opportunities originating from your city |
 | **Trade Routes CityName** | *(Route mode only)* Multi-hop routes ordered by total profit |
 | **MACRO** | Province-wide summary: top cities, best sellers/buyers per commodity |
+| **Market Board / Deois Contracts / Portal Contracts** | *(Automated workflow only)* Public source context and contract offers |
+
+Automated runs also create `TVI_Output/The_Vieneo_Index.pdf`.
+
+### CSV catalog files
+
+| File | Contents |
+|------|----------|
+| `market_catalog.csv` | Portal and Deois commodity prices, stock, capacity, source status, and refresh timestamps |
+| `portal_map_features.csv` | All fetched Portal map features and properties |
+| `portal_map_features.geojson` | Full map feature geometries, including large polygons |
+| `portal_settlements.csv` | Settlement boundaries, geometry, and market availability |
+| `market_index.csv` | Local and offworld province-wide index indicators |
+| `deois_contracts.csv` | Public Deois contract listings |
+| `portal_contracts.csv` | Public Portal contract offerings |
+| `ship_performance.csv` | Ship cargo configuration, editable speed/fuel settings, and wiki stats/source links |
 
 ### Opportunity grades
 
@@ -148,19 +287,19 @@ At the bottom of the **Cities** sheet a summary table shows, per city:
 
 ### AIR AND SPACE
 
-| Ship | Base MT | Max containers | Container MT | Max capacity |
-|------|---------|---------------|--------------|-------------|
-| E-10 Saint | 7 | 6 | 17 | 109 MT |
-| E-11 Saint | 7 | 6 | 17 | 109 MT |
-| P-13 Prowler | 1 | 0 | — | 1 MT |
-| W-6 Manx | 7 | 3 | 17 | 58 MT |
+| Ship | Base MT | Max containers | Container MT | Max capacity | Cargo bays | Avionics bays |
+|------|---------|---------------|--------------|-------------|------------|---------------|
+| E-10 Saint | 7 | 6 | 17 | 109 MT | 6 | 4 |
+| E-11 Saint | 7 | 6 | 17 | 109 MT | 6 | 5 |
+| P-13 Prowler | 1 | 0 | — | 1 MT | 0 | 3 |
+| W-6 Manx | 7 | 3 | 17 | 58 MT | 3 | 4 |
 
 ### ONLY AIR
 
-| Ship | Base MT | Max containers | Container MT | Max capacity |
-|------|---------|---------------|--------------|-------------|
-| A-4 Wanderer | 1 | 1 | 17 | 18 MT |
-| T-19 Stratomaster | 1 | 1 | 17 | 18 MT |
+| Ship | Base MT | Max containers | Container MT | Max capacity | Cargo bays | Avionics bays |
+|------|---------|---------------|--------------|-------------|------------|---------------|
+| A-4 Wanderer | 1 | 1 | 17 | 18 MT | 1 | 2 |
+| T-19 Stratomaster | 1 | 4 | 17 | 69 MT | 1 | 4 |
 
 Capacity formula: `Base MT + (containers carried × 17 MT)`
 
@@ -182,8 +321,9 @@ Alphaville 35 · Comstock 30 · Deadwood 25 · Ederar 20 · Erie 45 ·
 Freedom 15 · Gettysburg 40 · Lancaster 50 · Pimli 10 ·
 SovietUnion 65 · Terrazul 60 · Sharney 1 30 · Sharney 2 60 · Sharney 3 90
 
-For city pairs not in the table, the script estimates via Haversine coordinates
-(if available) or scaled map-pixel distance.
+The planner uses these exact documented directions when available. Elsewhere,
+it shows distance only unless a manual trip time or verified ship speed is
+provided; it does not substitute schematic map coordinates or a default time.
 
 ---
 

@@ -1,0 +1,344 @@
+fetched_at,last_success_at,source,territory_id,settlement,commodity,status,credit_balance,quantity_mt,reserve_mt,sell_price,buy_price,maximum_mt,last_error
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,29,Deois,Rare/Precious,live,153236400,30000,0,6350,5292,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,29,Deois,Foodstuffs,live,153236400,1736,1133,1081,901,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,29,Deois,Natural Materials,live,153236400,30000,0,36,30,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,29,Deois,Fuel Ore,live,153236400,734,0,93,77,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,29,Deois,Consumer Goods,live,153236400,5494,977,9948,8290,11898,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,29,Deois,Fabricated Material,live,153236400,30000,0,203,169,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,29,Deois,Refined Fuel,live,153236400,4109,12,358,298,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,1,Alphaville,Rare/Precious,live,2617729,12204,10,6000,3000,15000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,1,Alphaville,Foodstuffs,live,2617729,10010,1500,250,125,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,1,Alphaville,Natural Materials,live,2617729,29919,0,8,4,250000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,1,Alphaville,Fuel Ore,live,2617729,37477,4,100,50,500000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,1,Alphaville,Consumer Goods,live,2617729,9999,750,2000,1000,10000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,1,Alphaville,Fabricated Material,live,2617729,18816,0,80,40,100000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,1,Alphaville,Refined Fuel,live,2617729,14808,75,130,50,300000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,8,Kansas,Rare/Precious,live,2056068,29934,0,2800,1400,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,8,Kansas,Foodstuffs,live,2056068,13312,350,1500,750,27000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,8,Kansas,Natural Materials,live,2056068,71682,0,10,5,100000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,8,Kansas,Fuel Ore,live,2056068,218359,4,50,25,1000000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,8,Kansas,Consumer Goods,live,2056068,6315,3,6600,3300,25000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,8,Kansas,Fabricated Material,live,2056068,29997,0,80,40,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,8,Kansas,Refined Fuel,live,2056068,99990,0,150,75,100000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,13,Arcridge,Rare/Precious,live,6576787,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,13,Arcridge,Foodstuffs,live,6576787,62088,182,832,693,2217,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,13,Arcridge,Natural Materials,live,6576787,24,0,36,30,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,13,Arcridge,Fuel Ore,live,6576787,79,0,93,77,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,13,Arcridge,Consumer Goods,live,6576787,0,157,13158,10965,1912,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,13,Arcridge,Fabricated Material,live,6576787,351,0,314,261,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,13,Arcridge,Refined Fuel,live,6576787,0,1,418,348,4,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,63,Deadwood,Rare/Precious,live,1353180,100,100,7200,3600,60000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,63,Deadwood,Foodstuffs,live,1353180,1039,300,900,450,50000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,63,Deadwood,Natural Materials,live,1353180,66000,0,20,10,66000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,63,Deadwood,Fuel Ore,live,1353180,99979,4,20,10,100000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,63,Deadwood,Consumer Goods,live,1353180,6230,4,10000,5000,20000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,63,Deadwood,Fabricated Material,live,1353180,796,500,300,150,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,63,Deadwood,Refined Fuel,live,1353180,26268,200,200,100,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,4,Ederar Outpost,Rare/Precious,live,9009,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,4,Ederar Outpost,Foodstuffs,live,9009,10959,616,844,703,1250,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,4,Ederar Outpost,Natural Materials,live,9009,30000,0,27,22,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,4,Ederar Outpost,Fuel Ore,live,9009,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,4,Ederar Outpost,Consumer Goods,live,9009,0,88,13158,10965,100,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,4,Ederar Outpost,Fabricated Material,live,9009,18,0,314,261,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,4,Ederar Outpost,Refined Fuel,live,9009,0,1,334,279,3,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,75,Outer D,Rare/Precious,live,10685670,74318,200,7200,3600,150000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,75,Outer D,Foodstuffs,live,10685670,13463,500,700,350,150000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,75,Outer D,Natural Materials,live,10685670,120045,300,22,11,150000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,75,Outer D,Fuel Ore,live,10685670,194026,50,50,25,550000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,75,Outer D,Consumer Goods,live,10685670,1904,500,10000,5000,150000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,75,Outer D,Fabricated Material,live,10685670,21927,100,0,150,150000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,75,Outer D,Refined Fuel,live,10685670,98408,5000,300,150,150000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,15,Bethleham,Rare/Precious,live,2032289,27180,0,7200,3600,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,15,Bethleham,Foodstuffs,live,2032289,664,6,1200,600,50000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,15,Bethleham,Natural Materials,live,2032289,211827,0,30,15,300000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,15,Bethleham,Fuel Ore,live,2032289,52486,4,80,40,200000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,15,Bethleham,Consumer Goods,live,2032289,1630,3,12000,6000,5000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,15,Bethleham,Fabricated Material,live,2032289,9272,0,300,150,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,15,Bethleham,Refined Fuel,live,2032289,7182,100,300,150,25000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,46,3M Comstock,Rare/Precious,live,669494,146553,500,5000,2500,150000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,46,3M Comstock,Foodstuffs,live,669494,228,300,0,2000,20000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,46,3M Comstock,Natural Materials,live,669494,20375,0,0,20,300000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,46,3M Comstock,Fuel Ore,live,669494,17,4,150,75,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,46,3M Comstock,Consumer Goods,live,669494,914,6,12000,6000,5000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,46,3M Comstock,Fabricated Material,live,669494,20431,0,0,400,300000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,46,3M Comstock,Refined Fuel,live,669494,274,100,400,200,50000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,67,Freedom,Rare/Precious,live,1434767,12830,0,9000,4500,500000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,67,Freedom,Foodstuffs,live,1434767,310,350,1200,600,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,67,Freedom,Natural Materials,live,1434767,18872,0,30,15,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,67,Freedom,Fuel Ore,live,1434767,7,4,80,40,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,67,Freedom,Consumer Goods,live,1434767,1004,0,12000,6000,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,67,Freedom,Fabricated Material,live,1434767,9780,0,280,140,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,67,Freedom,Refined Fuel,live,1434767,367,0,300,150,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,11,Vega Point,Rare/Precious,live,85689,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,11,Vega Point,Foodstuffs,live,85689,17104,37,842,702,459,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,11,Vega Point,Natural Materials,live,85689,30000,0,29,24,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,11,Vega Point,Fuel Ore,live,85689,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,11,Vega Point,Consumer Goods,live,85689,393,32,10478,8731,396,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,11,Vega Point,Fabricated Material,live,85689,5444,0,232,193,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,11,Vega Point,Refined Fuel,live,85689,2605,0,342,285,1,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,41,Lancaster,Rare/Precious,live,80644,211,1,7000,3500,10000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,41,Lancaster,Foodstuffs,live,80644,788,350,1000,500,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,41,Lancaster,Natural Materials,live,80644,2563,0,0,30,300000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,41,Lancaster,Fuel Ore,live,80644,7,4,100,50,10000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,41,Lancaster,Consumer Goods,live,80644,1234,1,10000,5000,5000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,41,Lancaster,Fabricated Material,live,80644,3902,0,0,200,300000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,41,Lancaster,Refined Fuel,live,80644,151,90,0,250,300000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,25,Trinity,Rare/Precious,live,1109249,24,0,0,3500,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,25,Trinity,Foodstuffs,live,1109249,32,0,0,1500,5000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,25,Trinity,Natural Materials,live,1109249,49,0,0,100,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,25,Trinity,Fuel Ore,live,1109249,0,0,0,25,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,25,Trinity,Consumer Goods,live,1109249,33,0,0,12000,5000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,25,Trinity,Fabricated Material,live,1109249,261,0,0,300,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,25,Trinity,Refined Fuel,live,1109249,191,0,0,300,5000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,48,Sharney,Rare/Precious,live,529684,0,0,10560,8800,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,48,Sharney,Foodstuffs,live,529684,239,0,1380,1150,300,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,48,Sharney,Natural Materials,live,529684,30000,0,30,25,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,48,Sharney,Fuel Ore,live,529684,30000,0,65,54,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,48,Sharney,Consumer Goods,live,529684,362,10,10645,8871,500,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,48,Sharney,Fabricated Material,live,529684,1509,0,314,261,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,48,Sharney,Refined Fuel,live,529684,3121,0,341,284,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,71,Gettysburg,Rare/Precious,live,5400554,133,0,7200,3600,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,71,Gettysburg,Foodstuffs,live,5400554,627,350,900,450,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,71,Gettysburg,Natural Materials,live,5400554,19779,0,20,10,90000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,71,Gettysburg,Fuel Ore,live,5400554,29970,0,80,40,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,71,Gettysburg,Consumer Goods,live,5400554,117,0,12000,6000,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,71,Gettysburg,Fabricated Material,live,5400554,308,0,2000,1000,300000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,71,Gettysburg,Refined Fuel,live,5400554,1922,0,800,400,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,57,Solaris,Rare/Precious,live,250000,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,57,Solaris,Foodstuffs,live,250000,355,1000,1007,839,362,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,57,Solaris,Natural Materials,live,250000,12631,1000,26,22,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,57,Solaris,Fuel Ore,live,250000,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,57,Solaris,Consumer Goods,live,250000,0,25,13158,10965,312,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,57,Solaris,Fabricated Material,live,250000,52,1000,314,261,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,57,Solaris,Refined Fuel,live,250000,1750,1000,287,239,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,6,Sharney ORE,Rare/Precious,live,15418,0,0,8988,7490,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,6,Sharney ORE,Foodstuffs,live,15418,38,21,810,675,202,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,6,Sharney ORE,Natural Materials,live,15418,7298,0,39,32,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,6,Sharney ORE,Fuel Ore,live,15418,0,0,79,66,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,6,Sharney ORE,Consumer Goods,live,15418,0,16,12389,10324,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,6,Sharney ORE,Fabricated Material,live,15418,27,0,200,167,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,6,Sharney ORE,Refined Fuel,live,15418,0,0,418,348,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,56,Erie,Rare/Precious,live,151463,0,10,7000,3500,3000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,56,Erie,Foodstuffs,live,151463,661,250,900,450,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,56,Erie,Natural Materials,live,151463,24780,200,20,10,300000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,56,Erie,Fuel Ore,live,151463,0,4,0,40,20000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,56,Erie,Consumer Goods,live,151463,180,100,10000,5000,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,56,Erie,Fabricated Material,live,151463,340,100,400,200,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,56,Erie,Refined Fuel,live,151463,395,100,400,200,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,69,Terrazul,Rare/Precious,live,1361480,0,0,8448,7040,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,69,Terrazul,Foodstuffs,live,1361480,94,33,895,746,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,69,Terrazul,Natural Materials,live,1361480,497,550,34,28,720,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,69,Terrazul,Fuel Ore,live,1361480,100,100,93,77,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,69,Terrazul,Consumer Goods,live,1361480,0,0,13158,10965,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,69,Terrazul,Fabricated Material,live,1361480,273,550,211,176,720,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,69,Terrazul,Refined Fuel,live,1361480,505,70,263,219,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,26,Pimlico,Rare/Precious,live,36441,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,26,Pimlico,Foodstuffs,live,36441,31495,138,837,697,280,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,26,Pimlico,Natural Materials,live,36441,30000,0,31,25,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,26,Pimlico,Fuel Ore,live,36441,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,26,Pimlico,Consumer Goods,live,36441,0,19,13158,10965,242,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,26,Pimlico,Fabricated Material,live,36441,3926,0,261,218,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,26,Pimlico,Refined Fuel,live,36441,1182,0,418,348,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,9,Praxis Outpost,Rare/Precious,live,647,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,9,Praxis Outpost,Foodstuffs,live,647,16611,43,840,700,89,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,9,Praxis Outpost,Natural Materials,live,647,30000,0,28,23,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,9,Praxis Outpost,Fuel Ore,live,647,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,9,Praxis Outpost,Consumer Goods,live,647,0,6,13158,10965,76,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,9,Praxis Outpost,Fabricated Material,live,647,0,0,314,261,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,9,Praxis Outpost,Refined Fuel,live,647,119,0,418,348,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,53,Soviet Union,Rare/Precious,live,7249,109,5000,7782,6485,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,53,Soviet Union,Foodstuffs,live,7249,2786,100,885,737,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,53,Soviet Union,Natural Materials,live,7249,20,0,36,30,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,53,Soviet Union,Fuel Ore,live,7249,0,50,74,62,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,53,Soviet Union,Consumer Goods,live,7249,2263,500,9938,8282,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,53,Soviet Union,Fabricated Material,live,7249,29943,1500,193,161,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,53,Soviet Union,Refined Fuel,live,7249,1490,17,356,297,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,7,SharneyDubs AGRI,Rare/Precious,live,18432,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,7,SharneyDubs AGRI,Foodstuffs,live,18432,17810,15,832,694,50,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,7,SharneyDubs AGRI,Natural Materials,live,18432,77,0,36,30,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,7,SharneyDubs AGRI,Fuel Ore,live,18432,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,7,SharneyDubs AGRI,Consumer Goods,live,18432,0,3,13158,10965,43,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,7,SharneyDubs AGRI,Fabricated Material,live,18432,220,100,314,261,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,7,SharneyDubs AGRI,Refined Fuel,live,18432,38,100,418,348,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,10,Sandpoint Station,Rare/Precious,live,14,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,10,Sandpoint Station,Foodstuffs,live,14,34839,21,836,697,43,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,10,Sandpoint Station,Natural Materials,live,14,30000,0,30,25,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,10,Sandpoint Station,Fuel Ore,live,14,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,10,Sandpoint Station,Consumer Goods,live,14,0,3,13158,10965,37,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,10,Sandpoint Station,Fabricated Material,live,14,80,0,314,261,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,10,Sandpoint Station,Refined Fuel,live,14,433,0,418,348,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,22,Cedar Junction,Rare/Precious,live,0,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,22,Cedar Junction,Foodstuffs,live,0,0,0,1104,920,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,22,Cedar Junction,Natural Materials,live,0,3,0,36,30,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,22,Cedar Junction,Fuel Ore,live,0,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,22,Cedar Junction,Consumer Goods,live,0,0,0,13158,10965,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,22,Cedar Junction,Fabricated Material,live,0,11,0,194,161,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,22,Cedar Junction,Refined Fuel,live,0,0,0,334,279,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,24,TTG Ion Legacy,Rare/Precious,live,250000,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,24,TTG Ion Legacy,Foodstuffs,live,250000,103,17,840,700,1413,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,24,TTG Ion Legacy,Natural Materials,live,250000,14,1000,36,30,1000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,24,TTG Ion Legacy,Fuel Ore,live,250000,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,24,TTG Ion Legacy,Consumer Goods,live,250000,5,17,10114,8428,17,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,24,TTG Ion Legacy,Fabricated Material,live,250000,91,1000,201,168,1000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,24,TTG Ion Legacy,Refined Fuel,live,250000,71,17,268,223,17,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,20,Stratford,Rare/Precious,live,0,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,20,Stratford,Foodstuffs,live,0,7,3,1094,912,6,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,20,Stratford,Natural Materials,live,0,283,0,28,23,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,20,Stratford,Fuel Ore,live,0,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,20,Stratford,Consumer Goods,live,0,0,0,13158,10965,5,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,20,Stratford,Fabricated Material,live,0,146,0,201,167,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,20,Stratford,Refined Fuel,live,0,0,0,334,279,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,14,Cape Wyndmid,Rare/Precious,live,77696,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,14,Cape Wyndmid,Foodstuffs,live,77696,1327,2,858,715,25,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,14,Cape Wyndmid,Natural Materials,live,77696,7972,0,26,22,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,14,Cape Wyndmid,Fuel Ore,live,77696,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,14,Cape Wyndmid,Consumer Goods,live,77696,0,1,13158,10965,21,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,14,Cape Wyndmid,Fabricated Material,live,77696,19,0,314,261,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,14,Cape Wyndmid,Refined Fuel,live,77696,0,0,334,279,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,51,SHARNEYDUBS OUTLET STORE,Rare/Precious,live,2385446,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,51,SHARNEYDUBS OUTLET STORE,Foodstuffs,live,2385446,2,2,968,807,4,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,51,SHARNEYDUBS OUTLET STORE,Natural Materials,live,2385446,0,0,28,24,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,51,SHARNEYDUBS OUTLET STORE,Fuel Ore,live,2385446,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,51,SHARNEYDUBS OUTLET STORE,Consumer Goods,live,2385446,0,0,10521,8767,4,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,51,SHARNEYDUBS OUTLET STORE,Fabricated Material,live,2385446,60,0,193,160,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,51,SHARNEYDUBS OUTLET STORE,Refined Fuel,live,2385446,0,0,418,348,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,43,Mina,Rare/Precious,live,0,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,43,Mina,Foodstuffs,live,0,0,0,1104,920,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,43,Mina,Natural Materials,live,0,598,0,25,21,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,43,Mina,Fuel Ore,live,0,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,43,Mina,Consumer Goods,live,0,0,0,13158,10965,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,43,Mina,Fabricated Material,live,0,3,0,314,261,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,43,Mina,Refined Fuel,live,0,0,0,334,279,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,45,Jelsos,Rare/Precious,live,275860,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,45,Jelsos,Foodstuffs,live,275860,0,0,1104,920,10,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,45,Jelsos,Natural Materials,live,275860,6430,0,26,21,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,45,Jelsos,Fuel Ore,live,275860,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,45,Jelsos,Consumer Goods,live,275860,0,0,13158,10965,8,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,45,Jelsos,Fabricated Material,live,275860,543,0,243,203,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,45,Jelsos,Refined Fuel,live,275860,0,0,334,279,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,54,Orion's Crest,Rare/Precious,live,0,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,54,Orion's Crest,Foodstuffs,live,0,0,0,1104,920,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,54,Orion's Crest,Natural Materials,live,0,101,0,31,26,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,54,Orion's Crest,Fuel Ore,live,0,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,54,Orion's Crest,Consumer Goods,live,0,0,0,13158,10965,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,54,Orion's Crest,Fabricated Material,live,0,132,0,196,163,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,54,Orion's Crest,Refined Fuel,live,0,0,0,334,279,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,60,Chojeir Military Base,Rare/Precious,live,0,0,0,8448,7040,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,60,Chojeir Military Base,Foodstuffs,live,0,0,0,1104,920,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,60,Chojeir Military Base,Natural Materials,live,0,0,0,28,24,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,60,Chojeir Military Base,Fuel Ore,live,0,0,0,74,62,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,60,Chojeir Military Base,Consumer Goods,live,0,0,0,13158,10965,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,60,Chojeir Military Base,Fabricated Material,live,0,0,0,251,209,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,60,Chojeir Military Base,Refined Fuel,live,0,5,0,255,212,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,61,Christmas Town,Rare/Precious,live,295158,0,1,8448,7040,10,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,61,Christmas Town,Foodstuffs,live,295158,8,11,890,742,55,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,61,Christmas Town,Natural Materials,live,295158,0,1,28,24,8,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,61,Christmas Town,Fuel Ore,live,295158,0,0,74,62,1000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,61,Christmas Town,Consumer Goods,live,295158,1,23,10656,8880,69,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,61,Christmas Town,Fabricated Material,live,295158,12,5,231,193,20,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,61,Christmas Town,Refined Fuel,live,295158,100,0,256,213,1000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,76,TTG Null,Rare/Precious,live,2000000,0,0,8448,7040,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,76,TTG Null,Foodstuffs,live,2000000,40,34,909,757,5000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,76,TTG Null,Natural Materials,live,2000000,245,2500,34,29,2500,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,76,TTG Null,Fuel Ore,live,2000000,0,0,74,62,0,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,76,TTG Null,Consumer Goods,live,2000000,16,34,10073,8394,34,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,76,TTG Null,Fabricated Material,live,2000000,141,2500,211,176,2500,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Portal,76,TTG Null,Refined Fuel,live,2000000,310,34,261,217,269,
+2026-12-10T11:00:58+00:00,,Portal,35,Epsilon Ridge,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,35,Epsilon Ridge,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,35,Epsilon Ridge,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,35,Epsilon Ridge,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,35,Epsilon Ridge,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,35,Epsilon Ridge,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,35,Epsilon Ridge,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,21,Papanui,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,21,Papanui,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,21,Papanui,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,21,Papanui,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,21,Papanui,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,21,Papanui,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,21,Papanui,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,3,Redhaven,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,3,Redhaven,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,3,Redhaven,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,3,Redhaven,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,3,Redhaven,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,3,Redhaven,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,3,Redhaven,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,12,Port Rim,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,12,Port Rim,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,12,Port Rim,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,12,Port Rim,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,12,Port Rim,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,12,Port Rim,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,12,Port Rim,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,23,New Dallas,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,23,New Dallas,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,23,New Dallas,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,23,New Dallas,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,23,New Dallas,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,23,New Dallas,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,23,New Dallas,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,17,Elderwood,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,17,Elderwood,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,17,Elderwood,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,17,Elderwood,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,17,Elderwood,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,17,Elderwood,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,17,Elderwood,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,19,Novo Terra,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,19,Novo Terra,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,19,Novo Terra,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,19,Novo Terra,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,19,Novo Terra,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,19,Novo Terra,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,19,Novo Terra,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,49,O-4 Crash Site,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,49,O-4 Crash Site,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,49,O-4 Crash Site,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,49,O-4 Crash Site,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,49,O-4 Crash Site,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,49,O-4 Crash Site,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,49,O-4 Crash Site,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,44,New Thun,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,44,New Thun,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,44,New Thun,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,44,New Thun,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,44,New Thun,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,44,New Thun,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,44,New Thun,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,59,Neu Leuna,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,59,Neu Leuna,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,59,Neu Leuna,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,59,Neu Leuna,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,59,Neu Leuna,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,59,Neu Leuna,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,59,Neu Leuna,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,62,Ichtinium,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,62,Ichtinium,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,62,Ichtinium,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,62,Ichtinium,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,62,Ichtinium,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,62,Ichtinium,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,62,Ichtinium,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,70,Middle Island,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,70,Middle Island,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,70,Middle Island,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,70,Middle Island,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,70,Middle Island,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,70,Middle Island,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,70,Middle Island,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,68,Clarkson's Field,Rare/Precious,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,68,Clarkson's Field,Foodstuffs,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,68,Clarkson's Field,Natural Materials,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,68,Clarkson's Field,Fuel Ore,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,68,Clarkson's Field,Consumer Goods,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,68,Clarkson's Field,Fabricated Material,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,,Portal,68,Clarkson's Field,Refined Fuel,unavailable,,,,,,,Failure reason not enumerated!
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Deois,,Deois,Rare/Precious,live,153236400,30000,0,6350,,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Deois,,Deois,Foodstuffs,live,153236400,1736,1133,1081,901,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Deois,,Deois,Natural Materials,live,153236400,30000,0,36,,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Deois,,Deois,Fuel Ore,live,153236400,734,0,93,77,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Deois,,Deois,Consumer Goods,live,153236400,5494,977,9948,8290,11897,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Deois,,Deois,Fabricated Material,live,153236400,30000,0,203,,30000,
+2026-12-10T11:00:58+00:00,2026-12-10T11:00:58+00:00,Deois,,Deois,Refined Fuel,live,153236400,4109,12,358,298,30000,

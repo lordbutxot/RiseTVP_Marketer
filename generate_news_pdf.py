@@ -531,6 +531,7 @@ def generate_news_pdf(
 ):
     styles = _newspaper_styles()
     rotating_ads = ads_images if ads_images is not None else _load_rotating_ads(3)
+    os.makedirs(os.path.dirname(os.path.abspath(output_file)), exist_ok=True)
     doc = SimpleDocTemplate(
         output_file,
         pagesize=A4,
@@ -789,7 +790,7 @@ def build_news_from_workbook(workbook_path, output_file=DEFAULT_OUTPUT, header_i
             if first == "TOP 10 CITIES BY TOTAL PROFIT":
                 mode = "top_city"
                 continue
-            if first == "TOP 10 CITIES BY NUMBER OF LUCRATIVE COMMODITIES":
+            if first == "TOP 10 CITIES BY LUCRATIVE COMMODITIES":
                 mode = "lucrative_city"
                 continue
             if first == "BEST SELLERS AND BUYERS BY COMMODITY":

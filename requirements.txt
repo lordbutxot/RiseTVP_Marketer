@@ -4,12 +4,17 @@
 # OCR engine wrapper
 pytesseract>=0.3.10
 
+# Computer vision / image preprocessing
+numpy>=1.24.0
+opencv-python>=4.8.0
+matplotlib>=3.7.0
+
 # Image handling
 Pillow>=10.0.0
 
 # Excel read/write
 openpyxl>=3.1.0
 
-# ── Optional: only needed for generate_news_pdf.py ──────────────────────────
-# reportlab>=4.0.0     # PDF generation
-# PyMuPDF>=1.23.0      # Export PDF pages as images (fitz)
+# Newspaper PDF generation and page images
+reportlab>=4.0.0
+PyMuPDF>=1.23.0
