@@ -2,7 +2,7 @@ name: Deploy RTVP Trade Planner
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, new-new-main]
   workflow_dispatch:
   schedule:
     - cron: "0 * * * *"

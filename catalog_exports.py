@@ -134,6 +134,51 @@ OCR_SNAPSHOT_FIELDS = (
     "mt_available",
     "cr_balance",
 )
+ARJ_CONTAINER_TYPES = (
+    {
+        "name": "Cargo",
+        "capacity": "Configuration-specific",
+        "detail": "No unrestricted generic Cargo ARJ payload is specified; use the documented loading types below.",
+        "trade_capacity_mt": None,
+        "allowed_commodities": [],
+        "excluded_commodities": [],
+    },
+    {
+        "name": "Aft-loading",
+        "capacity": "17 MT",
+        "detail": "Any commodity except Refined Fuel.",
+        "trade_capacity_mt": 17,
+        "allowed_commodities": [],
+        "excluded_commodities": ["Refined Fuel"],
+    },
+    {
+        "name": "Top-loading",
+        "capacity": "24 MT",
+        "detail": "Rare/Precious, Natural Materials, or Fuel Ore only.",
+        "trade_capacity_mt": 24,
+        "allowed_commodities": [
+            "Rare/Precious",
+            "Natural Materials",
+            "Fuel Ore",
+        ],
+        "excluded_commodities": [],
+    },
+    {
+        "name": "Passenger",
+        "capacity": "20 passengers maximum",
+        "detail": "102.5 kg statistical weight per passenger, including carry-on baggage.",
+    },
+    {
+        "name": "Auxiliary Fuel",
+        "capacity": "Approximately 17,000 kg",
+        "detail": "Refined Iagreous fuel; containment and warning beacon burn about 1 kg per day.",
+    },
+    {
+        "name": "Munitions",
+        "capacity": "Up to 8 Longarm missiles",
+        "detail": "Ordnance storage.",
+    },
+)
 LEGACY_SHIP_PERFORMANCE_FIELDS = (
     "ship",
     "base_cargo_mt",
@@ -929,6 +974,7 @@ def export_public_catalog(
         "passenger_demand_fetched_at": (
             fetched_at if sources.get("passenger_demand") is not None else ""
         ),
+        "arj_container_types": ARJ_CONTAINER_TYPES,
         "ship_performance": ship_performance_rows,
         "image_snapshots": _ocr_snapshot_payload(image_snapshots, fetched_at),
         "flight_schedules": flight_schedules or {},

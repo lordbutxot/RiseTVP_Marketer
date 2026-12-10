@@ -325,6 +325,24 @@ def _fetch_portal_market_data(boundaries):
         )
         try:
             response_body = _request_bytes(url)
+        except HTTPError as exc:
+            if exc.code != 403:
+                raise
+            error = f"Portal denied market data (HTTP 403) for {boundary_name}."
+            unavailable.append(
+                {
+                    "territory_id": territory_id,
+                    "city_name": boundary_name,
+                    "error": error,
+                }
+            )
+            warnings.warn(
+                f"{error} The settlement will be marked unavailable or its last "
+                "successful snapshot preserved as stale.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
+            continue
         except (URLError, TimeoutError) as exc:
             raise RuntimeError(
                 f"Could not fetch Portal market data for {boundary_name} "

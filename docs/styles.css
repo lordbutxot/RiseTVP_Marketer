@@ -121,6 +121,66 @@ main {
   padding-bottom: 28px;
 }
 
+.market-tendencies {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #121629d9;
+}
+
+.market-tendencies-heading {
+  flex: 0 0 210px;
+}
+
+.market-tendencies-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.market-tendencies-heading .muted {
+  margin: 3px 0 0;
+  font-size: 0.76rem;
+}
+
+.market-tendencies-list {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.market-tendency {
+  display: grid;
+  min-width: 138px;
+  gap: 1px;
+  padding: 6px 10px;
+  border-left: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.market-tendency strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.market-tendency small {
+  color: var(--muted);
+}
+
+.trend-up {
+  color: var(--accent);
+}
+
+.trend-down {
+  color: var(--accent-secondary);
+}
+
 .panel {
   position: relative;
   min-width: 0;
@@ -308,6 +368,106 @@ main {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.fleet-capacity-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.fleet-capacity-metric {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-raised);
+}
+
+.fleet-capacity-metric strong,
+.fleet-capacity-value,
+.fleet-capacity-metric small {
+  display: block;
+}
+
+.fleet-capacity-metric strong {
+  color: var(--text);
+}
+
+.fleet-capacity-value {
+  margin-top: 5px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.fleet-capacity-metric small {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.fleet-capacity-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.quick-setup {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #101629;
+}
+
+.quick-setup > summary {
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.quick-setup[open] > summary {
+  margin-bottom: 12px;
+}
+
+.route-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.route-summary-grid .metric {
+  min-width: 0;
+}
+
+.quick-setup-grid {
+  grid-template-columns: minmax(0, 360px);
+}
+
+.quick-targets {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  margin-top: 12px;
+}
+
+.quick-targets[hidden],
+.quick-targets [data-target][hidden] {
+  display: none;
+}
+
+.saved-preset-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: end;
+  margin-top: 12px;
+}
+
+#mission-preview-summary {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #0c1020;
+}
+
 .route-field {
   display: grid;
   min-width: 0;
@@ -403,6 +563,42 @@ select:focus {
   border: 1px solid var(--border);
   border-radius: 12px;
   background: #0f1427;
+}
+
+.arj-info {
+  margin-top: 18px;
+}
+
+.arj-info h3 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+}
+
+.arj-type-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.arj-type {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #0c1020a8;
+  font-size: 0.8rem;
+}
+
+.arj-type span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.arj-type p {
+  margin: 0;
+  color: var(--muted);
 }
 
 .settings summary {
@@ -675,6 +871,21 @@ footer {
   .site-header {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .market-tendencies {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .market-tendencies-heading {
+    flex-basis: auto;
+  }
+
+  .market-tendency {
+    border-left: 0;
+    border-top: 1px solid var(--border);
   }
 
   .header-status {

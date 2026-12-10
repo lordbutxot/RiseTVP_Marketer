@@ -1,0 +1,53 @@
+{
+  "city_name": "Pimlico",
+  "observations": [
+    {
+      "fetched_at": "2026-12-10T11:00:58+00:00",
+      "source": "Portal",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 8448,
+          "buy_price": 7040
+        },
+        "Foodstuffs": {
+          "stock_mt": 31495,
+          "reserve_mt": 138,
+          "sell_price": 837,
+          "buy_price": 697
+        },
+        "Natural Materials": {
+          "stock_mt": 30000,
+          "reserve_mt": 0,
+          "sell_price": 31,
+          "buy_price": 25
+        },
+        "Fuel Ore": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 74,
+          "buy_price": 62
+        },
+        "Consumer Goods": {
+          "stock_mt": 0,
+          "reserve_mt": 19,
+          "sell_price": 13158,
+          "buy_price": 10965
+        },
+        "Fabricated Material": {
+          "stock_mt": 3926,
+          "reserve_mt": 0,
+          "sell_price": 261,
+          "buy_price": 218
+        },
+        "Refined Fuel": {
+          "stock_mt": 1182,
+          "reserve_mt": 0,
+          "sell_price": 418,
+          "buy_price": 348
+        }
+      }
+    }
+  ]
+}

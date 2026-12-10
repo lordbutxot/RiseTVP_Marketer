@@ -1,0 +1,53 @@
+{
+  "city_name": "Sharney",
+  "observations": [
+    {
+      "fetched_at": "2026-12-10T11:00:58+00:00",
+      "source": "Portal",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 10560,
+          "buy_price": 8800
+        },
+        "Foodstuffs": {
+          "stock_mt": 239,
+          "reserve_mt": 0,
+          "sell_price": 1380,
+          "buy_price": 1150
+        },
+        "Natural Materials": {
+          "stock_mt": 30000,
+          "reserve_mt": 0,
+          "sell_price": 30,
+          "buy_price": 25
+        },
+        "Fuel Ore": {
+          "stock_mt": 30000,
+          "reserve_mt": 0,
+          "sell_price": 65,
+          "buy_price": 54
+        },
+        "Consumer Goods": {
+          "stock_mt": 362,
+          "reserve_mt": 10,
+          "sell_price": 10645,
+          "buy_price": 8871
+        },
+        "Fabricated Material": {
+          "stock_mt": 1509,
+          "reserve_mt": 0,
+          "sell_price": 314,
+          "buy_price": 261
+        },
+        "Refined Fuel": {
+          "stock_mt": 3121,
+          "reserve_mt": 0,
+          "sell_price": 341,
+          "buy_price": 284
+        }
+      }
+    }
+  ]
+}

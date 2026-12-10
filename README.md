@@ -153,9 +153,11 @@ for route planning when no live market exists; they need a manually entered
 trip time or distance and verified ship speed. Where the API
 explicitly has no readable market response, the catalog preserves any last-good
 values as `stale` (not used for current trade calculations) or records the
-location as having no public market data. Such settlements may be private or
-temporarily inaccessible; the API does not identify which, and their absence is
-not by itself a refresh failure. The condition is also reported during refresh.
+location as having no public market data. An HTTP 403 for one territory is
+reported as unavailable while the refresh continues; any last-good values are
+preserved as stale. Such settlements may be private or temporarily inaccessible;
+the API does not identify which, and their absence is not by itself a refresh
+failure. The condition is also reported during refresh.
 
 ### Browser planner and ship settings
 
@@ -180,15 +182,30 @@ the planner cannot apply a cash cap and flags those recommendations. Screenshot
 balances and lock flags can be stale because their capture times are not
 available. Fuel cost is deducted only when fuel burn rates, route time, and an
 optional user-entered fuel price are all known; rankings otherwise show profit
-after known costs and mark fuel cost unknown. The resource route explorer lets
+after known costs and mark fuel cost unknown. Rented-asset routes remain
+visible when a rental rate or trip time is missing; the unknown rental is not
+deducted from profit after known costs. The resource route explorer lets
 players select a commodity and see its profitable origin-destination trades
 under the same cargo, investment, credit, rental, and fuel settings. The trip
 planner's destination can be set to **Any destination** to list profitable
-trades from the selected origin. Ship and cargo-container selection and their
+trades from the selected origin; choosing a specific destination lists all
+profitable commodities for that city pair. Ship and ARJ selection and their
 owned/rented states are configured once in the shared Fleet & cargo setup
-panel, along with passenger-container count and rental. Cargo and passenger
-containers share the selected ship's total container limit. The passenger
-analyzer inherits the selected ship and uses its configured passenger capacity.
+panel, along with ship performance, rental rates, and ARJ counts. Cargo,
+passenger, aft-loading, top-loading, auxiliary-fuel, and munitions ARJs share
+the selected ship's total bay limit. The passenger analyzer inherits the
+selected ship and its configured passenger capacity. The fleet panel shows
+source-backed cargo compatibility: aft-loading ARJs carry any commodity except
+Refined Fuel (17 MT each), and top-loading ARJs carry only Rare/Precious,
+Natural Materials, or Fuel Ore (24 MT each). The app does not assume an
+unrestricted generic Cargo ARJ payload. The W-6's Bay 0 selector chooses
+either 7 MT cargo stowage or 6 internal passenger seats; the unused fit is
+excluded from capacity and passenger calculations.
+The quick mission configurator is collapsible and offers one-click maximum-role allocations and
+target-based mixed/custom previews. Applying a plan is explicit; impossible
+slot requirements are rejected before changing the fleet. Named build profiles
+and mission allocations are saved in browser storage and can be reused for the
+same ship/build. Route locations and unknown costs remain user-entered.
 Its destination can also be set to **Any destination** to list profitable routes
 from the selected origin. In the City Catalog, locations with no public market
 data are grouped in a collapsed dropdown; they remain selectable for route
@@ -197,14 +214,23 @@ analyzer, deal rankings, resource route explorer, and city catalog can each be c
 their open/closed choices are saved in the current browser. No live API access
 or credentials are required by the website.
 
+The fleet setup also lists the six supplied ARJ container specifications:
+unspecified generic cargo; aft-loading (17 MT, excluding Refined Fuel);
+top-loading (24 MT of Rare/Precious, Natural Materials, or Fuel Ore); passenger (up to 20
+people at 102.5 kg statistical weight each, including carry-on baggage);
+auxiliary fuel (about 17,000 kg of refined Iagreous fuel, consuming about 1 kg
+per day for containment and beacon); and munitions (up to 8 Longarm missiles).
+Passenger capacity per ARJ defaults to 20 and can be configured from 0 to 20.
+
 The Passenger transport analyzer uses the public Portal Ticketing FROM/TO
 matrix for non-stop fares and route passenger demand; the collector records
 both for each origin-destination pair. Expected passengers are
 capped by demand, configured ship capacity, passenger containers, and an
 optional boarding/group limit. The game may board fewer passengers based on
 reputation and group-size rules. Passenger-container slots, seats, and rental
-rates are configurable per vehicle; unverified values are left blank rather
-than inferred from cargo-container bays. The W-6's published specification
+rates are configurable per vehicle; unverified ship capacity and passenger-
+container slot counts are left blank rather than inferred from cargo-container
+bays. Each passenger ARJ holds up to 20 passengers. The W-6's published specification
 lists six passengers in Bay 0 instead of cargo. Passenger payload (including
 container mass), vehicle/container rental, fuel, per-passenger fees, alliance
 tax, and other route costs are included only when known. Blank costs or payload
@@ -217,18 +243,23 @@ are retained for 30 days (up to 744 observations per city); screenshot OCR is
 not treated as dated history. New deployments begin accumulating this history
 from their first successful refresh. The commodity selector lists captured
 city commodities even before trend history is published; trend plots require
-live-market observations from scheduled refreshes.
+live-market observations from scheduled refreshes. A compact Market tendencies
+bar compares average commodity sell/buy price changes between the latest two
+saved live-market observations; it appears once hourly snapshots have
+accumulated.
 
 The desktop refresh creates `data/ship_performance.csv` with each ship's cargo
 configuration, source-backed wiki stats, editable passenger capacity and
 passenger-container slots/seats/rental fields, and performance settings. The
-supported ship profiles have total container limits of 6 (E-10 Saint), 6
-(E-11 Saint), 0 (P-13 Prowler), 3 (W-6 Manx), 1 (A-4 Wanderer), and 4 (T-19
-Stratomaster); cargo and passenger containers draw from the same limit. The
-T-19's four-container profile matches its four avionics bays. The W-6 profile
-includes six built-in passenger seats; the published specification says Bay 0
-can hold either 7 MT of stowage or 6 passengers. Other passenger capacities,
-passenger-container slots, and seats per container remain blank unless verified.
+supported ship profiles have total ARJ bay limits of 6 (E-10 Saint), 6
+(E-11 Saint), 0 (P-13 Prowler), 3 (W-6 Manx), 1 (A-4 Wanderer), and 1 (T-19
+Stratomaster); cargo and passenger ARJs draw from the same limit. The T-19's
+ARJ specification lists one bay; its four avionics bays are not cargo bays.
+The W-6 profile includes six built-in passenger seats when Bay 0 is fitted for
+passengers; the published specification says Bay 0 can hold either 7 MT of
+stowage or 6 passengers. Other ship passenger capacities
+and passenger-container slots remain blank unless verified. Passenger ARJ
+capacity is 20 per container.
 The W-6's published 539 m/s cruise speed at 15 km is converted to 32.34 km/min;
 other ship speeds remain blank until verified. Enter verified values for
 cruise speed (km/min), empty fuel burn (units/minute),
@@ -250,8 +281,9 @@ To publish the browser app with branch-based Pages, publish the repository root;
 the root `index.html` forwards visitors to `docs/`. Alternatively, set
 **Repository Settings → Pages → Build and deployment → Source** to **GitHub
 Actions** to publish the `docs/` artifact directly. The included workflow
-publishes `docs/` on pushes to `main` or `master` and runs a public-data refresh
-hourly. The scheduled job installs Tesseract and the Python requirements,
+publishes `docs/` on pushes to `main`, `master`, or `new-new-main` and runs a
+public-data refresh hourly on the default branch. The scheduled job installs
+Tesseract and the Python requirements,
 refreshes Portal/Deois/Market data and local screenshot OCR, commits the
 generated CSV/JSON catalogs when they change, then deploys the updated page.
 Refresh requests retry transient network and server errors with bounded
@@ -284,7 +316,7 @@ allows no purchases.
 | **Cities** | All city commodity rows + recognized Totals summary table |
 | **EasyDock** | EasyDock commodity rows |
 | **Opportunities** | Every profitable A→B route, graded A–D, with ROI colour |
-| **Top 10 Deals** | Highest trip-profit deals for the selected cargo capacity |
+| **Top 10 Deals** | Highest trip-profit deals within commodity-compatible cargo capacity |
 | **From CityName** | *(City mode only)* Opportunities originating from your city |
 | **Trade Routes CityName** | *(Route mode only)* Multi-hop routes ordered by total profit |
 | **MACRO** | Province-wide summary: top cities, best sellers/buyers per commodity |
@@ -351,9 +383,13 @@ At the bottom of the **Cities** sheet a summary table shows, per city:
 | Ship | Base MT | Max containers | Container MT | Max capacity | Cargo bays | Avionics bays |
 |------|---------|---------------|--------------|-------------|------------|---------------|
 | A-4 Wanderer | 1 | 1 | 17 | 18 MT | 1 | 2 |
-| T-19 Stratomaster | 1 | 4 | 17 | 69 MT | 1 | 4 |
+| T-19 Stratomaster | 1 | 1 | 17 | 18 MT | 1 | 4 |
 
 Capacity formula: `Base MT + (containers carried × 17 MT)`
+
+This table and formula describe the legacy desktop workbook's single-size
+container model. The browser planner uses the documented aft/top-loading ARJ
+types and their commodity restrictions.
 
 ---
 

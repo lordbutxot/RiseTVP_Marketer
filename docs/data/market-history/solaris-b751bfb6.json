@@ -1,0 +1,53 @@
+{
+  "city_name": "Solaris",
+  "observations": [
+    {
+      "fetched_at": "2026-12-10T11:00:58+00:00",
+      "source": "Portal",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 8448,
+          "buy_price": 7040
+        },
+        "Foodstuffs": {
+          "stock_mt": 355,
+          "reserve_mt": 1000,
+          "sell_price": 1007,
+          "buy_price": 839
+        },
+        "Natural Materials": {
+          "stock_mt": 12631,
+          "reserve_mt": 1000,
+          "sell_price": 26,
+          "buy_price": 22
+        },
+        "Fuel Ore": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 74,
+          "buy_price": 62
+        },
+        "Consumer Goods": {
+          "stock_mt": 0,
+          "reserve_mt": 25,
+          "sell_price": 13158,
+          "buy_price": 10965
+        },
+        "Fabricated Material": {
+          "stock_mt": 52,
+          "reserve_mt": 1000,
+          "sell_price": 314,
+          "buy_price": 261
+        },
+        "Refined Fuel": {
+          "stock_mt": 1750,
+          "reserve_mt": 1000,
+          "sell_price": 287,
+          "buy_price": 239
+        }
+      }
+    }
+  ]
+}

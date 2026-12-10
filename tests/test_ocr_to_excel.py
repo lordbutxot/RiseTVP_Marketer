@@ -15,10 +15,10 @@ class TradeCalculationTests(unittest.TestCase):
             "Jelsos",
         )
 
-    def test_t19_uses_its_four_avionics_bays_for_container_slots(self):
+    def test_t19_uses_its_single_arj_bay_for_container_slots(self):
         ship = trade.SHIPS["ONLY AIR"]["T-19 Stratomaster"]
 
-        self.assertEqual(ship["max_containers"], 4)
+        self.assertEqual(ship["max_containers"], 1)
         self.assertEqual(ship["wiki_avionics_bays"], 4)
 
     def test_w6_passenger_capacity_matches_published_vehicle_stats(self):

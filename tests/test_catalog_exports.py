@@ -233,6 +233,22 @@ class PublicCatalogExportTests(unittest.TestCase):
             snapshot["passenger_demand_fetched_at"], snapshot["generated_at"]
         )
         self.assertTrue(test_city["history_key"])
+        self.assertEqual(
+            snapshot["arj_container_types"],
+            list(catalog_exports.ARJ_CONTAINER_TYPES),
+        )
+        arj_types = {
+            item["name"]: item for item in snapshot["arj_container_types"]
+        }
+        self.assertIsNone(arj_types["Cargo"]["trade_capacity_mt"])
+        self.assertEqual(
+            arj_types["Aft-loading"]["excluded_commodities"],
+            ["Refined Fuel"],
+        )
+        self.assertEqual(
+            arj_types["Top-loading"]["allowed_commodities"],
+            ["Rare/Precious", "Natural Materials", "Fuel Ore"],
+        )
 
     def test_market_history_appends_and_expires_old_observations(self):
         market = {
@@ -393,7 +409,7 @@ class PublicCatalogExportTests(unittest.TestCase):
         ship_models = {
             "T-19 Stratomaster": {
                 "cargo_base": 1,
-                "max_containers": 4,
+                "max_containers": 1,
                 "container_mt": 17,
                 "wiki_cargo_bays": 1,
                 "wiki_avionics_bays": 4,
@@ -424,7 +440,7 @@ class PublicCatalogExportTests(unittest.TestCase):
 
             rows = catalog_exports._ship_performance_rows(performance_path, ship_models)
 
-            self.assertEqual(rows[0]["max_containers"], 4)
+            self.assertEqual(rows[0]["max_containers"], 1)
             self.assertEqual(rows[0]["fuel_burn_empty_per_min"], "2")
             self.assertAlmostEqual(
                 float(rows[0]["cruise_speed_km_per_min"]),
@@ -503,6 +519,7 @@ class PublicCatalogExportTests(unittest.TestCase):
                 "max_containers": 3,
                 "container_mt": 17,
                 "passenger_capacity": 6,
+                "passenger_container_capacity": 20,
             }
         }
 
@@ -514,6 +531,7 @@ class PublicCatalogExportTests(unittest.TestCase):
 
         self.assertEqual(rows[0]["passenger_capacity"], 6)
         self.assertEqual(rows[0]["max_passenger_containers"], "")
+        self.assertEqual(rows[0]["passenger_container_capacity"], 20)
 
 
 if __name__ == "__main__":

@@ -270,6 +270,41 @@ class PublicSourceParserTests(unittest.TestCase):
 
         self.assertEqual([market["city_name"] for market in markets], ["Freedom"])
 
+    def test_portal_forbidden_settlement_is_reported_as_unavailable(self):
+        forbidden = HTTPError(
+            "https://portal.example/market", 403, "forbidden", None, None
+        )
+        response = {
+            "DataPacket": {
+                "territoryName": "Freedom",
+                "grain": 1,
+            }
+        }
+        boundaries = [
+            {"territory_id": 29, "name": "Deois"},
+            {"territory_id": 67, "name": "Freedom"},
+        ]
+        with patch(
+            "online_sources._request_bytes",
+            side_effect=[forbidden, json.dumps(response).encode("utf-8")],
+        ):
+            with self.assertWarnsRegex(RuntimeWarning, "HTTP 403.*Deois"):
+                markets, unavailable = online_sources._fetch_portal_market_data(
+                    boundaries
+                )
+
+        self.assertEqual([market["city_name"] for market in markets], ["Freedom"])
+        self.assertEqual(
+            unavailable,
+            [
+                {
+                    "territory_id": 29,
+                    "city_name": "Deois",
+                    "error": "Portal denied market data (HTTP 403) for Deois.",
+                }
+            ],
+        )
+
     def test_contract_type_labels_known_public_offers(self):
         contracts = online_sources.parse_portal_contracts([
             {

@@ -1,0 +1,53 @@
+{
+  "city_name": "Deois",
+  "observations": [
+    {
+      "fetched_at": "2026-12-10T11:00:58+00:00",
+      "source": "Deois",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 30000,
+          "reserve_mt": 0,
+          "sell_price": 6350,
+          "buy_price": null
+        },
+        "Foodstuffs": {
+          "stock_mt": 1736,
+          "reserve_mt": 1133,
+          "sell_price": 1081,
+          "buy_price": 901
+        },
+        "Natural Materials": {
+          "stock_mt": 30000,
+          "reserve_mt": 0,
+          "sell_price": 36,
+          "buy_price": null
+        },
+        "Fuel Ore": {
+          "stock_mt": 734,
+          "reserve_mt": 0,
+          "sell_price": 93,
+          "buy_price": 77
+        },
+        "Consumer Goods": {
+          "stock_mt": 5494,
+          "reserve_mt": 977,
+          "sell_price": 9948,
+          "buy_price": 8290
+        },
+        "Fabricated Material": {
+          "stock_mt": 30000,
+          "reserve_mt": 0,
+          "sell_price": 203,
+          "buy_price": null
+        },
+        "Refined Fuel": {
+          "stock_mt": 4109,
+          "reserve_mt": 12,
+          "sell_price": 358,
+          "buy_price": 298
+        }
+      }
+    }
+  ]
+}

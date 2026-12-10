@@ -1931,7 +1931,8 @@
           "buy_price": 298,
           "maximum_mt": 30000
         }
-      ]
+      ],
+      "history_key": "deois-3c9e8bea"
     },
     {
       "city_name": "Alphaville",
@@ -1996,7 +1997,8 @@
           "buy_price": 50,
           "maximum_mt": 300000
         }
-      ]
+      ],
+      "history_key": "alphaville-d2ca324a"
     },
     {
       "city_name": "Kansas",
@@ -2061,7 +2063,8 @@
           "buy_price": 75,
           "maximum_mt": 100000
         }
-      ]
+      ],
+      "history_key": "kansas-37aa0225"
     },
     {
       "city_name": "Arcridge",
@@ -2126,7 +2129,8 @@
           "buy_price": 348,
           "maximum_mt": 4
         }
-      ]
+      ],
+      "history_key": "arcridge-68e7b850"
     },
     {
       "city_name": "Deadwood",
@@ -2191,7 +2195,8 @@
           "buy_price": 100,
           "maximum_mt": 30000
         }
-      ]
+      ],
+      "history_key": "deadwood-7e1e6f38"
     },
     {
       "city_name": "Ederar Outpost",
@@ -2256,7 +2261,8 @@
           "buy_price": 279,
           "maximum_mt": 3
         }
-      ]
+      ],
+      "history_key": "ederar-outpost-1f28fbf5"
     },
     {
       "city_name": "Outer D",
@@ -2321,7 +2327,8 @@
           "buy_price": 150,
           "maximum_mt": 150000
         }
-      ]
+      ],
+      "history_key": "outer-d-ba6489f9"
     },
     {
       "city_name": "Bethleham",
@@ -2386,7 +2393,8 @@
           "buy_price": 150,
           "maximum_mt": 25000
         }
-      ]
+      ],
+      "history_key": "bethleham-2aedb61f"
     },
     {
       "city_name": "3M Comstock",
@@ -2451,7 +2459,8 @@
           "buy_price": 200,
           "maximum_mt": 50000
         }
-      ]
+      ],
+      "history_key": "3m-comstock-3d9e6c31"
     },
     {
       "city_name": "Freedom",
@@ -2516,7 +2525,8 @@
           "buy_price": 150,
           "maximum_mt": 30000
         }
-      ]
+      ],
+      "history_key": "freedom-13b1f7ec"
     },
     {
       "city_name": "Vega Point",
@@ -2581,7 +2591,8 @@
           "buy_price": 285,
           "maximum_mt": 1
         }
-      ]
+      ],
+      "history_key": "vega-point-318656f6"
     },
     {
       "city_name": "Lancaster",
@@ -2646,7 +2657,8 @@
           "buy_price": 250,
           "maximum_mt": 300000
         }
-      ]
+      ],
+      "history_key": "lancaster-ce979b57"
     },
     {
       "city_name": "Trinity",
@@ -2711,7 +2723,8 @@
           "buy_price": 300,
           "maximum_mt": 5000
         }
-      ]
+      ],
+      "history_key": "trinity-934a11e6"
     },
     {
       "city_name": "Sharney",
@@ -2776,7 +2789,8 @@
           "buy_price": 284,
           "maximum_mt": 30000
         }
-      ]
+      ],
+      "history_key": "sharney-8fbc980d"
     },
     {
       "city_name": "Gettysburg",
@@ -2841,7 +2855,8 @@
           "buy_price": 400,
           "maximum_mt": 30000
         }
-      ]
+      ],
+      "history_key": "gettysburg-265e5159"
     },
     {
       "city_name": "Solaris",
@@ -2906,7 +2921,8 @@
           "buy_price": 239,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "solaris-b751bfb6"
     },
     {
       "city_name": "Sharney ORE",
@@ -2971,7 +2987,8 @@
           "buy_price": 348,
           "maximum_mt": 30000
         }
-      ]
+      ],
+      "history_key": "sharney-ore-28ac1591"
     },
     {
       "city_name": "Erie",
@@ -3036,7 +3053,8 @@
           "buy_price": 200,
           "maximum_mt": 30000
         }
-      ]
+      ],
+      "history_key": "erie-6bba25a5"
     },
     {
       "city_name": "Terrazul",
@@ -3101,7 +3119,8 @@
           "buy_price": 219,
           "maximum_mt": 30000
         }
-      ]
+      ],
+      "history_key": "terrazul-f926d826"
     },
     {
       "city_name": "Pimlico",
@@ -3166,7 +3185,8 @@
           "buy_price": 348,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "pimlico-28a5ed44"
     },
     {
       "city_name": "Praxis Outpost",
@@ -3231,7 +3251,8 @@
           "buy_price": 348,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "praxis-outpost-189b43e0"
     },
     {
       "city_name": "Soviet Union",
@@ -3296,7 +3317,8 @@
           "buy_price": 297,
           "maximum_mt": 30000
         }
-      ]
+      ],
+      "history_key": "soviet-union-95c078ce"
     },
     {
       "city_name": "SharneyDubs AGRI",
@@ -3361,7 +3383,8 @@
           "buy_price": 348,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "sharneydubs-agri-ff265f04"
     },
     {
       "city_name": "Sandpoint Station",
@@ -3426,7 +3449,8 @@
           "buy_price": 348,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "sandpoint-station-6a075907"
     },
     {
       "city_name": "Cedar Junction",
@@ -3491,7 +3515,8 @@
           "buy_price": 279,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "cedar-junction-19bb9829"
     },
     {
       "city_name": "TTG Ion Legacy",
@@ -3556,7 +3581,8 @@
           "buy_price": 223,
           "maximum_mt": 17
         }
-      ]
+      ],
+      "history_key": "ttg-ion-legacy-bac7d99f"
     },
     {
       "city_name": "Stratford",
@@ -3621,7 +3647,8 @@
           "buy_price": 279,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "stratford-72d64f0f"
     },
     {
       "city_name": "Cape Wyndmid",
@@ -3686,7 +3713,8 @@
           "buy_price": 279,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "cape-wyndmid-51d35a03"
     },
     {
       "city_name": "SHARNEYDUBS OUTLET STORE",
@@ -3751,7 +3779,8 @@
           "buy_price": 348,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "sharneydubs-outlet-store-5a2315c8"
     },
     {
       "city_name": "Mina",
@@ -3816,7 +3845,8 @@
           "buy_price": 279,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "mina-9bb840df"
     },
     {
       "city_name": "Jelsos",
@@ -3881,7 +3911,8 @@
           "buy_price": 279,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "jelsos-aad7543c"
     },
     {
       "city_name": "Orion's Crest",
@@ -3946,7 +3977,8 @@
           "buy_price": 279,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "orion-s-crest-b7c7b739"
     },
     {
       "city_name": "Chojeir Military Base",
@@ -4011,7 +4043,8 @@
           "buy_price": 212,
           "maximum_mt": 0
         }
-      ]
+      ],
+      "history_key": "chojeir-military-base-7f5492c2"
     },
     {
       "city_name": "Christmas Town",
@@ -4076,7 +4109,8 @@
           "buy_price": 213,
           "maximum_mt": 1000
         }
-      ]
+      ],
+      "history_key": "christmas-town-30eb588a"
     },
     {
       "city_name": "TTG Null",
@@ -4141,7 +4175,8 @@
           "buy_price": 217,
           "maximum_mt": 269
         }
-      ]
+      ],
+      "history_key": "ttg-null-ba16515f"
     }
   ],
   "stale_markets": [],
@@ -5717,6 +5752,53 @@
       "time_to_finish_days": 14
     }
   ],
+  "arj_container_types": [
+    {
+      "name": "Cargo",
+      "capacity": "Configuration-specific",
+      "detail": "No unrestricted generic Cargo ARJ payload is specified; use the documented loading types below.",
+      "trade_capacity_mt": null,
+      "allowed_commodities": [],
+      "excluded_commodities": []
+    },
+    {
+      "name": "Aft-loading",
+      "capacity": "17 MT",
+      "detail": "Any commodity except Refined Fuel.",
+      "trade_capacity_mt": 17,
+      "allowed_commodities": [],
+      "excluded_commodities": [
+        "Refined Fuel"
+      ]
+    },
+    {
+      "name": "Top-loading",
+      "capacity": "24 MT",
+      "detail": "Rare/Precious, Natural Materials, or Fuel Ore only.",
+      "trade_capacity_mt": 24,
+      "allowed_commodities": [
+        "Rare/Precious",
+        "Natural Materials",
+        "Fuel Ore"
+      ],
+      "excluded_commodities": []
+    },
+    {
+      "name": "Passenger",
+      "capacity": "20 passengers maximum",
+      "detail": "102.5 kg statistical weight per passenger, including carry-on baggage."
+    },
+    {
+      "name": "Auxiliary Fuel",
+      "capacity": "Approximately 17,000 kg",
+      "detail": "Refined Iagreous fuel; containment and warning beacon burn about 1 kg per day."
+    },
+    {
+      "name": "Munitions",
+      "capacity": "Up to 8 Longarm missiles",
+      "detail": "Ordnance storage."
+    }
+  ],
   "ship_performance": [
     {
       "ship": "E-10 Saint",
@@ -5725,7 +5807,7 @@
       "container_mt": 17,
       "passenger_capacity": "",
       "max_passenger_containers": "",
-      "passenger_container_capacity": "",
+      "passenger_container_capacity": 20,
       "passenger_container_rental_cost_per_day": "",
       "cruise_speed_km_per_min": "",
       "fuel_burn_empty_per_min": "",
@@ -5749,7 +5831,7 @@
       "container_mt": 17,
       "passenger_capacity": "",
       "max_passenger_containers": "",
-      "passenger_container_capacity": "",
+      "passenger_container_capacity": 20,
       "passenger_container_rental_cost_per_day": "",
       "cruise_speed_km_per_min": "",
       "fuel_burn_empty_per_min": "",
@@ -5773,7 +5855,7 @@
       "container_mt": 17,
       "passenger_capacity": "",
       "max_passenger_containers": "",
-      "passenger_container_capacity": "",
+      "passenger_container_capacity": 20,
       "passenger_container_rental_cost_per_day": "",
       "cruise_speed_km_per_min": "",
       "fuel_burn_empty_per_min": "",
@@ -5797,7 +5879,7 @@
       "container_mt": 17,
       "passenger_capacity": 6,
       "max_passenger_containers": "",
-      "passenger_container_capacity": "",
+      "passenger_container_capacity": 20,
       "passenger_container_rental_cost_per_day": "",
       "cruise_speed_km_per_min": "32.34",
       "fuel_burn_empty_per_min": "",
@@ -5821,7 +5903,7 @@
       "container_mt": 17,
       "passenger_capacity": "",
       "max_passenger_containers": "",
-      "passenger_container_capacity": "",
+      "passenger_container_capacity": 20,
       "passenger_container_rental_cost_per_day": "",
       "cruise_speed_km_per_min": "",
       "fuel_burn_empty_per_min": "",
@@ -5841,11 +5923,11 @@
     {
       "ship": "T-19 Stratomaster",
       "base_cargo_mt": 1,
-      "max_containers": 4,
+      "max_containers": 1,
       "container_mt": 17,
       "passenger_capacity": "",
       "max_passenger_containers": "",
-      "passenger_container_capacity": "",
+      "passenger_container_capacity": 20,
       "passenger_container_rental_cost_per_day": "",
       "cruise_speed_km_per_min": "",
       "fuel_burn_empty_per_min": "",
