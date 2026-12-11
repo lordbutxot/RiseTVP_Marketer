@@ -1,15 +1,15 @@
-fetched_at,scope,commodity,value_cr_per_mt,change,open_interest_mt,settlement_cr,unrealized_cr
-2026-12-10T20:51:28+00:00,Local,Rare/Precious,5717,,43,245831,-210571
-2026-12-10T20:51:28+00:00,Local,Foodstuffs,796,,97,77212,-6462
-2026-12-10T20:51:28+00:00,Local,Natural Materials,20,,146,2920,26
-2026-12-10T20:51:28+00:00,Local,Fuel Ore,49,,50,2450,510
-2026-12-10T20:51:28+00:00,Local,Consumer Goods,7562,0.07%,4010,30303570,-7941190
-2026-12-10T20:51:28+00:00,Local,Fabricated Material,182,,147,26754,4706
-2026-12-10T20:51:28+00:00,Local,Refined Fuel,223,,1321,294583,-132055
-2026-12-10T20:51:28+00:00,Offworld,Rare/Precious,8532,2.02%,1,8363,-4654
-2026-12-10T20:51:28+00:00,Offworld,Foodstuffs,1050,0.48%,123,128535,3619
-2026-12-10T20:51:28+00:00,Offworld,Natural Materials,28,,100,2800,100
-2026-12-10T20:51:28+00:00,Offworld,Fuel Ore,75,,0,,
-2026-12-10T20:51:28+00:00,Offworld,Consumer Goods,14334,0.28%,0,,
-2026-12-10T20:51:28+00:00,Offworld,Fabricated Material,237,,155,36735,3015
-2026-12-10T20:51:28+00:00,Offworld,Refined Fuel,335,,551,184585,-116001
+fetched_at,scope,commodity,value_cr_per_mt,change,change_cr_per_mt,change_percent,close_date,open_interest_mt,settlement_cr,unrealized_cr
+2026-12-11T14:13:47.8627874Z,Local,Rare/Precious,5719,0.03%,2,0.03,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Local,Foodstuffs,797,0.13%,1,0.13,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Local,Natural Materials,20,0.0%,0,0,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Local,Fuel Ore,48,-2.04%,-1,-2.04,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Local,Consumer Goods,7573,0.15%,11,0.15,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Local,Fabricated Material,182,0.0%,0,0,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Local,Refined Fuel,223,0.0%,0,0,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Offworld,Rare/Precious,8085,-5.24%,-447,-5.24,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Offworld,Foodstuffs,1053,0.29%,3,0.29,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Offworld,Natural Materials,27,-3.57%,-1,-3.57,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Offworld,Fuel Ore,75,0.0%,0,0,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Offworld,Consumer Goods,14005,-2.3%,-329,-2.3,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Offworld,Fabricated Material,231,-2.53%,-6,-2.53,2026-12-11T00:00:00Z,,,
+2026-12-11T14:13:47.8627874Z,Offworld,Refined Fuel,334,-0.3%,-1,-0.3,2026-12-11T00:00:00Z,,,

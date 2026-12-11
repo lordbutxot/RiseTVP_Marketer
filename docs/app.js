@@ -1524,12 +1524,15 @@ function getTrade(source, destination, investmentAmount) {
     }
     const available = Math.max(
       0,
-      (numeric(sourceItem.quantity_mt) || 0) - (numeric(sourceItem.reserve_mt) || 0),
+      numeric(sourceItem.sell_capacity_mt) ??
+        (numeric(sourceItem.quantity_mt) || 0) -
+          (numeric(sourceItem.reserve_mt) || 0),
     );
     const destinationCapacity = Math.max(
       0,
-      (numeric(destinationItem.maximum_mt) || 0) -
-        (numeric(destinationItem.quantity_mt) || 0),
+      numeric(destinationItem.buy_capacity_mt) ??
+        (numeric(destinationItem.maximum_mt) || 0) -
+          (numeric(destinationItem.quantity_mt) || 0),
     );
     const affordableQuantity =
       investmentAmount === null
@@ -2908,8 +2911,15 @@ function showCityDetails(cityName) {
   body.replaceChildren();
 
   if (liveMarkets.length) {
+    const source = liveMarkets[0].source;
+    const sourceLabel =
+      source === "Economy API"
+        ? "Live public economy market"
+        : source === "Deois"
+          ? "Live Deois market"
+          : "Live Portal market";
     renderCitySourceRows(
-      liveMarkets[0].source === "Deois" ? "Live Deois market" : "Live Portal market",
+      sourceLabel,
       liveMarkets,
       [],
     );

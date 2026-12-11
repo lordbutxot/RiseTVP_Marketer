@@ -1,13 +1,160 @@
 import json
 import io
+import os
+import tempfile
 import unittest
 from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 
+import catalog_exports
 import online_sources
 
 
 class PublicSourceParserTests(unittest.TestCase):
+    def test_public_economy_snapshot_maps_markets_routes_indices_and_sites(self):
+        commodities = [
+            {
+                "code": code,
+                "stockMt": 100,
+                "reserveMt": 10,
+                "maximumMt": 200,
+                "playerBuysAtCrPerMt": 20,
+                "playerCanBuyMt": 90.8 if code == "A" else 90,
+                "playerSellsAtCrPerMt": 15,
+                "playerCanSellMt": 40.3 if code == "A" else 40,
+            }
+            for code in "ABCDEFG"
+        ]
+        payload = {
+            "schemaVersion": 1,
+            "asOfUtc": "2026-12-11T09:00:00Z",
+            "directoryAndOffersAsOfUtc": "2026-12-11T08:59:30Z",
+            "passengerRoutesAsOfUtc": "2026-12-11T08:59:00Z",
+            "locations": [
+                {
+                    "id": "territory:29",
+                    "name": "Deois",
+                    "airportCodes": ["VDEO", "VDE1"],
+                    "centerLatitude": -4.13,
+                    "centerLongitude": -26.14,
+                    "sites": [
+                        {
+                            "name": "Industrial",
+                            "apn": "APN35573139",
+                            "latitude": -4.132,
+                            "longitude": -26.136,
+                            "uplinkActive": True,
+                        }
+                    ],
+                    "market": {
+                        "cashCr": 500000,
+                        "storageCapacityMt": 30000,
+                        "commodities": commodities,
+                    },
+                },
+                {
+                    "id": "dock:0",
+                    "name": "Deois Dock",
+                    "code": "D0",
+                    "sites": [],
+                    "center": None,
+                    "market": {
+                        "cashCr": 1000,
+                        "storageCapacityMt": 500,
+                        "commodities": commodities,
+                    },
+                },
+            ],
+            "passengerRoutes": [
+                {
+                    "originId": "territory:29",
+                    "destinationId": "dock:0",
+                    "waitingPassengers": 7,
+                    "averageFareCrPerPassenger": 125,
+                }
+            ],
+            "contractOffers": [
+                {
+                    "id": 8,
+                    "createdAtUtc": "2026-12-11T08:00:00Z",
+                    "expiresAtUtc": "2026-12-12T00:00:00Z",
+                    "destinationId": "dock:0",
+                    "loadType": 10,
+                    "loadName": "Prisoners",
+                    "totalUnitsRequired": 1200,
+                    "loadLimitPerContract": 120,
+                    "rewardCrPerUnit": 500,
+                    "taxableRewardCrPerUnit": 500,
+                    "payOnCompletion": False,
+                    "timeToFinishAfterStartDays": 5,
+                }
+            ],
+            "marketIndices": [
+                {
+                    "region": "Vieneo",
+                    "code": "A",
+                    "closeDateUtc": "2026-12-10",
+                    "priceCrPerMt": 100,
+                    "changeCrPerMt": -5,
+                    "changePercent": -4.8,
+                    "openInterestMt": 50,
+                    "settlementCr": 5000,
+                    "unrealizedCr": -100,
+                }
+            ],
+        }
+
+        sources = online_sources.parse_public_economy_snapshot(payload)
+
+        self.assertEqual(len(sources["portal_markets"]), 2)
+        deois = sources["portal_markets"][0]
+        self.assertEqual(deois["territory_id"], "territory:29")
+        self.assertEqual(deois["commodities"][0]["sell_price"], 20)
+        self.assertEqual(deois["commodities"][0]["buy_price"], 15)
+        self.assertEqual(deois["commodities"][0]["sell_capacity_mt"], 90)
+        self.assertEqual(deois["commodities"][0]["buy_capacity_mt"], 40)
+        self.assertEqual(sources["portal_map_features"][1]["properties"]["apn"], "APN35573139")
+        self.assertEqual(sources["passenger_demand"]["passengers"][0][1], 7)
+        self.assertEqual(
+            sources["passenger_demand"]["destination_codes"][0],
+            ["VDEO", "VDE1"],
+        )
+        self.assertEqual(sources["passenger_demand"]["rate_table"][0][1], 125)
+        self.assertEqual(sources["market_rows"][0]["change_cr_per_mt"], -5)
+        self.assertEqual(sources["economy_contract_offers"][0]["id"], 8)
+        self.assertEqual(sources["portal_contracts"][0]["destination"], "Deois Dock")
+        self.assertEqual(sources["portal_contracts"][0]["units_required"], 1200)
+        self.assertEqual(
+            sources["portal_contracts"][0]["taxable_reward_per_unit_cr"], 500
+        )
+        self.assertEqual(sources["market_rows"][0]["close_date"], "2026-12-10")
+
+        with tempfile.TemporaryDirectory() as temporary:
+            snapshot_path = os.path.join(temporary, "docs", "market-data.json")
+            catalog_exports.export_public_catalog(
+                sources,
+                ship_models=None,
+                catalog_dir=os.path.join(temporary, "data"),
+                pages_data_path=snapshot_path,
+            )
+            with open(snapshot_path, encoding="utf-8") as handle:
+                exported = json.load(handle)
+        exported_deois = next(
+            market for market in exported["markets"]
+            if market["city_name"] == "Deois"
+        )
+        self.assertEqual(exported_deois["source"], "Economy API")
+        self.assertEqual(exported_deois["territory_id"], "territory:29")
+        self.assertEqual(exported_deois["storage_capacity_mt"], 30000)
+        self.assertEqual(exported_deois["commodities"][0]["sell_capacity_mt"], 90)
+        self.assertEqual(exported_deois["commodities"][0]["buy_capacity_mt"], 40)
+        self.assertEqual(exported["passenger_routes_as_of"], "2026-12-11T08:59:00Z")
+        self.assertEqual(exported["economy_contract_offers"][0]["id"], 8)
+
+    def test_public_economy_snapshot_rejects_invalid_or_incomplete_markets(self):
+        with self.assertRaisesRegex(ValueError, "schemaVersion 1"):
+            online_sources.parse_public_economy_snapshot({"schemaVersion": 2})
+
     def test_request_retries_transient_network_errors(self):
         with patch(
             "online_sources.urlopen",
@@ -31,6 +178,44 @@ class PublicSourceParserTests(unittest.TestCase):
 
         request.assert_called_once()
         sleep.assert_not_called()
+
+    def test_request_respects_retry_after_on_service_unavailable(self):
+        unavailable = HTTPError(
+            "https://example.com/data",
+            503,
+            "unavailable",
+            {"Retry-After": "12"},
+            None,
+        )
+        with patch(
+            "online_sources.urlopen",
+            side_effect=[unavailable, io.BytesIO(b"ok")],
+        ), patch("online_sources.time.sleep") as sleep:
+            response = online_sources._request_bytes("https://example.com/data")
+
+        self.assertEqual(response, b"ok")
+        sleep.assert_called_once_with(12.0)
+
+    def test_economy_request_sends_etag_and_accepts_not_modified(self):
+        not_modified = HTTPError(
+            online_sources.PUBLIC_ECONOMY_SNAPSHOT_URL,
+            304,
+            "not modified",
+            {"ETag": '"snapshot-v1"'},
+            None,
+        )
+        with patch("online_sources.urlopen", side_effect=not_modified) as request:
+            payload, etag, unchanged = online_sources._request_economy_snapshot(
+                '"snapshot-v0"'
+            )
+
+        self.assertIsNone(payload)
+        self.assertEqual(etag, '"snapshot-v1"')
+        self.assertTrue(unchanged)
+        self.assertEqual(
+            request.call_args.args[0].get_header("If-none-match"),
+            '"snapshot-v0"',
+        )
 
     def test_request_stops_after_bounded_transient_failures(self):
         with patch(
@@ -224,6 +409,11 @@ class PublicSourceParserTests(unittest.TestCase):
 
     def test_ticketing_failure_is_reported_without_breaking_market_refresh(self):
         with patch("online_sources._request_text", return_value=""), patch(
+            "online_sources._request_economy_snapshot",
+            side_effect=HTTPError(
+                online_sources.PUBLIC_ECONOMY_SNAPSHOT_URL, 404, "not found", {}, None
+            ),
+        ), patch(
             "online_sources.parse_deois_html",
             return_value=[],
         ), patch(
@@ -254,6 +444,11 @@ class PublicSourceParserTests(unittest.TestCase):
             "https://portal.example/contracts", 403, "forbidden", None, None
         )
         with patch("online_sources._request_text", return_value=""), patch(
+            "online_sources._request_economy_snapshot",
+            side_effect=HTTPError(
+                online_sources.PUBLIC_ECONOMY_SNAPSHOT_URL, 404, "not found", {}, None
+            ),
+        ), patch(
             "online_sources.parse_deois_html",
             return_value=[],
         ), patch(

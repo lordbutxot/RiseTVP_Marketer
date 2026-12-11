@@ -34,6 +34,9 @@ MARKET_FIELDS = (
     "sell_price",
     "buy_price",
     "maximum_mt",
+    "sell_capacity_mt",
+    "buy_capacity_mt",
+    "storage_capacity_mt",
     "last_error",
 )
 SETTLEMENT_FIELDS = (
@@ -65,6 +68,9 @@ MARKET_INDEX_FIELDS = (
     "commodity",
     "value_cr_per_mt",
     "change",
+    "change_cr_per_mt",
+    "change_percent",
+    "close_date",
     "open_interest_mt",
     "settlement_cr",
     "unrealized_cr",
@@ -400,7 +406,7 @@ def _catalog_market_rows(sources, fetched_at, previous_rows):
     rows = []
     previous_by_id = {}
     for row in previous_rows:
-        if row.get("source") != "Portal" or not row.get("territory_id"):
+        if row.get("source") not in ("Portal", "Economy API") or not row.get("territory_id"):
             continue
         previous_by_id.setdefault(row["territory_id"], []).append(row)
 
@@ -413,7 +419,11 @@ def _catalog_market_rows(sources, fetched_at, previous_rows):
                 {
                     "fetched_at": fetched_at,
                     "last_success_at": fetched_at,
-                    "source": "Portal",
+                    "source": (
+                        "Economy API"
+                        if sources.get("economy_api_snapshot")
+                        else "Portal"
+                    ),
                     "territory_id": territory_id,
                     "settlement": market["city_name"],
                     "commodity": commodity["commodity"],
@@ -424,6 +434,9 @@ def _catalog_market_rows(sources, fetched_at, previous_rows):
                     "sell_price": commodity["sell_price"],
                     "buy_price": commodity["buy_price"],
                     "maximum_mt": commodity["maximum_mt"],
+                    "sell_capacity_mt": commodity.get("sell_capacity_mt", ""),
+                    "buy_capacity_mt": commodity.get("buy_capacity_mt", ""),
+                    "storage_capacity_mt": market.get("storage_capacity_mt", ""),
                     "last_error": "",
                 }
             )
@@ -465,6 +478,9 @@ def _catalog_market_rows(sources, fetched_at, previous_rows):
                         "sell_price": "",
                         "buy_price": "",
                         "maximum_mt": "",
+                        "sell_capacity_mt": "",
+                        "buy_capacity_mt": "",
+                        "storage_capacity_mt": "",
                         "last_error": unavailable["error"],
                     }
                 )
@@ -476,10 +492,11 @@ def _catalog_market_rows(sources, fetched_at, previous_rows):
     for old in previous_rows:
         territory_id = old.get("territory_id", "")
         if (
-            old.get("source") == "Portal"
+            old.get("source") in ("Portal", "Economy API")
             and territory_id
             and territory_id not in live_ids
             and territory_id not in unavailable_ids
+            and not sources.get("economy_api_snapshot")
         ):
             cached = dict(old)
             cached.update({"fetched_at": fetched_at, "status": "not_in_current_map"})
@@ -506,6 +523,9 @@ def _catalog_market_rows(sources, fetched_at, previous_rows):
                 "sell_price": commodity["sell_price"],
                 "buy_price": commodity["buy_price"],
                 "maximum_mt": stock + commodity["buying_mt"],
+                "sell_capacity_mt": "",
+                "buy_capacity_mt": "",
+                "storage_capacity_mt": "",
                 "last_error": "",
             }
         )
@@ -618,13 +638,17 @@ def _group_markets(rows, status):
             key,
             {
                 "city_name": row["settlement"],
-                "territory_id": int(row["territory_id"]) if row["territory_id"] else None,
+                "territory_id": _territory_identifier(row["territory_id"]),
                 "source": row["source"],
                 "status": row["status"],
                 "credit_balance": _as_number(row.get("credit_balance")),
                 "commodities": [],
             },
         )
+        if market.get("storage_capacity_mt") is None:
+            market["storage_capacity_mt"] = _as_number(
+                row.get("storage_capacity_mt")
+            )
         if row["quantity_mt"] == "" and row["status"] == "unavailable":
             continue
         market["commodities"].append(
@@ -635,6 +659,9 @@ def _group_markets(rows, status):
                 "sell_price": _as_number(row["sell_price"]),
                 "buy_price": _as_number(row["buy_price"]),
                 "maximum_mt": _as_number(row["maximum_mt"]),
+                "sell_capacity_mt": _as_number(row.get("sell_capacity_mt")),
+                "buy_capacity_mt": _as_number(row.get("buy_capacity_mt")),
+                "storage_capacity_mt": _as_number(row.get("storage_capacity_mt")),
             }
         )
     return list(grouped.values())
@@ -648,6 +675,15 @@ def _as_number(value):
     except (TypeError, ValueError):
         return value
     return int(number) if number.is_integer() else number
+
+
+def _territory_identifier(value):
+    if value in ("", None):
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return str(value)
 
 
 def _market_history_key(city_name):
@@ -768,16 +804,22 @@ def _append_market_history(history_directory, markets, fetched_at):
     return observation_count
 
 
-def _prefer_portal_markets(markets):
+def _prefer_primary_markets(markets):
     unique = {}
     for market in markets:
         key = " ".join(market["city_name"].split()).casefold()
         existing = unique.get(key)
         if existing is None:
             unique[key] = market
-        elif market["source"] == "Portal" and existing["source"] != "Portal":
+        elif _market_source_priority(market["source"]) < _market_source_priority(
+            existing["source"]
+        ):
             unique[key] = market
     return list(unique.values())
+
+
+def _market_source_priority(source):
+    return {"Economy API": 0, "Portal": 1, "Deois": 2}.get(source, 3)
 
 
 def export_public_catalog(
@@ -788,7 +830,9 @@ def export_public_catalog(
     flight_schedules=None,
     pages_history_dir=None,
 ):
-    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    fetched_at = sources.get("economy_snapshot_as_of") or datetime.now(
+        timezone.utc
+    ).isoformat(timespec="seconds")
     catalog_directory = _absolute_path(catalog_dir)
     os.makedirs(catalog_directory, exist_ok=True)
     snapshot_path = _absolute_path(pages_data_path)
@@ -796,7 +840,14 @@ def export_public_catalog(
 
     market_path = os.path.join(catalog_directory, "market_catalog.csv")
     previous_market_rows = _read_csv(
-        market_path, set(MARKET_FIELDS) - {"credit_balance"}
+        market_path,
+        set(MARKET_FIELDS)
+        - {
+            "credit_balance",
+            "sell_capacity_mt",
+            "buy_capacity_mt",
+            "storage_capacity_mt",
+        },
     )
     market_rows = _catalog_market_rows(sources, fetched_at, previous_market_rows)
     settlement_rows = _settlement_rows(sources, fetched_at, market_rows)
@@ -819,7 +870,9 @@ def export_public_catalog(
             "passenger_demand_fetched_at", ""
         )
     else:
-        passenger_demand_fetched_at = fetched_at
+        passenger_demand_fetched_at = (
+            sources.get("passenger_routes_as_of") or fetched_at
+        )
     settlement_centers = {
         row["settlement"]: {
             "longitude": row["center_longitude"],
@@ -870,7 +923,7 @@ def export_public_catalog(
         ship_performance_rows,
     )
 
-    live_markets = _prefer_portal_markets(_group_markets(market_rows, "live"))
+    live_markets = _prefer_primary_markets(_group_markets(market_rows, "live"))
     stale_markets = _group_markets(market_rows, "stale")
     for market in live_markets + stale_markets:
         market["history_key"] = _market_history_key(market["city_name"])
@@ -912,6 +965,10 @@ def export_public_catalog(
         "passenger_demand": passenger_demand,
         "passenger_demand_error": sources.get("passenger_demand_error", ""),
         "passenger_demand_fetched_at": passenger_demand_fetched_at,
+        "economy_snapshot_as_of": sources.get("economy_snapshot_as_of", ""),
+        "directory_and_offers_as_of": sources.get("directory_and_offers_as_of", ""),
+        "passenger_routes_as_of": sources.get("passenger_routes_as_of", ""),
+        "economy_contract_offers": sources.get("economy_contract_offers", []),
         "arj_container_types": ARJ_CONTAINER_TYPES,
         "ship_performance": ship_performance_rows,
         "flight_schedules": flight_schedules or {},

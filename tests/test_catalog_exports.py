@@ -84,7 +84,7 @@ def _sources(boundaries, live_ids, unavailable_ids=()):
 
 class PublicCatalogExportTests(unittest.TestCase):
     def test_live_portal_market_wins_conflicting_source_data(self):
-        markets = catalog_exports._prefer_portal_markets(
+        markets = catalog_exports._prefer_primary_markets(
             [
                 {
                     "city_name": "  DEOIS ",
@@ -104,7 +104,7 @@ class PublicCatalogExportTests(unittest.TestCase):
         self.assertEqual(markets[0]["credit_balance"], 250000)
 
     def test_non_portal_market_remains_when_no_live_portal_market_exists(self):
-        markets = catalog_exports._prefer_portal_markets(
+        markets = catalog_exports._prefer_primary_markets(
             [{"city_name": "Deois", "source": "Deois"}]
         )
 
@@ -384,8 +384,12 @@ class PublicCatalogExportTests(unittest.TestCase):
 
             refreshed = _sources(
                 boundaries,
-                {1: "Live City", 4: "Deois"},
-                unavailable_ids=[(2, "Cached City"), (3, "New City")],
+                {1: "Live City"},
+                unavailable_ids=[
+                    (2, "Cached City"),
+                    (3, "New City"),
+                    (4, "Deois"),
+                ],
             )
             catalog_exports.export_public_catalog(
                 refreshed,
@@ -440,8 +444,13 @@ class PublicCatalogExportTests(unittest.TestCase):
                 market for market in snapshot["markets"] if market["city_name"] == "Deois"
             ]
             self.assertEqual(len(deois_markets), 1)
-            self.assertEqual(deois_markets[0]["source"], "Portal")
-            self.assertEqual(deois_markets[0]["commodities"][0]["buy_price"], 15)
+            self.assertEqual(deois_markets[0]["source"], "Deois")
+            stale_deois = [
+                market for market in snapshot["stale_markets"]
+                if market["city_name"] == "Deois"
+            ]
+            self.assertEqual(len(stale_deois), 1)
+            self.assertEqual(stale_deois[0]["source"], "Portal")
 
     def test_ship_performance_migrates_legacy_csv_and_exports_wiki_stats(self):
         ship_models = {

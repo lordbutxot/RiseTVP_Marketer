@@ -1,0 +1,53 @@
+{
+  "city_name": "Cutter's Port",
+  "observations": [
+    {
+      "fetched_at": "2026-12-11T14:13:47.8627874Z",
+      "source": "Economy API",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 0
+        },
+        "Foodstuffs": {
+          "stock_mt": 86.17288,
+          "reserve_mt": 50,
+          "sell_price": 851,
+          "buy_price": 709
+        },
+        "Natural Materials": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 0
+        },
+        "Fuel Ore": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 0
+        },
+        "Consumer Goods": {
+          "stock_mt": 0,
+          "reserve_mt": 43,
+          "sell_price": 0,
+          "buy_price": 10789
+        },
+        "Fabricated Material": {
+          "stock_mt": 265.7991,
+          "reserve_mt": 0,
+          "sell_price": 192,
+          "buy_price": 160
+        },
+        "Refined Fuel": {
+          "stock_mt": 36.216362,
+          "reserve_mt": 6,
+          "sell_price": 296,
+          "buy_price": 247
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "city_name": "Easydock",
+  "observations": [
+    {
+      "fetched_at": "2026-12-11T14:13:47.8627874Z",
+      "source": "Economy API",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 6902
+        },
+        "Foodstuffs": {
+          "stock_mt": 25.29408,
+          "reserve_mt": 36,
+          "sell_price": 0,
+          "buy_price": 1156
+        },
+        "Natural Materials": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 23
+        },
+        "Fuel Ore": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 61
+        },
+        "Consumer Goods": {
+          "stock_mt": 28.9428921,
+          "reserve_mt": 31,
+          "sell_price": 0,
+          "buy_price": 8641
+        },
+        "Fabricated Material": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 206
+        },
+        "Refined Fuel": {
+          "stock_mt": 4402.07275,
+          "reserve_mt": 6,
+          "sell_price": 255,
+          "buy_price": 212
+        }
+      }
+    }
+  ]
+}

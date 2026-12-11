@@ -1,22 +1,24 @@
 # Rise TVP Trade Planner
 
 The browser planner in `docs/` is the primary product. It consumes a published
-JSON snapshot of public Portal and Deois market data; the browser does not call
-those APIs directly.
+JSON snapshot of public market data; the browser does not call data APIs
+directly. The collector prefers the anonymous economy snapshot API when
+available and retains the older Portal/Deois collector as a compatibility
+fallback if the new endpoint returns HTTP 404.
 
 ## Hourly data refresh and Pages deployment
 
 The GitHub Actions workflow attempts a public-data refresh every hour and on
-manual dispatch. It stages the fetched data separately, checks that at least
-half of the previously live Portal markets are still available, and only then
-uses the new snapshot. If fetching or validation fails, it deploys the last
-published snapshot instead. A refresh failure therefore does not prevent the
-Pages deployment. Pushes deploy the checked-in snapshot without fetching.
+manual dispatch. It stages the fetched data separately and uses an authoritative
+non-empty economy snapshot when the API is available. The older collector uses
+a Portal-coverage check. If fetching or validation fails, it deploys the last
+published snapshot instead. An ETag lets unchanged API data skip regeneration.
+Pushes deploy the checked-in snapshot without fetching.
 
-The refresh needs no Portal credentials. GitHub-hosted runners have previously
-received HTTP 403 responses from Portal; in that case, the workflow keeps the
-last good snapshot and reports the refresh outcome in the Actions summary. For
-local refreshes, run `scripts/refresh-public-data.ps1` from a clean checkout on
+The economy endpoint is anonymous and requires no tokens, cookies, or
+authorization headers. The older Portal collector has received HTTP 403 on
+GitHub-hosted runners. For local refreshes, run
+`scripts/refresh-public-data.ps1` from a clean checkout on
 `main`, `master`, or `new-new-main`, on a machine that can reach Portal and has
 Git push credentials configured.
 
@@ -46,7 +48,10 @@ Run `run_all.bat` on Windows or use `python ocr_to_excel.py --auto`. The
 interactive report launcher asks for ship and trade settings. Add
 `--non-interactive` and the required ship arguments to run without prompts.
 
-The automated workflow reads:
+The automated workflow prefers the anonymous economy snapshot API, which
+includes active public locations and markets, passenger routes, public contract
+offers, and market indices. It keeps the old public-source collector only as a
+404 compatibility fallback:
 
 * **Portal:** public settlement boundaries and their read-only market data, plus
   public contract offerings. No account credentials or state-changing actions
@@ -56,17 +61,17 @@ The automated workflow reads:
 * **Market:** local and offworld province-wide index indicators. These are
   contextual only and are not used as settlement prices in trade calculations.
 
-Portal data is canonical for a settlement whenever its market is live; the
-separate Deois feed remains a fallback when no live Portal market is available.
-Source tables are included in the workbook for reference. Unavailable Portal
-settlements are recorded as stale or unavailable rather than presented as
-current; broader source failures are reported by the refresh.
+The economy snapshot is canonical and includes exact whole-MT player buy/sell
+capacities, plus each location's persistent ID and site data. In fallback mode,
+the separate Deois feed is used where Portal data is unavailable. Source tables
+are included in the workbook for reference. Unavailable Portal settlements are
+recorded as stale or unavailable rather than presented as current; broader
+source failures are reported by the refresh.
 
-The Portal map is collected in one full-extent GeoJSON request; zooming through
-sectors is not needed. `data/portal_map_features.csv` records all returned map
-feature types, including regions, boundaries, TDZs, fixes, FAFs, and POIs.
-Full geometry is retained in the companion `data/portal_map_features.geojson`
-so very large polygons do not become oversized CSV cells.
+`data/portal_map_features.csv` records the active API locations and colony
+sites. Location and site coordinates are retained as point geometries in the
+companion GeoJSON export. The legacy fallback collects the full-extent Portal
+map GeoJSON, including regions, boundaries, TDZs, fixes, FAFs, and POIs.
 `data/portal_settlements.csv` records settlement boundaries, market
 availability, and live Portal cash balances when exposed by the API.
 `data/market_catalog.csv` also stores each market's credit balance. The web
@@ -229,7 +234,7 @@ Automated runs also create `TVI_Output/The_Vieneo_Index.pdf`.
 
 | File | Contents |
 |------|----------|
-| `market_catalog.csv` | Portal and Deois commodity prices, stock, capacity, source status, and refresh timestamps |
+| `market_catalog.csv` | Economy API or fallback Portal/Deois commodity prices, stock, exact trade capacities, source status, and refresh timestamps |
 | `portal_map_features.csv` | All fetched Portal map features and properties |
 | `portal_map_features.geojson` | Full map feature geometries, including large polygons |
 | `portal_settlements.csv` | Settlement boundaries, geometry, and market availability |

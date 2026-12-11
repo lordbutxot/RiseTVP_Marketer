@@ -111,6 +111,32 @@ jobs:
             echo "- Catalog commit step: $COMMIT_OUTCOME"
             echo "- Site selection step: $SITE_OUTCOME"
             echo "- Pages deployment step: $DEPLOY_OUTCOME"
+            REFRESH_SUMMARY="$RUNNER_TEMP/rtvp-refresh/summary.json"
+            if [ -f "$REFRESH_SUMMARY" ]; then
+              python - "$REFRESH_SUMMARY" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              summary = json.load(handle)
+
+          print(f"- Data source: {summary.get('source', 'unknown')}")
+          if summary.get("portal_coverage_threshold") is None:
+              print(f"- Live API markets: {summary.get('live_portal_markets', 0)}")
+          else:
+              print(
+                  "- Live Portal markets: "
+                  f"{summary.get('live_portal_markets', 0)}/"
+                  f"{summary.get('portal_coverage_threshold')} minimum"
+              )
+          if summary.get("not_modified"):
+              print("- API response: unchanged (ETag matched)")
+          print(
+              "- Live Deois feed: "
+              f"{summary.get('deois_commodities', 'unknown')} commodities"
+          )
+          PY
+            fi
             SNAPSHOT="${{ steps.site.outputs.path }}/data/market-data.json"
             if [ -f "$SNAPSHOT" ]; then
               python - "$SNAPSHOT" <<'PY'
