@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36433140",
+        "apn": "APN36593143",
         "kind": "territory",
         "feature_index": 1
       }
@@ -2228,7 +2228,7 @@
       "properties": {
         "id": "territory:8",
         "name": "Kansas",
-        "apn": "APN44743072",
+        "apn": "APN44733075",
         "kind": "territory",
         "feature_index": 102
       }
@@ -5778,7 +5778,7 @@
       "properties": {
         "id": "territory:67",
         "name": "Freedom",
-        "apn": "APN43493297",
+        "apn": "APN43483298",
         "kind": "territory",
         "feature_index": 267
       }
@@ -6206,7 +6206,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35623138",
+        "apn": "APN35473145",
         "kind": "territory",
         "feature_index": 287
       }
