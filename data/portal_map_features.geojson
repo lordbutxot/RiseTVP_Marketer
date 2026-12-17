@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36443143",
+        "apn": "APN36423142",
         "kind": "territory",
         "feature_index": 1
       }
@@ -4004,7 +4004,7 @@
       "properties": {
         "id": "territory:25",
         "name": "Trinity",
-        "apn": "APN65522951",
+        "apn": "APN65512951",
         "kind": "territory",
         "feature_index": 184
       }
@@ -4388,7 +4388,7 @@
       "properties": {
         "id": "territory:35",
         "name": "Epsilon Ridge",
-        "apn": "APN35553137",
+        "apn": "APN35553139",
         "kind": "territory",
         "feature_index": 202
       }
@@ -5138,7 +5138,7 @@
       "properties": {
         "id": "territory:53",
         "name": "Soviet Union",
-        "apn": "APN36203213",
+        "apn": "APN36193213",
         "kind": "territory",
         "feature_index": 237
       }
