@@ -3316,7 +3316,7 @@
       "properties": {
         "id": "territory:11",
         "name": "Vega Point",
-        "apn": "APN87322601",
+        "apn": "APN87302601",
         "kind": "territory",
         "feature_index": 152
       }
@@ -4388,7 +4388,7 @@
       "properties": {
         "id": "territory:35",
         "name": "Epsilon Ridge",
-        "apn": "APN35553137",
+        "apn": "APN35583142",
         "kind": "territory",
         "feature_index": 202
       }
@@ -4732,7 +4732,7 @@
       "properties": {
         "id": "territory:46",
         "name": "3M Comstock",
-        "apn": "APN39372335",
+        "apn": "APN39372336",
         "kind": "territory",
         "feature_index": 218
       }
@@ -4992,7 +4992,7 @@
       "properties": {
         "id": "territory:48",
         "name": "Sharney",
-        "apn": "APN40702249",
+        "apn": "APN40712250",
         "kind": "territory",
         "feature_index": 230
       }
@@ -5492,7 +5492,7 @@
       "properties": {
         "id": "territory:63",
         "name": "Deadwood",
-        "apn": "APN35483280",
+        "apn": "APN35493280",
         "kind": "territory",
         "feature_index": 254
       }
@@ -5796,7 +5796,7 @@
       "properties": {
         "id": "territory:67",
         "name": "Freedom",
-        "apn": "APN43483298",
+        "apn": "APN43493297",
         "kind": "territory",
         "feature_index": 268
       }
@@ -6224,7 +6224,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35473145",
+        "apn": "APN35603139",
         "kind": "territory",
         "feature_index": 288
       }
