@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36423142",
+        "apn": "APN36643164",
         "kind": "territory",
         "feature_index": 1
       }
@@ -2166,7 +2166,7 @@
       "properties": {
         "id": "territory:7",
         "name": "SharneyDubs AGRI",
-        "apn": "APN38913022",
+        "apn": "APN38903024",
         "kind": "territory",
         "feature_index": 99
       }
@@ -2228,7 +2228,7 @@
       "properties": {
         "id": "territory:8",
         "name": "Kansas",
-        "apn": "APN44733075",
+        "apn": "APN44963075",
         "kind": "territory",
         "feature_index": 102
       }
@@ -3137,46 +3137,6 @@
     },
     {
       "type": "Feature",
-      "id": "territory:9",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -149.492,
-          20.9150028
-        ]
-      },
-      "properties": {
-        "id": "territory:9",
-        "name": "Praxis Outpost",
-        "apn": "APN87322603",
-        "kind": "territory",
-        "feature_index": 144
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "APN87332604",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -149.509888,
-          20.960794
-        ]
-      },
-      "properties": {
-        "colonyId": 82,
-        "name": "Benjeys Mining Plot D",
-        "apn": "APN87332604",
-        "latitude": 20.960794,
-        "longitude": -149.509888,
-        "airportCode": null,
-        "hasUplink": true,
-        "atmAvailable": false,
-        "feature_index": 145
-      }
-    },
-    {
-      "type": "Feature",
       "id": "territory:10",
       "geometry": {
         "type": "Point",
@@ -3188,9 +3148,9 @@
       "properties": {
         "id": "territory:10",
         "name": "Sandpoint Station",
-        "apn": "APN87332603",
+        "apn": "APN87332601",
         "kind": "territory",
-        "feature_index": 146
+        "feature_index": 144
       }
     },
     {
@@ -3212,7 +3172,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 147
+        "feature_index": 145
       }
     },
     {
@@ -3234,7 +3194,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 148
+        "feature_index": 146
       }
     },
     {
@@ -3256,7 +3216,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 149
+        "feature_index": 147
       }
     },
     {
@@ -3278,7 +3238,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 150
+        "feature_index": 148
       }
     },
     {
@@ -3300,7 +3260,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 151
+        "feature_index": 149
       }
     },
     {
@@ -3316,9 +3276,9 @@
       "properties": {
         "id": "territory:11",
         "name": "Vega Point",
-        "apn": "APN87302601",
+        "apn": "APN87302602",
         "kind": "territory",
-        "feature_index": 152
+        "feature_index": 150
       }
     },
     {
@@ -3340,7 +3300,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 153
+        "feature_index": 151
       }
     },
     {
@@ -3358,7 +3318,7 @@
         "name": "Arcridge",
         "apn": "APN83863888",
         "kind": "territory",
-        "feature_index": 154
+        "feature_index": 152
       }
     },
     {
@@ -3380,7 +3340,7 @@
         "airportCode": "VARC",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 155
+        "feature_index": 153
       }
     },
     {
@@ -3396,9 +3356,9 @@
       "properties": {
         "id": "territory:15",
         "name": "Bethleham",
-        "apn": "APN90422444",
+        "apn": "APN90382432",
         "kind": "territory",
-        "feature_index": 156
+        "feature_index": 154
       }
     },
     {
@@ -3420,7 +3380,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 157
+        "feature_index": 155
       }
     },
     {
@@ -3442,7 +3402,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 158
+        "feature_index": 156
       }
     },
     {
@@ -3464,7 +3424,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 159
+        "feature_index": 157
       }
     },
     {
@@ -3486,7 +3446,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 160
+        "feature_index": 158
       }
     },
     {
@@ -3508,7 +3468,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 161
+        "feature_index": 159
       }
     },
     {
@@ -3530,7 +3490,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 162
+        "feature_index": 160
       }
     },
     {
@@ -3552,7 +3512,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 163
+        "feature_index": 161
       }
     },
     {
@@ -3574,7 +3534,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 164
+        "feature_index": 162
       }
     },
     {
@@ -3596,7 +3556,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 165
+        "feature_index": 163
       }
     },
     {
@@ -3618,7 +3578,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 166
+        "feature_index": 164
       }
     },
     {
@@ -3640,7 +3600,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 167
+        "feature_index": 165
       }
     },
     {
@@ -3662,7 +3622,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 168
+        "feature_index": 166
       }
     },
     {
@@ -3684,7 +3644,7 @@
         "airportCode": "VABE",
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 169
+        "feature_index": 167
       }
     },
     {
@@ -3706,7 +3666,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 170
+        "feature_index": 168
       }
     },
     {
@@ -3728,7 +3688,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 171
+        "feature_index": 169
       }
     },
     {
@@ -3750,7 +3710,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 172
+        "feature_index": 170
       }
     },
     {
@@ -3772,7 +3732,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 173
+        "feature_index": 171
       }
     },
     {
@@ -3794,7 +3754,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 174
+        "feature_index": 172
       }
     },
     {
@@ -3816,7 +3776,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 175
+        "feature_index": 173
       }
     },
     {
@@ -3838,7 +3798,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 176
+        "feature_index": 174
       }
     },
     {
@@ -3860,7 +3820,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 177
+        "feature_index": 175
       }
     },
     {
@@ -3882,7 +3842,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 178
+        "feature_index": 176
       }
     },
     {
@@ -3904,7 +3864,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 179
+        "feature_index": 177
       }
     },
     {
@@ -3926,7 +3886,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 180
+        "feature_index": 178
       }
     },
     {
@@ -3942,9 +3902,9 @@
       "properties": {
         "id": "territory:24",
         "name": "TTG Ion Legacy",
-        "apn": "APN35022874",
+        "apn": "APN35012873",
         "kind": "territory",
-        "feature_index": 181
+        "feature_index": 179
       }
     },
     {
@@ -3966,7 +3926,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 182
+        "feature_index": 180
       }
     },
     {
@@ -3988,7 +3948,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 183
+        "feature_index": 181
       }
     },
     {
@@ -4004,9 +3964,9 @@
       "properties": {
         "id": "territory:25",
         "name": "Trinity",
-        "apn": "APN65512951",
+        "apn": "APN65522951",
         "kind": "territory",
-        "feature_index": 184
+        "feature_index": 182
       }
     },
     {
@@ -4028,7 +3988,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 185
+        "feature_index": 183
       }
     },
     {
@@ -4050,7 +4010,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 186
+        "feature_index": 184
       }
     },
     {
@@ -4072,7 +4032,7 @@
         "airportCode": "VTRI",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 187
+        "feature_index": 185
       }
     },
     {
@@ -4094,7 +4054,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 188
+        "feature_index": 186
       }
     },
     {
@@ -4110,9 +4070,9 @@
       "properties": {
         "id": "territory:26",
         "name": "Pimlico",
-        "apn": "APN64592988",
+        "apn": "APN64582987",
         "kind": "territory",
-        "feature_index": 189
+        "feature_index": 187
       }
     },
     {
@@ -4134,7 +4094,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 190
+        "feature_index": 188
       }
     },
     {
@@ -4150,9 +4110,9 @@
       "properties": {
         "id": "territory:29",
         "name": "Deois",
-        "apn": "APN35573139",
+        "apn": "APN35533139",
         "kind": "territory",
-        "feature_index": 191
+        "feature_index": 189
       }
     },
     {
@@ -4174,7 +4134,7 @@
         "airportCode": "VDEO",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 192
+        "feature_index": 190
       }
     },
     {
@@ -4196,7 +4156,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 193
+        "feature_index": 191
       }
     },
     {
@@ -4218,7 +4178,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 194
+        "feature_index": 192
       }
     },
     {
@@ -4240,7 +4200,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 195
+        "feature_index": 193
       }
     },
     {
@@ -4262,7 +4222,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 196
+        "feature_index": 194
       }
     },
     {
@@ -4284,7 +4244,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 197
+        "feature_index": 195
       }
     },
     {
@@ -4306,7 +4266,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 198
+        "feature_index": 196
       }
     },
     {
@@ -4328,7 +4288,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 199
+        "feature_index": 197
       }
     },
     {
@@ -4350,7 +4310,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 200
+        "feature_index": 198
       }
     },
     {
@@ -4372,7 +4332,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 201
+        "feature_index": 199
       }
     },
     {
@@ -4388,9 +4348,9 @@
       "properties": {
         "id": "territory:35",
         "name": "Epsilon Ridge",
-        "apn": "APN35553137",
+        "apn": "APN35553140",
         "kind": "territory",
-        "feature_index": 202
+        "feature_index": 200
       }
     },
     {
@@ -4412,7 +4372,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 203
+        "feature_index": 201
       }
     },
     {
@@ -4430,7 +4390,7 @@
         "name": "Lancaster",
         "apn": "APN39123124",
         "kind": "territory",
-        "feature_index": 204
+        "feature_index": 202
       }
     },
     {
@@ -4452,7 +4412,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 205
+        "feature_index": 203
       }
     },
     {
@@ -4474,7 +4434,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 206
+        "feature_index": 204
       }
     },
     {
@@ -4496,7 +4456,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 207
+        "feature_index": 205
       }
     },
     {
@@ -4518,7 +4478,7 @@
         "airportCode": "VLNS",
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 208
+        "feature_index": 206
       }
     },
     {
@@ -4540,7 +4500,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 209
+        "feature_index": 207
       }
     },
     {
@@ -4562,7 +4522,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 210
+        "feature_index": 208
       }
     },
     {
@@ -4584,7 +4544,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 211
+        "feature_index": 209
       }
     },
     {
@@ -4606,7 +4566,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 212
+        "feature_index": 210
       }
     },
     {
@@ -4628,7 +4588,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 213
+        "feature_index": 211
       }
     },
     {
@@ -4650,7 +4610,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 214
+        "feature_index": 212
       }
     },
     {
@@ -4672,7 +4632,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 215
+        "feature_index": 213
       }
     },
     {
@@ -4694,7 +4654,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 216
+        "feature_index": 214
       }
     },
     {
@@ -4716,7 +4676,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 217
+        "feature_index": 215
       }
     },
     {
@@ -4732,9 +4692,9 @@
       "properties": {
         "id": "territory:46",
         "name": "3M Comstock",
-        "apn": "APN39372335",
+        "apn": "APN39352334",
         "kind": "territory",
-        "feature_index": 218
+        "feature_index": 216
       }
     },
     {
@@ -4756,7 +4716,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 219
+        "feature_index": 217
       }
     },
     {
@@ -4778,7 +4738,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 220
+        "feature_index": 218
       }
     },
     {
@@ -4800,7 +4760,7 @@
         "airportCode": "VRAR",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 221
+        "feature_index": 219
       }
     },
     {
@@ -4822,7 +4782,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 222
+        "feature_index": 220
       }
     },
     {
@@ -4844,7 +4804,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 223
+        "feature_index": 221
       }
     },
     {
@@ -4866,7 +4826,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 224
+        "feature_index": 222
       }
     },
     {
@@ -4888,7 +4848,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 225
+        "feature_index": 223
       }
     },
     {
@@ -4910,7 +4870,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 226
+        "feature_index": 224
       }
     },
     {
@@ -4932,7 +4892,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 227
+        "feature_index": 225
       }
     },
     {
@@ -4954,7 +4914,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 228
+        "feature_index": 226
       }
     },
     {
@@ -4976,7 +4936,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 229
+        "feature_index": 227
       }
     },
     {
@@ -4992,9 +4952,9 @@
       "properties": {
         "id": "territory:48",
         "name": "Sharney",
-        "apn": "APN40702249",
+        "apn": "APN40692249",
         "kind": "territory",
-        "feature_index": 230
+        "feature_index": 228
       }
     },
     {
@@ -5016,7 +4976,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 231
+        "feature_index": 229
       }
     },
     {
@@ -5038,7 +4998,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 232
+        "feature_index": 230
       }
     },
     {
@@ -5060,7 +5020,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 233
+        "feature_index": 231
       }
     },
     {
@@ -5082,7 +5042,7 @@
         "airportCode": "VSHA",
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 234
+        "feature_index": 232
       }
     },
     {
@@ -5100,7 +5060,7 @@
         "name": "SHARNEYDUBS OUTLET STORE",
         "apn": "APN35573137",
         "kind": "territory",
-        "feature_index": 235
+        "feature_index": 233
       }
     },
     {
@@ -5122,7 +5082,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 236
+        "feature_index": 234
       }
     },
     {
@@ -5138,9 +5098,9 @@
       "properties": {
         "id": "territory:53",
         "name": "Soviet Union",
-        "apn": "APN36193213",
+        "apn": "APN36193214",
         "kind": "territory",
-        "feature_index": 237
+        "feature_index": 235
       }
     },
     {
@@ -5162,7 +5122,7 @@
         "airportCode": "VNSA",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 238
+        "feature_index": 236
       }
     },
     {
@@ -5184,7 +5144,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 239
+        "feature_index": 237
       }
     },
     {
@@ -5200,9 +5160,9 @@
       "properties": {
         "id": "territory:56",
         "name": "Erie",
-        "apn": "APN33773071",
+        "apn": "APN33763071",
         "kind": "territory",
-        "feature_index": 240
+        "feature_index": 238
       }
     },
     {
@@ -5224,7 +5184,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 241
+        "feature_index": 239
       }
     },
     {
@@ -5246,7 +5206,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 242
+        "feature_index": 240
       }
     },
     {
@@ -5262,9 +5222,9 @@
       "properties": {
         "id": "territory:57",
         "name": "Solaris",
-        "apn": "APN33392712",
+        "apn": "APN33402714",
         "kind": "territory",
-        "feature_index": 243
+        "feature_index": 241
       }
     },
     {
@@ -5286,7 +5246,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 244
+        "feature_index": 242
       }
     },
     {
@@ -5308,7 +5268,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 245
+        "feature_index": 243
       }
     },
     {
@@ -5330,7 +5290,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 246
+        "feature_index": 244
       }
     },
     {
@@ -5352,7 +5312,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 247
+        "feature_index": 245
       }
     },
     {
@@ -5374,7 +5334,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 248
+        "feature_index": 246
       }
     },
     {
@@ -5396,7 +5356,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 249
+        "feature_index": 247
       }
     },
     {
@@ -5414,7 +5374,7 @@
         "name": "Chojeir Military Base",
         "apn": "APN31783500",
         "kind": "territory",
-        "feature_index": 250
+        "feature_index": 248
       }
     },
     {
@@ -5436,7 +5396,7 @@
         "airportCode": "VCHO",
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 251
+        "feature_index": 249
       }
     },
     {
@@ -5454,7 +5414,7 @@
         "name": "Christmas Town",
         "apn": "APN40691017",
         "kind": "territory",
-        "feature_index": 252
+        "feature_index": 250
       }
     },
     {
@@ -5476,7 +5436,7 @@
         "airportCode": "HOHO",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 253
+        "feature_index": 251
       }
     },
     {
@@ -5494,7 +5454,7 @@
         "name": "Deadwood",
         "apn": "APN35483280",
         "kind": "territory",
-        "feature_index": 254
+        "feature_index": 252
       }
     },
     {
@@ -5516,7 +5476,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 255
+        "feature_index": 253
       }
     },
     {
@@ -5538,7 +5498,7 @@
         "airportCode": "VDWD",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 256
+        "feature_index": 254
       }
     },
     {
@@ -5560,7 +5520,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 257
+        "feature_index": 255
       }
     },
     {
@@ -5582,7 +5542,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 258
+        "feature_index": 256
       }
     },
     {
@@ -5604,7 +5564,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 259
+        "feature_index": 257
       }
     },
     {
@@ -5626,7 +5586,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 260
+        "feature_index": 258
       }
     },
     {
@@ -5648,7 +5608,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 261
+        "feature_index": 259
       }
     },
     {
@@ -5670,7 +5630,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 262
+        "feature_index": 260
       }
     },
     {
@@ -5692,7 +5652,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 263
+        "feature_index": 261
       }
     },
     {
@@ -5714,7 +5674,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 264
+        "feature_index": 262
       }
     },
     {
@@ -5736,7 +5696,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 265
+        "feature_index": 263
       }
     },
     {
@@ -5758,7 +5718,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 266
+        "feature_index": 264
       }
     },
     {
@@ -5780,7 +5740,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 267
+        "feature_index": 265
       }
     },
     {
@@ -5796,9 +5756,9 @@
       "properties": {
         "id": "territory:67",
         "name": "Freedom",
-        "apn": "APN43483298",
+        "apn": "APN43473296",
         "kind": "territory",
-        "feature_index": 268
+        "feature_index": 266
       }
     },
     {
@@ -5820,7 +5780,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 269
+        "feature_index": 267
       }
     },
     {
@@ -5842,7 +5802,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 270
+        "feature_index": 268
       }
     },
     {
@@ -5864,7 +5824,7 @@
         "airportCode": "VFRE",
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 271
+        "feature_index": 269
       }
     },
     {
@@ -5886,7 +5846,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 272
+        "feature_index": 270
       }
     },
     {
@@ -5908,7 +5868,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 273
+        "feature_index": 271
       }
     },
     {
@@ -5930,7 +5890,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 274
+        "feature_index": 272
       }
     },
     {
@@ -5952,7 +5912,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 275
+        "feature_index": 273
       }
     },
     {
@@ -5974,7 +5934,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 276
+        "feature_index": 274
       }
     },
     {
@@ -5996,7 +5956,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 277
+        "feature_index": 275
       }
     },
     {
@@ -6018,7 +5978,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 278
+        "feature_index": 276
       }
     },
     {
@@ -6040,7 +6000,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 279
+        "feature_index": 277
       }
     },
     {
@@ -6056,9 +6016,9 @@
       "properties": {
         "id": "territory:69",
         "name": "Terrazul",
-        "apn": "APN35343294",
+        "apn": "APN35363294",
         "kind": "territory",
-        "feature_index": 280
+        "feature_index": 278
       }
     },
     {
@@ -6080,7 +6040,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 281
+        "feature_index": 279
       }
     },
     {
@@ -6096,9 +6056,9 @@
       "properties": {
         "id": "territory:71",
         "name": "Gettysburg",
-        "apn": "APN33363114",
+        "apn": "APN33423114",
         "kind": "territory",
-        "feature_index": 282
+        "feature_index": 280
       }
     },
     {
@@ -6120,7 +6080,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 283
+        "feature_index": 281
       }
     },
     {
@@ -6142,7 +6102,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 284
+        "feature_index": 282
       }
     },
     {
@@ -6164,7 +6124,7 @@
         "airportCode": "VGTY",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 285
+        "feature_index": 283
       }
     },
     {
@@ -6186,7 +6146,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 286
+        "feature_index": 284
       }
     },
     {
@@ -6208,7 +6168,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 287
+        "feature_index": 285
       }
     },
     {
@@ -6224,9 +6184,9 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35473145",
+        "apn": "APN35473132",
         "kind": "territory",
-        "feature_index": 288
+        "feature_index": 286
       }
     },
     {
@@ -6248,7 +6208,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 289
+        "feature_index": 287
       }
     },
     {
@@ -6270,7 +6230,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 290
+        "feature_index": 288
       }
     },
     {
@@ -6292,7 +6252,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 291
+        "feature_index": 289
       }
     },
     {
@@ -6314,7 +6274,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 292
+        "feature_index": 290
       }
     },
     {
@@ -6336,7 +6296,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 293
+        "feature_index": 291
       }
     },
     {
@@ -6358,7 +6318,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 294
+        "feature_index": 292
       }
     },
     {
@@ -6380,7 +6340,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 295
+        "feature_index": 293
       }
     },
     {
@@ -6402,7 +6362,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 296
+        "feature_index": 294
       }
     },
     {
@@ -6424,7 +6384,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 297
+        "feature_index": 295
       }
     },
     {
@@ -6446,7 +6406,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 298
+        "feature_index": 296
       }
     },
     {
@@ -6468,7 +6428,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 299
+        "feature_index": 297
       }
     },
     {
@@ -6490,7 +6450,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 300
+        "feature_index": 298
       }
     },
     {
@@ -6512,7 +6472,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 301
+        "feature_index": 299
       }
     },
     {
@@ -6534,7 +6494,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 302
+        "feature_index": 300
       }
     },
     {
@@ -6556,7 +6516,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 303
+        "feature_index": 301
       }
     },
     {
@@ -6578,7 +6538,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 304
+        "feature_index": 302
       }
     },
     {
@@ -6600,7 +6560,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 305
+        "feature_index": 303
       }
     },
     {
@@ -6622,7 +6582,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 306
+        "feature_index": 304
       }
     },
     {
@@ -6644,7 +6604,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 307
+        "feature_index": 305
       }
     },
     {
@@ -6666,7 +6626,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 308
+        "feature_index": 306
       }
     },
     {
@@ -6688,7 +6648,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 309
+        "feature_index": 307
       }
     },
     {
@@ -6710,7 +6670,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 310
+        "feature_index": 308
       }
     },
     {
@@ -6732,7 +6692,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 311
+        "feature_index": 309
       }
     },
     {
@@ -6754,7 +6714,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 312
+        "feature_index": 310
       }
     },
     {
@@ -6776,7 +6736,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 313
+        "feature_index": 311
       }
     },
     {
@@ -6798,7 +6758,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 314
+        "feature_index": 312
       }
     },
     {
@@ -6820,7 +6780,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 315
+        "feature_index": 313
       }
     },
     {
@@ -6842,7 +6802,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 316
+        "feature_index": 314
       }
     },
     {
@@ -6864,7 +6824,7 @@
         "airportCode": "VCPS",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 317
+        "feature_index": 315
       }
     },
     {
@@ -6886,7 +6846,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 318
+        "feature_index": 316
       }
     },
     {
@@ -6908,7 +6868,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 319
+        "feature_index": 317
       }
     },
     {
@@ -6930,7 +6890,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 320
+        "feature_index": 318
       }
     },
     {
@@ -6952,7 +6912,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 321
+        "feature_index": 319
       }
     },
     {
@@ -6974,7 +6934,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 322
+        "feature_index": 320
       }
     },
     {
@@ -6996,7 +6956,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 323
+        "feature_index": 321
       }
     },
     {
@@ -7018,7 +6978,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 324
+        "feature_index": 322
       }
     },
     {
@@ -7040,7 +7000,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 325
+        "feature_index": 323
       }
     },
     {
@@ -7062,7 +7022,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 326
+        "feature_index": 324
       }
     },
     {
@@ -7084,7 +7044,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 327
+        "feature_index": 325
       }
     },
     {
@@ -7106,7 +7066,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 328
+        "feature_index": 326
       }
     },
     {
@@ -7128,7 +7088,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 329
+        "feature_index": 327
       }
     },
     {
@@ -7150,7 +7110,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 330
+        "feature_index": 328
       }
     },
     {
@@ -7172,7 +7132,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 331
+        "feature_index": 329
       }
     },
     {
@@ -7194,7 +7154,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 332
+        "feature_index": 330
       }
     },
     {
@@ -7216,7 +7176,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 333
+        "feature_index": 331
       }
     },
     {
@@ -7238,7 +7198,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 334
+        "feature_index": 332
       }
     },
     {
@@ -7260,7 +7220,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 335
+        "feature_index": 333
       }
     },
     {
@@ -7282,7 +7242,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 336
+        "feature_index": 334
       }
     },
     {
@@ -7304,7 +7264,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 337
+        "feature_index": 335
       }
     },
     {
@@ -7326,7 +7286,7 @@
         "airportCode": "VSUS",
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 338
+        "feature_index": 336
       }
     },
     {
@@ -7348,7 +7308,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 339
+        "feature_index": 337
       }
     },
     {
@@ -7370,7 +7330,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 340
+        "feature_index": 338
       }
     },
     {
@@ -7392,7 +7352,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 341
+        "feature_index": 339
       }
     },
     {
@@ -7414,7 +7374,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 342
+        "feature_index": 340
       }
     },
     {
@@ -7436,7 +7396,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 343
+        "feature_index": 341
       }
     },
     {
@@ -7458,7 +7418,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 344
+        "feature_index": 342
       }
     },
     {
@@ -7480,7 +7440,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 345
+        "feature_index": 343
       }
     },
     {
@@ -7502,7 +7462,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 346
+        "feature_index": 344
       }
     },
     {
@@ -7524,7 +7484,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 347
+        "feature_index": 345
       }
     },
     {
@@ -7546,7 +7506,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 348
+        "feature_index": 346
       }
     },
     {
@@ -7568,7 +7528,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 349
+        "feature_index": 347
       }
     },
     {
@@ -7590,7 +7550,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 350
+        "feature_index": 348
       }
     },
     {
@@ -7612,7 +7572,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 351
+        "feature_index": 349
       }
     },
     {
@@ -7634,7 +7594,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 352
+        "feature_index": 350
       }
     },
     {
@@ -7656,7 +7616,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 353
+        "feature_index": 351
       }
     },
     {
@@ -7678,7 +7638,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 354
+        "feature_index": 352
       }
     },
     {
@@ -7700,7 +7660,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 355
+        "feature_index": 353
       }
     },
     {
@@ -7722,7 +7682,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 356
+        "feature_index": 354
       }
     },
     {
@@ -7744,7 +7704,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 357
+        "feature_index": 355
       }
     },
     {
@@ -7766,7 +7726,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 358
+        "feature_index": 356
       }
     },
     {
@@ -7788,7 +7748,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 359
+        "feature_index": 357
       }
     },
     {
@@ -7810,7 +7770,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 360
+        "feature_index": 358
       }
     },
     {
@@ -7826,9 +7786,9 @@
       "properties": {
         "id": "territory:76",
         "name": "TTG Null",
-        "apn": "APN40563056",
+        "apn": "APN40563057",
         "kind": "territory",
-        "feature_index": 361
+        "feature_index": 359
       }
     },
     {
@@ -7850,7 +7810,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 362
+        "feature_index": 360
       }
     },
     {
@@ -7872,7 +7832,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 363
+        "feature_index": 361
       }
     },
     {
@@ -7894,7 +7854,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 364
+        "feature_index": 362
       }
     },
     {
@@ -7910,9 +7870,9 @@
       "properties": {
         "id": "territory:79",
         "name": "Unnamed Territory #79",
-        "apn": "APN35932769",
+        "apn": "APN35952768",
         "kind": "territory",
-        "feature_index": 365
+        "feature_index": 363
       }
     },
     {
@@ -7934,7 +7894,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": false,
-        "feature_index": 366
+        "feature_index": 364
       }
     },
     {
@@ -7956,7 +7916,7 @@
         "airportCode": null,
         "hasUplink": true,
         "atmAvailable": true,
-        "feature_index": 367
+        "feature_index": 365
       }
     },
     {
@@ -7967,7 +7927,7 @@
         "id": "dock:0",
         "name": "Cutter's Port",
         "kind": "dock",
-        "feature_index": 368
+        "feature_index": 366
       }
     },
     {
@@ -7978,7 +7938,7 @@
         "id": "dock:1",
         "name": "Easydock",
         "kind": "dock",
-        "feature_index": 369
+        "feature_index": 367
       }
     },
     {
@@ -7989,7 +7949,7 @@
         "id": "dock:2",
         "name": "Yonmaran Sentinel Police",
         "kind": "dock",
-        "feature_index": 370
+        "feature_index": 368
       }
     }
   ]
