@@ -4388,7 +4388,7 @@
       "properties": {
         "id": "territory:35",
         "name": "Epsilon Ridge",
-        "apn": "APN35553139",
+        "apn": "APN35553137",
         "kind": "territory",
         "feature_index": 202
       }
@@ -5492,7 +5492,7 @@
       "properties": {
         "id": "territory:63",
         "name": "Deadwood",
-        "apn": "APN35493280",
+        "apn": "APN35483280",
         "kind": "territory",
         "feature_index": 254
       }
@@ -6224,7 +6224,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35603139",
+        "apn": "APN35473145",
         "kind": "territory",
         "feature_index": 288
       }
