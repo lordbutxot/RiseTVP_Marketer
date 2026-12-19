@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36433142",
+        "apn": "APN36593143",
         "kind": "territory",
         "feature_index": 1
       }
@@ -5452,7 +5452,7 @@
       "properties": {
         "id": "territory:63",
         "name": "Deadwood",
-        "apn": "APN35493280",
+        "apn": "APN35483280",
         "kind": "territory",
         "feature_index": 252
       }
@@ -6184,7 +6184,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35603139",
+        "apn": "APN35473145",
         "kind": "territory",
         "feature_index": 286
       }
