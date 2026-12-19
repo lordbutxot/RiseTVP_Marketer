@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36593143",
+        "apn": "APN36423142",
         "kind": "territory",
         "feature_index": 1
       }
@@ -4388,7 +4388,7 @@
       "properties": {
         "id": "territory:41",
         "name": "Lancaster",
-        "apn": "APN39113124",
+        "apn": "APN39123124",
         "kind": "territory",
         "feature_index": 202
       }
@@ -6184,7 +6184,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35473145",
+        "apn": "APN35603139",
         "kind": "territory",
         "feature_index": 286
       }
