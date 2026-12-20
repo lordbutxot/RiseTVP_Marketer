@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36593143",
+        "apn": "APN36423142",
         "kind": "territory",
         "feature_index": 1
       }
@@ -3964,7 +3964,7 @@
       "properties": {
         "id": "territory:25",
         "name": "Trinity",
-        "apn": "APN65512952",
+        "apn": "APN65512951",
         "kind": "territory",
         "feature_index": 182
       }
@@ -4110,7 +4110,7 @@
       "properties": {
         "id": "territory:29",
         "name": "Deois",
-        "apn": "APN35583140",
+        "apn": "APN35583139",
         "kind": "territory",
         "feature_index": 189
       }
@@ -4952,7 +4952,7 @@
       "properties": {
         "id": "territory:48",
         "name": "Sharney",
-        "apn": "APN40702249",
+        "apn": "APN40712250",
         "kind": "territory",
         "feature_index": 228
       }
@@ -5098,7 +5098,7 @@
       "properties": {
         "id": "territory:53",
         "name": "Soviet Union",
-        "apn": "APN36193213",
+        "apn": "APN36203213",
         "kind": "territory",
         "feature_index": 235
       }
@@ -6184,7 +6184,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35473145",
+        "apn": "APN35603139",
         "kind": "territory",
         "feature_index": 286
       }
