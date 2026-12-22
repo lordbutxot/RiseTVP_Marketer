@@ -3356,7 +3356,7 @@
       "properties": {
         "id": "territory:15",
         "name": "Bethleham",
-        "apn": "APN90432447",
+        "apn": "APN90422444",
         "kind": "territory",
         "feature_index": 154
       }
@@ -5452,7 +5452,7 @@
       "properties": {
         "id": "territory:63",
         "name": "Deadwood",
-        "apn": "APN35493280",
+        "apn": "APN35483280",
         "kind": "territory",
         "feature_index": 252
       }
