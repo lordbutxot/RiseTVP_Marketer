@@ -1920,6 +1920,54 @@
           "buy_price": 346
         }
       }
+    },
+    {
+      "fetched_at": "2026-12-23T14:58:46.3059133Z",
+      "source": "Economy API",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 8194,
+          "buy_price": 6828
+        },
+        "Foodstuffs": {
+          "stock_mt": 1.91034508,
+          "reserve_mt": 2,
+          "sell_price": 985,
+          "buy_price": 821
+        },
+        "Natural Materials": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 29,
+          "buy_price": 24
+        },
+        "Fuel Ore": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 72,
+          "buy_price": 60
+        },
+        "Consumer Goods": {
+          "stock_mt": 0.276272953,
+          "reserve_mt": 0,
+          "sell_price": 10599,
+          "buy_price": 8832
+        },
+        "Fabricated Material": {
+          "stock_mt": 60,
+          "reserve_mt": 0,
+          "sell_price": 202,
+          "buy_price": 168
+        },
+        "Refined Fuel": {
+          "stock_mt": 0.0007231617,
+          "reserve_mt": 0,
+          "sell_price": 417,
+          "buy_price": 348
+        }
+      }
     }
   ]
 }
