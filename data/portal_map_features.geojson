@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36593143",
+        "apn": "APN36433140",
         "kind": "territory",
         "feature_index": 1
       }
@@ -2228,7 +2228,7 @@
       "properties": {
         "id": "territory:8",
         "name": "Kansas",
-        "apn": "APN44733075",
+        "apn": "APN44743072",
         "kind": "territory",
         "feature_index": 102
       }
@@ -4110,7 +4110,7 @@
       "properties": {
         "id": "territory:29",
         "name": "Deois",
-        "apn": "APN35573139",
+        "apn": "APN35583139",
         "kind": "territory",
         "feature_index": 189
       }
@@ -4348,7 +4348,7 @@
       "properties": {
         "id": "territory:35",
         "name": "Epsilon Ridge",
-        "apn": "APN35553137",
+        "apn": "APN35583142",
         "kind": "territory",
         "feature_index": 200
       }
@@ -4388,7 +4388,7 @@
       "properties": {
         "id": "territory:41",
         "name": "Lancaster",
-        "apn": "APN39123124",
+        "apn": "APN39113124",
         "kind": "territory",
         "feature_index": 202
       }
@@ -5098,7 +5098,7 @@
       "properties": {
         "id": "territory:53",
         "name": "Soviet Union",
-        "apn": "APN36193213",
+        "apn": "APN36203213",
         "kind": "territory",
         "feature_index": 235
       }
@@ -5756,7 +5756,7 @@
       "properties": {
         "id": "territory:67",
         "name": "Freedom",
-        "apn": "APN43483298",
+        "apn": "APN43493297",
         "kind": "territory",
         "feature_index": 266
       }
@@ -6184,7 +6184,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35603139",
+        "apn": "APN35623138",
         "kind": "territory",
         "feature_index": 286
       }
