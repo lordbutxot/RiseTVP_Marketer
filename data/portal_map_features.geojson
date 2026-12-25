@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36433140",
+        "apn": "APN36593143",
         "kind": "territory",
         "feature_index": 1
       }
@@ -3382,7 +3382,7 @@
       "properties": {
         "id": "territory:11",
         "name": "Vega Point",
-        "apn": "APN87302601",
+        "apn": "APN87312604",
         "kind": "territory",
         "feature_index": 155
       }
@@ -4238,7 +4238,7 @@
       "properties": {
         "id": "territory:29",
         "name": "Deois",
-        "apn": "APN35573139",
+        "apn": "APN35593140",
         "kind": "territory",
         "feature_index": 195
       }
@@ -4516,7 +4516,7 @@
       "properties": {
         "id": "territory:41",
         "name": "Lancaster",
-        "apn": "APN39113124",
+        "apn": "APN39123124",
         "kind": "territory",
         "feature_index": 208
       }
@@ -4820,7 +4820,7 @@
       "properties": {
         "id": "territory:46",
         "name": "3M Comstock",
-        "apn": "APN39372336",
+        "apn": "APN39372335",
         "kind": "territory",
         "feature_index": 222
       }
@@ -5080,7 +5080,7 @@
       "properties": {
         "id": "territory:48",
         "name": "Sharney",
-        "apn": "APN40712250",
+        "apn": "APN40702249",
         "kind": "territory",
         "feature_index": 234
       }
@@ -5884,7 +5884,7 @@
       "properties": {
         "id": "territory:67",
         "name": "Freedom",
-        "apn": "APN43493297",
+        "apn": "APN43483298",
         "kind": "territory",
         "feature_index": 272
       }
@@ -6184,7 +6184,7 @@
       "properties": {
         "id": "territory:71",
         "name": "Gettysburg",
-        "apn": "APN33363114",
+        "apn": "APN33373114",
         "kind": "territory",
         "feature_index": 286
       }
@@ -6312,7 +6312,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35603139",
+        "apn": "APN35473145",
         "kind": "territory",
         "feature_index": 292
       }
