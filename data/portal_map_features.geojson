@@ -2166,7 +2166,7 @@
       "properties": {
         "id": "territory:4",
         "name": "Ederar Outpost",
-        "apn": "APN35403030",
+        "apn": "APN35373027",
         "kind": "territory",
         "feature_index": 99
       }
@@ -2334,7 +2334,7 @@
       "properties": {
         "id": "territory:8",
         "name": "Kansas",
-        "apn": "APN44733075",
+        "apn": "APN44743072",
         "kind": "territory",
         "feature_index": 107
       }
@@ -4238,7 +4238,7 @@
       "properties": {
         "id": "territory:29",
         "name": "Deois",
-        "apn": "APN35593140",
+        "apn": "APN35573139",
         "kind": "territory",
         "feature_index": 195
       }
@@ -4476,7 +4476,7 @@
       "properties": {
         "id": "territory:35",
         "name": "Epsilon Ridge",
-        "apn": "APN35553137",
+        "apn": "APN35583142",
         "kind": "territory",
         "feature_index": 206
       }
