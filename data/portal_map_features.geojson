@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36643164",
+        "apn": "APN36423142",
         "kind": "territory",
         "feature_index": 1
       }
@@ -4238,7 +4238,7 @@
       "properties": {
         "id": "territory:29",
         "name": "Deois",
-        "apn": "APN35583140",
+        "apn": "APN35573139",
         "kind": "territory",
         "feature_index": 195
       }
@@ -4476,7 +4476,7 @@
       "properties": {
         "id": "territory:35",
         "name": "Epsilon Ridge",
-        "apn": "APN35583142",
+        "apn": "APN35553140",
         "kind": "territory",
         "feature_index": 206
       }
@@ -4516,7 +4516,7 @@
       "properties": {
         "id": "territory:41",
         "name": "Lancaster",
-        "apn": "APN39113124",
+        "apn": "APN39123124",
         "kind": "territory",
         "feature_index": 208
       }
@@ -5080,7 +5080,7 @@
       "properties": {
         "id": "territory:48",
         "name": "Sharney",
-        "apn": "APN40712250",
+        "apn": "APN40702249",
         "kind": "territory",
         "feature_index": 234
       }
@@ -5580,7 +5580,7 @@
       "properties": {
         "id": "territory:63",
         "name": "Deadwood",
-        "apn": "APN35493280",
+        "apn": "APN35483280",
         "kind": "territory",
         "feature_index": 258
       }
@@ -6184,7 +6184,7 @@
       "properties": {
         "id": "territory:71",
         "name": "Gettysburg",
-        "apn": "APN33363114",
+        "apn": "APN33373114",
         "kind": "territory",
         "feature_index": 286
       }
@@ -6312,7 +6312,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35603139",
+        "apn": "APN35623141",
         "kind": "territory",
         "feature_index": 292
       }
