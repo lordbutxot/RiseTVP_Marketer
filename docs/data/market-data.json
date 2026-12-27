@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-27T14:39:07.886774Z",
+  "generated_at": "2026-12-27T19:47:56.3668212Z",
   "settlements": [
     {
       "territory_id": "territory:1",
       "settlement": "Alphaville",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 3398669,
       "last_error": "",
       "center_longitude": -21.77362,
@@ -16,8 +16,8 @@
       "territory_id": "territory:4",
       "settlement": "Ederar Outpost",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 9009.41,
       "last_error": "",
       "center_longitude": -26.9311752,
@@ -27,8 +27,8 @@
       "territory_id": "territory:7",
       "settlement": "SharneyDubs AGRI",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 18432,
       "last_error": "",
       "center_longitude": -9.26031,
@@ -38,9 +38,9 @@
       "territory_id": "territory:8",
       "settlement": "Kansas",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
-      "credit_balance": 2056068,
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
+      "credit_balance": 2617068,
       "last_error": "",
       "center_longitude": 22.61694,
       "center_latitude": -0.848118961
@@ -49,8 +49,8 @@
       "territory_id": "territory:10",
       "settlement": "Sandpoint Station",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 13.7992,
       "last_error": "",
       "center_longitude": -149.536011,
@@ -60,8 +60,8 @@
       "territory_id": "territory:11",
       "settlement": "Vega Point",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 85689,
       "last_error": "",
       "center_longitude": -149.5893,
@@ -71,8 +71,8 @@
       "territory_id": "territory:13",
       "settlement": "Arcridge",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 6502146,
       "last_error": "",
       "center_longitude": -166.056412,
@@ -82,8 +82,8 @@
       "territory_id": "territory:15",
       "settlement": "Bethleham",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 2032289,
       "last_error": "",
       "center_longitude": -138.0125,
@@ -93,8 +93,8 @@
       "territory_id": "territory:24",
       "settlement": "TTG Ion Legacy",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 250000,
       "last_error": "",
       "center_longitude": -28.59667,
@@ -104,8 +104,8 @@
       "territory_id": "territory:25",
       "settlement": "Trinity",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 1109249,
       "last_error": "",
       "center_longitude": 114.131813,
@@ -115,8 +115,8 @@
       "territory_id": "territory:26",
       "settlement": "Pimlico",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 36441.14,
       "last_error": "",
       "center_longitude": 109.6494,
@@ -126,9 +126,9 @@
       "territory_id": "territory:29",
       "settlement": "Deois",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
-      "credit_balance": 151951800,
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
+      "credit_balance": 153948600,
       "last_error": "",
       "center_longitude": -26.214241,
       "center_latitude": -4.10647631
@@ -137,8 +137,8 @@
       "territory_id": "territory:35",
       "settlement": "Epsilon Ridge",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 48866.65,
       "last_error": "",
       "center_longitude": -26.1723537,
@@ -148,8 +148,8 @@
       "territory_id": "territory:41",
       "settlement": "Lancaster",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 80643.79,
       "last_error": "",
       "center_longitude": -8.085892,
@@ -159,8 +159,8 @@
       "territory_id": "territory:46",
       "settlement": "3M Comstock",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 669493.7,
       "last_error": "",
       "center_longitude": -6.7365303,
@@ -170,8 +170,8 @@
       "territory_id": "territory:48",
       "settlement": "Sharney",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 529684,
       "last_error": "",
       "center_longitude": 0.7309166,
@@ -181,8 +181,8 @@
       "territory_id": "territory:51",
       "settlement": "SHARNEYDUBS OUTLET STORE",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 2385446,
       "last_error": "",
       "center_longitude": -26.1361351,
@@ -192,8 +192,8 @@
       "territory_id": "territory:53",
       "settlement": "Soviet Union",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 7248.699,
       "last_error": "",
       "center_longitude": -23.2359028,
@@ -203,8 +203,8 @@
       "territory_id": "territory:56",
       "settlement": "Erie",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 151463,
       "last_error": "",
       "center_longitude": -33.73546,
@@ -214,8 +214,8 @@
       "territory_id": "territory:57",
       "settlement": "Solaris",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 250000.4,
       "last_error": "",
       "center_longitude": -35.1773262,
@@ -225,8 +225,8 @@
       "territory_id": "territory:60",
       "settlement": "Chojeir Military Base",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 0,
       "last_error": "",
       "center_longitude": -40.7814,
@@ -236,8 +236,8 @@
       "territory_id": "territory:61",
       "settlement": "Christmas Town",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 295157.8,
       "last_error": "",
       "center_longitude": 99.46232,
@@ -247,8 +247,8 @@
       "territory_id": "territory:63",
       "settlement": "Deadwood",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 1353180,
       "last_error": "",
       "center_longitude": -26.5286846,
@@ -258,8 +258,8 @@
       "territory_id": "territory:67",
       "settlement": "Freedom",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 1434767,
       "last_error": "",
       "center_longitude": 15.971035,
@@ -269,8 +269,8 @@
       "territory_id": "territory:69",
       "settlement": "Terrazul",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 1361480,
       "last_error": "",
       "center_longitude": -27.12456,
@@ -280,8 +280,8 @@
       "territory_id": "territory:71",
       "settlement": "Gettysburg",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 5402148,
       "last_error": "",
       "center_longitude": -35.213974,
@@ -291,8 +291,8 @@
       "territory_id": "territory:75",
       "settlement": "Outer D",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 10675670,
       "last_error": "",
       "center_longitude": -26.3106556,
@@ -302,8 +302,8 @@
       "territory_id": "territory:76",
       "settlement": "TTG Null",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 2000000,
       "last_error": "",
       "center_longitude": -0.01406125,
@@ -313,8 +313,8 @@
       "territory_id": "territory:79",
       "settlement": "Unnamed Territory #79",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 250000,
       "last_error": "",
       "center_longitude": -24.42382,
@@ -324,9 +324,9 @@
       "territory_id": "dock:0",
       "settlement": "Cutter's Port",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
-      "credit_balance": 19752670,
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
+      "credit_balance": 20975350,
       "last_error": "",
       "center_longitude": "",
       "center_latitude": ""
@@ -335,8 +335,8 @@
       "territory_id": "dock:1",
       "settlement": "Easydock",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 3946020,
       "last_error": "",
       "center_longitude": "",
@@ -346,8 +346,8 @@
       "territory_id": "dock:2",
       "settlement": "Yonmaran Sentinel Police",
       "status": "live",
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
-      "last_success_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
+      "last_success_at": "2026-12-27T19:47:56.3668212Z",
       "credit_balance": 500000,
       "last_error": "",
       "center_longitude": "",
@@ -3102,12 +3102,12 @@
       "commodities": [
         {
           "commodity": "Rare/Precious",
-          "quantity_mt": 12806.5762,
+          "quantity_mt": 12864.5762,
           "reserve_mt": 10,
           "sell_price": 6000,
           "buy_price": 3000,
           "maximum_mt": 15000,
-          "sell_capacity_mt": 12796,
+          "sell_capacity_mt": 12854,
           "buy_capacity_mt": 1132,
           "storage_capacity_mt": 2826995
         },
@@ -3124,23 +3124,23 @@
         },
         {
           "commodity": "Natural Materials",
-          "quantity_mt": 99097.59,
+          "quantity_mt": 65929.59,
           "reserve_mt": 0,
           "sell_price": 8,
           "buy_price": 4,
           "maximum_mt": 250000,
-          "sell_capacity_mt": 99097,
-          "buy_capacity_mt": 150902,
+          "sell_capacity_mt": 65929,
+          "buy_capacity_mt": 184070,
           "storage_capacity_mt": 2826995
         },
         {
           "commodity": "Fuel Ore",
-          "quantity_mt": 27918.3652,
+          "quantity_mt": 27838.45,
           "reserve_mt": 4,
           "sell_price": 100,
           "buy_price": 50,
           "maximum_mt": 500000,
-          "sell_capacity_mt": 27914,
+          "sell_capacity_mt": 27834,
           "buy_capacity_mt": 67973,
           "storage_capacity_mt": 2826995
         },
@@ -3157,23 +3157,23 @@
         },
         {
           "commodity": "Fabricated Material",
-          "quantity_mt": 18982.5137,
+          "quantity_mt": 18924.5137,
           "reserve_mt": 0,
           "sell_price": 80,
           "buy_price": 40,
           "maximum_mt": 100000,
-          "sell_capacity_mt": 18982,
-          "buy_capacity_mt": 81017,
+          "sell_capacity_mt": 18924,
+          "buy_capacity_mt": 81075,
           "storage_capacity_mt": 2826995
         },
         {
           "commodity": "Refined Fuel",
-          "quantity_mt": 19190.14,
+          "quantity_mt": 19209.2266,
           "reserve_mt": 75,
           "sell_price": 130,
           "buy_price": 50,
           "maximum_mt": 300000,
-          "sell_capacity_mt": 19115,
+          "sell_capacity_mt": 19134,
           "buy_capacity_mt": 67973,
           "storage_capacity_mt": 2826995
         }
@@ -3362,7 +3362,7 @@
       "territory_id": "territory:8",
       "source": "Economy API",
       "status": "live",
-      "credit_balance": 2056068,
+      "credit_balance": 2617068,
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -3383,7 +3383,7 @@
           "buy_price": 750,
           "maximum_mt": 27000,
           "sell_capacity_mt": 12740,
-          "buy_capacity_mt": 2741,
+          "buy_capacity_mt": 3489,
           "storage_capacity_mt": 1819543
         },
         {
@@ -3399,24 +3399,24 @@
         },
         {
           "commodity": "Fuel Ore",
-          "quantity_mt": 219504.734,
+          "quantity_mt": 219353.734,
           "reserve_mt": 4,
           "sell_price": 50,
           "buy_price": 25,
           "maximum_mt": 1000000,
-          "sell_capacity_mt": 219500,
-          "buy_capacity_mt": 82242,
+          "sell_capacity_mt": 219349,
+          "buy_capacity_mt": 104682,
           "storage_capacity_mt": 1819543
         },
         {
           "commodity": "Consumer Goods",
-          "quantity_mt": 6361.79736,
+          "quantity_mt": 6276.79736,
           "reserve_mt": 3,
           "sell_price": 6600,
           "buy_price": 3300,
           "maximum_mt": 25000,
-          "sell_capacity_mt": 6358,
-          "buy_capacity_mt": 623,
+          "sell_capacity_mt": 6273,
+          "buy_capacity_mt": 793,
           "storage_capacity_mt": 1819543
         },
         {
@@ -3432,13 +3432,13 @@
         },
         {
           "commodity": "Refined Fuel",
-          "quantity_mt": 101709.07,
+          "quantity_mt": 101704.352,
           "reserve_mt": 0,
           "sell_price": 150,
           "buy_price": 75,
           "maximum_mt": 200000,
-          "sell_capacity_mt": 101709,
-          "buy_capacity_mt": 27414,
+          "sell_capacity_mt": 101704,
+          "buy_capacity_mt": 34894,
           "storage_capacity_mt": 1819543
         }
       ],
@@ -3725,7 +3725,7 @@
           "maximum_mt": 30000,
           "sell_capacity_mt": 27506,
           "buy_capacity_mt": 564,
-          "storage_capacity_mt": 507328
+          "storage_capacity_mt": 517601
         },
         {
           "commodity": "Foodstuffs",
@@ -3736,7 +3736,7 @@
           "maximum_mt": 50000,
           "sell_capacity_mt": 551,
           "buy_capacity_mt": 3387,
-          "storage_capacity_mt": 507328
+          "storage_capacity_mt": 517601
         },
         {
           "commodity": "Natural Materials",
@@ -3747,7 +3747,7 @@
           "maximum_mt": 300000,
           "sell_capacity_mt": 240304,
           "buy_capacity_mt": 59695,
-          "storage_capacity_mt": 507328
+          "storage_capacity_mt": 517601
         },
         {
           "commodity": "Fuel Ore",
@@ -3758,7 +3758,7 @@
           "maximum_mt": 200000,
           "sell_capacity_mt": 52671,
           "buy_capacity_mt": 50807,
-          "storage_capacity_mt": 507328
+          "storage_capacity_mt": 517601
         },
         {
           "commodity": "Consumer Goods",
@@ -3769,7 +3769,7 @@
           "maximum_mt": 5000,
           "sell_capacity_mt": 1674,
           "buy_capacity_mt": 338,
-          "storage_capacity_mt": 507328
+          "storage_capacity_mt": 517601
         },
         {
           "commodity": "Fabricated Material",
@@ -3780,7 +3780,7 @@
           "maximum_mt": 30000,
           "sell_capacity_mt": 9485,
           "buy_capacity_mt": 13548,
-          "storage_capacity_mt": 507328
+          "storage_capacity_mt": 517601
         },
         {
           "commodity": "Refined Fuel",
@@ -3791,10 +3791,10 @@
           "maximum_mt": 25000,
           "sell_capacity_mt": 7445,
           "buy_capacity_mt": 13548,
-          "storage_capacity_mt": 507328
+          "storage_capacity_mt": 517601
         }
       ],
-      "storage_capacity_mt": 507328,
+      "storage_capacity_mt": 517601,
       "history_key": "bethleham-2aedb61f"
     },
     {
@@ -4066,7 +4066,7 @@
       "territory_id": "territory:29",
       "source": "Economy API",
       "status": "live",
-      "credit_balance": 151951800,
+      "credit_balance": 153948600,
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -4077,7 +4077,7 @@
           "maximum_mt": 30000,
           "sell_capacity_mt": 29994,
           "buy_capacity_mt": 5,
-          "storage_capacity_mt": 134159
+          "storage_capacity_mt": 147927
         },
         {
           "commodity": "Foodstuffs",
@@ -4088,7 +4088,7 @@
           "maximum_mt": 30000,
           "sell_capacity_mt": 2016,
           "buy_capacity_mt": 26850,
-          "storage_capacity_mt": 134159
+          "storage_capacity_mt": 147927
         },
         {
           "commodity": "Natural Materials",
@@ -4099,7 +4099,7 @@
           "maximum_mt": 30000,
           "sell_capacity_mt": 30000,
           "buy_capacity_mt": 0,
-          "storage_capacity_mt": 134159
+          "storage_capacity_mt": 147927
         },
         {
           "commodity": "Fuel Ore",
@@ -4110,43 +4110,43 @@
           "maximum_mt": 30000,
           "sell_capacity_mt": 733,
           "buy_capacity_mt": 29266,
-          "storage_capacity_mt": 134159
+          "storage_capacity_mt": 147927
         },
         {
           "commodity": "Consumer Goods",
-          "quantity_mt": 5739.72656,
+          "quantity_mt": 5727.666,
           "reserve_mt": 977,
           "sell_price": 9866,
           "buy_price": 8222,
           "maximum_mt": 11898,
-          "sell_capacity_mt": 4762,
-          "buy_capacity_mt": 6158,
-          "storage_capacity_mt": 134159
+          "sell_capacity_mt": 4750,
+          "buy_capacity_mt": 6170,
+          "storage_capacity_mt": 147927
         },
         {
           "commodity": "Fabricated Material",
-          "quantity_mt": 29983.252,
+          "quantity_mt": 29868.4863,
           "reserve_mt": 0,
           "sell_price": 214,
           "buy_price": 178,
           "maximum_mt": 30000,
-          "sell_capacity_mt": 29983,
-          "buy_capacity_mt": 16,
-          "storage_capacity_mt": 134159
+          "sell_capacity_mt": 29868,
+          "buy_capacity_mt": 131,
+          "storage_capacity_mt": 147927
         },
         {
           "commodity": "Refined Fuel",
-          "quantity_mt": 4006.46338,
+          "quantity_mt": 4004.57178,
           "reserve_mt": 12,
           "sell_price": 357,
           "buy_price": 298,
           "maximum_mt": 30000,
-          "sell_capacity_mt": 3994,
-          "buy_capacity_mt": 25993,
-          "storage_capacity_mt": 134159
+          "sell_capacity_mt": 3992,
+          "buy_capacity_mt": 25995,
+          "storage_capacity_mt": 147927
         }
       ],
-      "storage_capacity_mt": 134159,
+      "storage_capacity_mt": 147927,
       "history_key": "deois-3c9e8bea"
     },
     {
@@ -4257,12 +4257,12 @@
         },
         {
           "commodity": "Foodstuffs",
-          "quantity_mt": 490.440979,
+          "quantity_mt": 472.440979,
           "reserve_mt": 350,
           "sell_price": 1000,
           "buy_price": 500,
           "maximum_mt": 30000,
-          "sell_capacity_mt": 140,
+          "sell_capacity_mt": 122,
           "buy_capacity_mt": 161,
           "storage_capacity_mt": 161203
         },
@@ -4312,7 +4312,7 @@
         },
         {
           "commodity": "Refined Fuel",
-          "quantity_mt": 280.472382,
+          "quantity_mt": 278.674347,
           "reserve_mt": 90,
           "sell_price": 0,
           "buy_price": 250,
@@ -4433,7 +4433,7 @@
         },
         {
           "commodity": "Foodstuffs",
-          "quantity_mt": 221.807709,
+          "quantity_mt": 221.777023,
           "reserve_mt": 0,
           "sell_price": 1399,
           "buy_price": 1166,
@@ -4455,7 +4455,7 @@
         },
         {
           "commodity": "Fuel Ore",
-          "quantity_mt": 29999.8145,
+          "quantity_mt": 29999.1738,
           "reserve_mt": 0,
           "sell_price": 62,
           "buy_price": 52,
@@ -4466,7 +4466,7 @@
         },
         {
           "commodity": "Consumer Goods",
-          "quantity_mt": 367.500824,
+          "quantity_mt": 367.7798,
           "reserve_mt": 10,
           "sell_price": 10553,
           "buy_price": 8794,
@@ -4477,7 +4477,7 @@
         },
         {
           "commodity": "Fabricated Material",
-          "quantity_mt": 1490.296,
+          "quantity_mt": 1490.0199,
           "reserve_mt": 0,
           "sell_price": 333,
           "buy_price": 277,
@@ -4488,12 +4488,12 @@
         },
         {
           "commodity": "Refined Fuel",
-          "quantity_mt": 3133.77686,
+          "quantity_mt": 3134.00366,
           "reserve_mt": 0,
           "sell_price": 336,
           "buy_price": 280,
           "maximum_mt": 30000,
-          "sell_capacity_mt": 3133,
+          "sell_capacity_mt": 3134,
           "buy_capacity_mt": 1891,
           "storage_capacity_mt": 130386
         }
@@ -5126,12 +5126,12 @@
       "commodities": [
         {
           "commodity": "Rare/Precious",
-          "quantity_mt": 13124.4336,
+          "quantity_mt": 13066.4336,
           "reserve_mt": 0,
           "sell_price": 9000,
           "buy_price": 4500,
           "maximum_mt": 500000,
-          "sell_capacity_mt": 13124,
+          "sell_capacity_mt": 13066,
           "buy_capacity_mt": 318,
           "storage_capacity_mt": 164798
         },
@@ -5192,7 +5192,7 @@
         },
         {
           "commodity": "Refined Fuel",
-          "quantity_mt": 346.8225,
+          "quantity_mt": 346.9525,
           "reserve_mt": 0,
           "sell_price": 300,
           "buy_price": 150,
@@ -5397,29 +5397,29 @@
           "maximum_mt": 150000,
           "sell_capacity_mt": 74139,
           "buy_capacity_mt": 2965,
-          "storage_capacity_mt": 2517328
+          "storage_capacity_mt": 2527601
         },
         {
           "commodity": "Foodstuffs",
-          "quantity_mt": 13305.2051,
+          "quantity_mt": 13323.2051,
           "reserve_mt": 500,
           "sell_price": 700,
           "buy_price": 350,
           "maximum_mt": 150000,
-          "sell_capacity_mt": 12805,
+          "sell_capacity_mt": 12823,
           "buy_capacity_mt": 30501,
-          "storage_capacity_mt": 2517328
+          "storage_capacity_mt": 2527601
         },
         {
           "commodity": "Natural Materials",
-          "quantity_mt": 10655.6035,
+          "quantity_mt": 10779.4531,
           "reserve_mt": 300,
           "sell_price": 22,
           "buy_price": 11,
           "maximum_mt": 150000,
-          "sell_capacity_mt": 10355,
-          "buy_capacity_mt": 139344,
-          "storage_capacity_mt": 2517328
+          "sell_capacity_mt": 10479,
+          "buy_capacity_mt": 139220,
+          "storage_capacity_mt": 2527601
         },
         {
           "commodity": "Fuel Ore",
@@ -5430,7 +5430,7 @@
           "maximum_mt": 550000,
           "sell_capacity_mt": 182634,
           "buy_capacity_mt": 367315,
-          "storage_capacity_mt": 2517328
+          "storage_capacity_mt": 2527601
         },
         {
           "commodity": "Consumer Goods",
@@ -5441,7 +5441,7 @@
           "maximum_mt": 150000,
           "sell_capacity_mt": 1646,
           "buy_capacity_mt": 2135,
-          "storage_capacity_mt": 2517328
+          "storage_capacity_mt": 2527601
         },
         {
           "commodity": "Fabricated Material",
@@ -5452,21 +5452,21 @@
           "maximum_mt": 150000,
           "sell_capacity_mt": 0,
           "buy_capacity_mt": 71171,
-          "storage_capacity_mt": 2517328
+          "storage_capacity_mt": 2527601
         },
         {
           "commodity": "Refined Fuel",
-          "quantity_mt": 103835.961,
+          "quantity_mt": 103811.563,
           "reserve_mt": 5000,
           "sell_price": 300,
           "buy_price": 150,
           "maximum_mt": 150000,
-          "sell_capacity_mt": 98835,
-          "buy_capacity_mt": 46164,
-          "storage_capacity_mt": 2517328
+          "sell_capacity_mt": 98811,
+          "buy_capacity_mt": 46188,
+          "storage_capacity_mt": 2527601
         }
       ],
-      "storage_capacity_mt": 2517328,
+      "storage_capacity_mt": 2527601,
       "history_key": "outer-d-ba6489f9"
     },
     {
@@ -5650,7 +5650,7 @@
       "territory_id": "dock:0",
       "source": "Economy API",
       "status": "live",
-      "credit_balance": 19752670,
+      "credit_balance": 20975350,
       "commodities": [
         {
           "commodity": "Rare/Precious",
@@ -5665,13 +5665,13 @@
         },
         {
           "commodity": "Foodstuffs",
-          "quantity_mt": 60.14443,
+          "quantity_mt": 59.81472,
           "reserve_mt": 49,
           "sell_price": 865,
           "buy_price": 721,
           "maximum_mt": 608,
-          "sell_capacity_mt": 11,
-          "buy_capacity_mt": 547,
+          "sell_capacity_mt": 10,
+          "buy_capacity_mt": 548,
           "storage_capacity_mt": 1700
         },
         {
@@ -5720,7 +5720,7 @@
         },
         {
           "commodity": "Refined Fuel",
-          "quantity_mt": 32.94335,
+          "quantity_mt": 32.9018936,
           "reserve_mt": 6,
           "sell_price": 293,
           "buy_price": 244,
@@ -5753,7 +5753,7 @@
         },
         {
           "commodity": "Foodstuffs",
-          "quantity_mt": 433.674164,
+          "quantity_mt": 433.4428,
           "reserve_mt": 35,
           "sell_price": 844,
           "buy_price": 0,
@@ -5770,7 +5770,7 @@
           "buy_price": 24,
           "maximum_mt": 30000,
           "sell_capacity_mt": 0,
-          "buy_capacity_mt": 4805,
+          "buy_capacity_mt": 4806,
           "storage_capacity_mt": 5286
         },
         {
@@ -5781,12 +5781,12 @@
           "buy_price": 59,
           "maximum_mt": 30000,
           "sell_capacity_mt": 0,
-          "buy_capacity_mt": 4805,
+          "buy_capacity_mt": 4806,
           "storage_capacity_mt": 5286
         },
         {
           "commodity": "Consumer Goods",
-          "quantity_mt": 33.3838043,
+          "quantity_mt": 33.18427,
           "reserve_mt": 30,
           "sell_price": 9852,
           "buy_price": 8210,
@@ -5803,18 +5803,18 @@
           "buy_price": 222,
           "maximum_mt": 30000,
           "sell_capacity_mt": 0,
-          "buy_capacity_mt": 4805,
+          "buy_capacity_mt": 4806,
           "storage_capacity_mt": 5286
         },
         {
           "commodity": "Refined Fuel",
-          "quantity_mt": 5.19830561,
+          "quantity_mt": 5.1568203,
           "reserve_mt": 6,
           "sell_price": 0,
           "buy_price": 342,
           "maximum_mt": 30000,
           "sell_capacity_mt": 0,
-          "buy_capacity_mt": 4806,
+          "buy_capacity_mt": 4807,
           "storage_capacity_mt": 5286
         }
       ],
@@ -5913,7 +5913,7 @@
   "stale_markets": [],
   "market_index": [
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Local",
       "commodity": "Rare/Precious",
       "value_cr_per_mt": 5704,
@@ -5926,7 +5926,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Local",
       "commodity": "Foodstuffs",
       "value_cr_per_mt": 800,
@@ -5939,7 +5939,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Local",
       "commodity": "Natural Materials",
       "value_cr_per_mt": 20,
@@ -5952,7 +5952,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Local",
       "commodity": "Fuel Ore",
       "value_cr_per_mt": 47,
@@ -5965,7 +5965,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Local",
       "commodity": "Consumer Goods",
       "value_cr_per_mt": 7611,
@@ -5978,7 +5978,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Local",
       "commodity": "Fabricated Material",
       "value_cr_per_mt": 183,
@@ -5991,7 +5991,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Local",
       "commodity": "Refined Fuel",
       "value_cr_per_mt": 222,
@@ -6004,7 +6004,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Offworld",
       "commodity": "Rare/Precious",
       "value_cr_per_mt": 8042,
@@ -6017,7 +6017,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Offworld",
       "commodity": "Foodstuffs",
       "value_cr_per_mt": 1066,
@@ -6030,7 +6030,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Offworld",
       "commodity": "Natural Materials",
       "value_cr_per_mt": 29,
@@ -6043,7 +6043,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Offworld",
       "commodity": "Fuel Ore",
       "value_cr_per_mt": 72,
@@ -6056,7 +6056,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Offworld",
       "commodity": "Consumer Goods",
       "value_cr_per_mt": 14147,
@@ -6069,7 +6069,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Offworld",
       "commodity": "Fabricated Material",
       "value_cr_per_mt": 261,
@@ -6082,7 +6082,7 @@
       "close_date": "2026-12-27T00:00:00Z"
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "scope": "Offworld",
       "commodity": "Refined Fuel",
       "value_cr_per_mt": 326,
@@ -6098,7 +6098,7 @@
   "deois_contracts": [],
   "portal_contracts": [
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "id": 47,
       "createdAtUtc": "2025-03-08T00:00:00Z",
       "expiresAtUtc": null,
@@ -6136,7 +6136,7 @@
       "time_to_finish_days": 5
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "id": 57,
       "createdAtUtc": "2026-07-15T10:02:00Z",
       "expiresAtUtc": null,
@@ -6174,7 +6174,7 @@
       "time_to_finish_days": 2
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "id": 63,
       "createdAtUtc": "2026-12-19T12:41:00Z",
       "expiresAtUtc": null,
@@ -6212,7 +6212,7 @@
       "time_to_finish_days": 1
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "id": 64,
       "createdAtUtc": "2026-12-19T12:59:00Z",
       "expiresAtUtc": null,
@@ -6241,7 +6241,7 @@
       "created": "2026-12-19T12:59:00Z",
       "type": "Common",
       "destination": "Trinity",
-      "apn": "APN65522952",
+      "apn": "APN65512951",
       "units_required": 5000,
       "limit_per_contract": 255,
       "reward_per_unit_cr": 200,
@@ -6250,7 +6250,7 @@
       "time_to_finish_days": 7
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "id": 65,
       "createdAtUtc": "2026-12-19T13:00:00Z",
       "expiresAtUtc": null,
@@ -6279,7 +6279,7 @@
       "created": "2026-12-19T13:00:00Z",
       "type": "Fabricated Materials",
       "destination": "Trinity",
-      "apn": "APN65522952",
+      "apn": "APN65512951",
       "units_required": 5000,
       "limit_per_contract": 255,
       "reward_per_unit_cr": 500,
@@ -6288,7 +6288,7 @@
       "time_to_finish_days": 7
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "id": 66,
       "createdAtUtc": "2026-12-19T13:38:00Z",
       "expiresAtUtc": null,
@@ -6317,7 +6317,7 @@
       "created": "2026-12-19T13:38:00Z",
       "type": "Common",
       "destination": "Trinity",
-      "apn": "APN65522952",
+      "apn": "APN65512951",
       "units_required": 5000,
       "limit_per_contract": 255,
       "reward_per_unit_cr": 400,
@@ -6326,7 +6326,7 @@
       "time_to_finish_days": 7
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "id": 67,
       "createdAtUtc": "2026-12-19T13:39:00Z",
       "expiresAtUtc": null,
@@ -6355,7 +6355,7 @@
       "created": "2026-12-19T13:39:00Z",
       "type": "Fabricated Materials",
       "destination": "Trinity",
-      "apn": "APN65522952",
+      "apn": "APN65512951",
       "units_required": 5000,
       "limit_per_contract": 255,
       "reward_per_unit_cr": 400,
@@ -6364,7 +6364,7 @@
       "time_to_finish_days": 7
     },
     {
-      "fetched_at": "2026-12-27T14:39:07.886774Z",
+      "fetched_at": "2026-12-27T19:47:56.3668212Z",
       "id": 70,
       "createdAtUtc": "2026-12-20T18:11:00Z",
       "expiresAtUtc": null,
@@ -6376,7 +6376,7 @@
       "inventorySubType": null,
       "inventoryName": null,
       "totalUnitsRequired": 250,
-      "remaining": 250,
+      "remaining": 165,
       "loadLimitPerContract": 250,
       "rewardCrPerUnit": 3500.0,
       "shipperFunded": true,
@@ -8696,10 +8696,10 @@
     ]
   },
   "passenger_demand_error": "",
-  "passenger_demand_fetched_at": "2026-12-27T14:39:07.886774Z",
-  "economy_snapshot_as_of": "2026-12-27T14:39:07.886774Z",
-  "directory_and_offers_as_of": "2026-12-27T14:39:07.886774Z",
-  "passenger_routes_as_of": "2026-12-27T14:39:07.886774Z",
+  "passenger_demand_fetched_at": "2026-12-27T19:47:56.3668212Z",
+  "economy_snapshot_as_of": "2026-12-27T19:47:56.3668212Z",
+  "directory_and_offers_as_of": "2026-12-27T19:47:56.3668212Z",
+  "passenger_routes_as_of": "2026-12-27T19:47:56.3668212Z",
   "economy_contract_offers": [
     {
       "id": 47,
@@ -8902,7 +8902,7 @@
       "inventorySubType": null,
       "inventoryName": null,
       "totalUnitsRequired": 250,
-      "remaining": 250,
+      "remaining": 165,
       "loadLimitPerContract": 250,
       "rewardCrPerUnit": 3500.0,
       "shipperFunded": true,
