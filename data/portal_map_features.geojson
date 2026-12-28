@@ -3484,7 +3484,7 @@
       "properties": {
         "id": "territory:15",
         "name": "Bethleham",
-        "apn": "APN90422444",
+        "apn": "APN90432447",
         "kind": "territory",
         "feature_index": 160
       }
@@ -4238,7 +4238,7 @@
       "properties": {
         "id": "territory:29",
         "name": "Deois",
-        "apn": "APN35573139",
+        "apn": "APN35583139",
         "kind": "territory",
         "feature_index": 195
       }
@@ -4476,7 +4476,7 @@
       "properties": {
         "id": "territory:35",
         "name": "Epsilon Ridge",
-        "apn": "APN35553138",
+        "apn": "APN35583142",
         "kind": "territory",
         "feature_index": 206
       }
@@ -4516,7 +4516,7 @@
       "properties": {
         "id": "territory:41",
         "name": "Lancaster",
-        "apn": "APN39123124",
+        "apn": "APN39113124",
         "kind": "territory",
         "feature_index": 208
       }
@@ -5080,7 +5080,7 @@
       "properties": {
         "id": "territory:48",
         "name": "Sharney",
-        "apn": "APN40702249",
+        "apn": "APN40712250",
         "kind": "territory",
         "feature_index": 234
       }
@@ -5226,7 +5226,7 @@
       "properties": {
         "id": "territory:53",
         "name": "Soviet Union",
-        "apn": "APN36193213",
+        "apn": "APN36203213",
         "kind": "territory",
         "feature_index": 241
       }
@@ -5580,7 +5580,7 @@
       "properties": {
         "id": "territory:63",
         "name": "Deadwood",
-        "apn": "APN35483280",
+        "apn": "APN35493280",
         "kind": "territory",
         "feature_index": 258
       }
@@ -6184,7 +6184,7 @@
       "properties": {
         "id": "territory:71",
         "name": "Gettysburg",
-        "apn": "APN33373114",
+        "apn": "APN33363114",
         "kind": "territory",
         "feature_index": 286
       }
@@ -6312,7 +6312,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35473145",
+        "apn": "APN35623138",
         "kind": "territory",
         "feature_index": 292
       }
