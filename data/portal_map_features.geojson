@@ -4052,7 +4052,7 @@
       "properties": {
         "id": "territory:25",
         "name": "Trinity",
-        "apn": "APN65512951",
+        "apn": "APN65512952",
         "kind": "territory",
         "feature_index": 186
       }
@@ -5040,7 +5040,7 @@
       "properties": {
         "id": "territory:48",
         "name": "Sharney",
-        "apn": "APN40712250",
+        "apn": "APN40702249",
         "kind": "territory",
         "feature_index": 232
       }
@@ -5146,7 +5146,7 @@
       "properties": {
         "id": "territory:53",
         "name": "Soviet Union",
-        "apn": "APN36203213",
+        "apn": "APN36193213",
         "kind": "territory",
         "feature_index": 237
       }
@@ -5804,7 +5804,7 @@
       "properties": {
         "id": "territory:67",
         "name": "Freedom",
-        "apn": "APN43493297",
+        "apn": "APN43483298",
         "kind": "territory",
         "feature_index": 268
       }
