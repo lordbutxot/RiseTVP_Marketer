@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36593143",
+        "apn": "APN36423142",
         "kind": "territory",
         "feature_index": 1
       }
@@ -5146,7 +5146,7 @@
       "properties": {
         "id": "territory:53",
         "name": "Soviet Union",
-        "apn": "APN36203213",
+        "apn": "APN36193213",
         "kind": "territory",
         "feature_index": 237
       }
@@ -6232,7 +6232,7 @@
       "properties": {
         "id": "territory:75",
         "name": "Outer D",
-        "apn": "APN35473145",
+        "apn": "APN35603139",
         "kind": "territory",
         "feature_index": 288
       }
@@ -7969,13 +7969,53 @@
     },
     {
       "type": "Feature",
+      "id": "territory:84",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.14647,
+          -25.1813221
+        ]
+      },
+      "properties": {
+        "id": "territory:84",
+        "name": "Finland",
+        "apn": "APN24913585",
+        "kind": "territory",
+        "feature_index": 368
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "APN24913585",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.146469,
+          -25.181322
+        ]
+      },
+      "properties": {
+        "colonyId": 505,
+        "name": "Veikko Industries Farm",
+        "apn": "APN24913585",
+        "latitude": -25.181322,
+        "longitude": -65.146469,
+        "airportCode": null,
+        "hasUplink": true,
+        "atmAvailable": true,
+        "feature_index": 369
+      }
+    },
+    {
+      "type": "Feature",
       "id": "dock:0",
       "geometry": null,
       "properties": {
         "id": "dock:0",
         "name": "Cutter's Port",
         "kind": "dock",
-        "feature_index": 368
+        "feature_index": 370
       }
     },
     {
@@ -7986,7 +8026,7 @@
         "id": "dock:1",
         "name": "Easydock",
         "kind": "dock",
-        "feature_index": 369
+        "feature_index": 371
       }
     },
     {
@@ -7997,7 +8037,7 @@
         "id": "dock:2",
         "name": "Yonmaran Sentinel Police",
         "kind": "dock",
-        "feature_index": 370
+        "feature_index": 372
       }
     }
   ]

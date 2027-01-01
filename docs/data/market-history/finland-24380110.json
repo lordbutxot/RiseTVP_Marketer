@@ -1,0 +1,53 @@
+{
+  "city_name": "Finland",
+  "observations": [
+    {
+      "fetched_at": "2027-01-01T00:36:53.124692Z",
+      "source": "Economy API",
+      "commodities": {
+        "Rare/Precious": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 0
+        },
+        "Foodstuffs": {
+          "stock_mt": 16.9495888,
+          "reserve_mt": 10,
+          "sell_price": 2000,
+          "buy_price": 1000
+        },
+        "Natural Materials": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 150
+        },
+        "Fuel Ore": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 0
+        },
+        "Consumer Goods": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 0
+        },
+        "Fabricated Material": {
+          "stock_mt": 0,
+          "reserve_mt": 0,
+          "sell_price": 0,
+          "buy_price": 300
+        },
+        "Refined Fuel": {
+          "stock_mt": 7,
+          "reserve_mt": 5,
+          "sell_price": 0,
+          "buy_price": 0
+        }
+      }
+    }
+  ]
+}
