@@ -14,7 +14,7 @@
       "properties": {
         "id": "territory:1",
         "name": "Alphaville",
-        "apn": "APN36433140",
+        "apn": "APN36423141",
         "kind": "territory",
         "feature_index": 1
       }
@@ -2334,7 +2334,7 @@
       "properties": {
         "id": "territory:8",
         "name": "Kansas",
-        "apn": "APN44733075",
+        "apn": "APN44743072",
         "kind": "territory",
         "feature_index": 107
       }
@@ -4198,7 +4198,7 @@
       "properties": {
         "id": "territory:29",
         "name": "Deois",
-        "apn": "APN35583139",
+        "apn": "APN35573139",
         "kind": "territory",
         "feature_index": 193
       }
@@ -5500,7 +5500,7 @@
       "properties": {
         "id": "territory:63",
         "name": "Deadwood",
-        "apn": "APN35483280",
+        "apn": "APN35493280",
         "kind": "territory",
         "feature_index": 254
       }
@@ -5804,7 +5804,7 @@
       "properties": {
         "id": "territory:67",
         "name": "Freedom",
-        "apn": "APN43483298",
+        "apn": "APN43493297",
         "kind": "territory",
         "feature_index": 268
       }
